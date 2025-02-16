@@ -1720,7 +1720,7 @@ class Rango(Celda):
                 """ ■■ < MODE LITERAL con/sp>                      | con  Espacios Entre Columnas 
                 """
                 str_format = self.__formato_to_prango_fixed(  len_columnas = 0, sp_columna = sp_columna)
-                lst_max_len = self.__get_lst_max_filas()
+                lst_max_len = self.get_lst_max_filas()
             
             elif ancho_columna > 0 and sp_columna == 0:                   
                 """ ■■  < MODE FIXED sin/sp > 
@@ -1731,7 +1731,7 @@ class Rango(Celda):
                 """ ■■  < MODE FIXED con/sp > 
                 """
                 str_format = self.__formato_to_prango_fixed( len_columnas = ancho_columna, sp_columna = sp_columna)
-                lst_max_len = self.__get_lst_max_filas()
+                lst_max_len = self.get_lst_max_filas()
             pass
         
         elif ancho_columna != None and lista != None:
@@ -1812,7 +1812,7 @@ class Rango(Celda):
             print(f'Error __formato_to_prango_maxcol ::: {e}')
 
         for i in range (self.total_columnas): 
-            maximo = self.__get_len_max_columna( columna = i )
+            maximo = self.get_len_max_columna( columna = i )
             # maximo += sp_columna
             strformato += "{:<" + str(maximo) + "}" + "{:<" + str(sp_columna) + '}'
             # strformato += "{:<" + str(maximo + sp_columna) + "}"  
@@ -1865,13 +1865,13 @@ class Rango(Celda):
         return strformato
 
     # LONGITUD MAXIMA DEL CONTENIDO DE UNA COLUMNA DEL RANGO.
-    def __get_len_max_columna(self, columna):
+    def get_len_max_columna(self, columna):
         lst_columna = self.get_columnas(columna_from = columna , columna_to= columna)
         longitudes = [len(str(celda.valor)) for celda in lst_columna]
         return max(longitudes) if longitudes else 0                
 
     # LONGITUD MAXIMA DE TODAS LAS FILAS    
-    def __get_max_filas(self):
+    def get_max_filas(self):
         """ >>> Devuelve el valor maximo de todas las filas """
         lst_fila    = []
         for fila in self.matriz:
@@ -1884,7 +1884,7 @@ class Rango(Celda):
         return max(lst_fila) if lst_fila else 0
     
     # LISTA CON LA LONGITUD MAXIMA DE CADA FILA
-    def __get_lst_max_filas(self):
+    def get_lst_max_filas(self):
         """ Para imprimir marco horizontal """
         lst_retorno    = []
         for fila in self.matriz:
@@ -2347,12 +2347,12 @@ class Tablero(Rango):
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
 """  
-                            -   C A D R O   -  
+                                        -   F R A N K Y   -  
 """
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
 
-            # Usa la clase Tablero para Crear un Menu con 3 tableros distintos: Head, Body, Pie 
+            # Usa la clase Tablero para Crear un Menu con 3 tableros distintos: Head, Body(self), Pie 
             # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 
 # •••••••••••••••••••••••••••••••••
@@ -2364,13 +2364,13 @@ class Tablero(Rango):
 # ■■■■■■■■■■■■■■■■■■■■■■■■
 # ■■■■■■■■■■■■■■■■■■■■■■■■
 # ■■■■■■■■■■■■■■■■■■■■■■■■
-class Brackets(Tablero):
+class F_r_a_n_k_y(Tablero):
     """ ■■■■  Def: Define las partes esenciales de un Menu Creando y manteniendo una lista de Tableros =>  Head  + Cuerpo + Pie + 
     DEFINE LAS PARTES ESENCIALES DE UN MENU CREANDO Y MANTENIEDO UNA LISTA DE TABLEROS ( Head + Cuerpo + Pie )
     
     >>> Linaje ::: Celda -> Rango -> Tablero -> Brackets   
 
-    Definicion de Brackets(x linea): 
+    Definicion de Franky(por linea): 
     y_head  => margen + marco_h * total
     Head    => margen + marco_h + x_pad +DATA_ENTRADA) + pad_x + marco_h
     head_y  => margen + marco_h * total
@@ -2394,21 +2394,18 @@ class Brackets(Tablero):
         [dimension](str): Dimension del Menu
         [head_datapush](str)(list): Frase del Head
         [pie_datapush]:(str)(list): Frase del Pie
-        [x_pad]: Espacio interior entre el marco y el contenido
-        [pad_x](int): Espacio interior desde el último caracter de la linea y el margen
-        [margen](int): Espacio entre el inicio del Screen y el principio del Brackets.
-        """
-
-        
+        [x_pad]:                    Espacio interior entre el marco y el contenido
+        [pad_x](int):               Espacio interior desde el último caracter de la linea y el margen
+        [margen](int):              Espacio entre el inicio del Screen y el principio del Brackets.
+        """        
         # ■■■■■ CACHA LAS FILAS Y LAS COLUMNAS POR LA DIMENSION .... Lo necesito para llamar a super()
         num_filas, num_columnas = SttS.filas_columnas_from_dimension(dimension=dimension)
         if not num_filas   or  not num_columnas: return None
-
          
         # ■■■■■ ME CONFIGURO COMO TABLERO LO QUE SIGNIFICA QUE SOY EL RANGO CUERPO PRINCIPAL.
         super().__init__(total_columnas_tablero = num_columnas, 
                         total_filas_tablero = num_filas , 
-                        valor_inicial='' )
+                        valor_inicial = '' )
         
         if not self.lst_rangos or not self.matriz: 
             print('\n\nNO SE HA PODIDO CREAR EL TABLERO.!!!!!!\n\n')
@@ -2422,69 +2419,73 @@ class Brackets(Tablero):
         # ■■■■■ CARACTERES HORIZONTALES PARA EL MARCO DEL TABLERO PPAL (CUERPO) 
         self.marco_h = '█'    # 219       >>> caracter de la linea de inicio y cierre de: Head / Body / Pie
 
-        # """ ■■■■■ CHARS VERTICALES PARA EL MARCO DE LA CABECERA Y EL PIE """
-        self.y_head = '■'   # 254       >>> caracter de la primera linea de cabecera.
-        self.head_datapush = head_datapush    #           >>> La Frase Que se pone en el Head del Menu:                
-        self.head_y = '▄'   # 220       >>> caracter de la linea de cierre del Head
+        # ■■■■■ CHARS VERTICALES PARA EL MARCO DE LA CABECERA Y EL PIE
+        self.y_head = '▀'   # 223               >>> up - caracter de la primera linea de cabecera.
+        self.head_y = '▄'   # 220               >>> down - caracter de la linea de cierre del Head
         
-        self.y_pie = '═'    # 205       >>> caracter de la linea de cierre               
-        self.pie_datapush = pie_datapush      #           >>> informacion del pie(Salida Help Repeat)
-        self.pie_y = '■'    # 254       >>> caracter de la ultima linea de cierre del Pie
+        self.y_pie = '═'    # 205               >>> raya_continua, caracter de la linea de cierre               
+        # self.pie_y = '■'  # 254               >>> in - caracter de la ultima linea de cierre del Pie
+        self.pie_y = '▄'    # 220               >>> down - caracter de la ultima linea de cierre del Pie
+
+        # ■■■■■ DATOS DE HEAD Y PIE
+        self.head_datapush = head_datapush      # La Frase Que se pone en el Head del Menu:                
+        self.pie_datapush = pie_datapush        #  informacion del pie(Salida Help Repeat)
         
         # ■■■■■ LISTA DE CELDAS SERSERVADAS PARA EL MARCO        
         self.lst_celdas_reservadas_marco = []        
         
         # ■■■■■ GESTION DE LOS TABLEROS         
-        self.dicc_brackets = {}
+        self.dicc_franky = {}
         
-        # ■■■■■ CREAR TABLERO:  H E A D                
+        # ■■■■■ CREAR TABLERO:  H E A D      
+        self.head = None          
         if self.head_datapush:                  # Puede venir en formato string, list o matriz(list de list de str).
             if isinstance(self.head_datapush, str):
                 """ ■■■ CADENA  """
-                self.head  = Tablero(total_columnas_tablero = num_columnas, total_filas_tablero = 1)
+                self.head  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = 1 )
                 pass
             elif isinstance(self.head_datapush, list):
                 if SttS.es_lista_de_listas(matriz = self.head_datapush):
                     """ ■■■ MATRIZ """
                     filas = len(self.head_datapush)                                    
-                    self.head  = Tablero(total_columnas_tablero = num_columnas, total_filas_tablero = filas)
+                    self.head  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = filas )
                 else:
                     """ ■■■ LISTA """
-                    self.head  = Tablero(total_columnas_tablero = num_columnas, total_filas_tablero = 1)
+                    self.head  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = 1 )
                     pass
 
-            self.pull(rango = '')
-            self.dicc_brackets['head'] = self.head
-        
+            # self.pull(rango = '')
+            self.head.push( data_push = self.pie_datapush , celda_inicio = 'B:0' )
+            self.dicc_franky['head'] = self.head
 
         #  ■■■■■ CREAR TABLERO:  P I E 
+        self.pie = None
         if self.pie_datapush:            
             # EL MENSAJE DE PIE PUEDE VENIR COMO STR , LIST, MATRIZ(LIST d LIST)
             if isinstance(self.pie_datapush, str):
                 """ ■■■ CADENA """
-                self.pie  = Tablero(total_columnas_tablero = num_columnas, total_filas_tablero = 1)
-                self.pie.celda(celda = 'C:0' , valor = self.pie_datapush)
-            
+                self.pie  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = 1 )
+
             elif isinstance(self.pie_datapush, list):
                 if SttS.es_lista_de_listas(matriz = self.pie_datapush):
                     """ ■■■ MATRIZ """
                     filas = len(self.pie_datapush)
-                    self.pie  = Tablero(total_columnas_tablero = num_columnas, total_filas_tablero = filas) 
-                    self.pie.push(matriz = self.pie_datapush, celda_inicio = 'C:0')
+                    self.pie  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = filas ) 
                 else:
                     """ ■■■ LISTA """
-                    self.pie  = Tablero(total_columnas_tablero = num_columnas, total_filas_tablero = 1)
-                    self.pie.lista_to_tablero(lista = self.pie_datapush, celda_inicio = 'C:0')
+                    # VALIDAR SI LEN(LISTA) > NUM_COLUMNAS                    
+                    self.pie  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = 1 )
 
-            self.dicc_brackets['pie'] = self.pie
-
+            self.pie.push( data_push=self.pie_datapush, celda_inicio = 'B:0' )
+            self.dicc_franky['pie'] = self.pie
+        
         # ■■■■ CREACION DEL MARCO               ••••   █219 ▄220  ▀223 ■254 ▓178 ▒177 ░176 »175 «174 ┼167 ╣185 ┤180   ••••
-        self.set_marco(margen = self.margen ,  x_pad = self.x_pad, pad_x = self.pad_x)
+        # self.set_marco_lateral(margen = self.margen ,  x_pad = self.x_pad , pad_x = self.pad_x)
 
-        # ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
-        # UNA VEZ CREADO EL MARCO YA SE PUEDE HACER: PUSH , IMPRIMIR , GETTING, PULL ,  CREAR RANGOS .... SOBRE SELF(BRACKETS)
-        # ...Y TODO LO REFERNTE A LOS CARACTERES Y LOS MENSAJES HEAD Y PIE EN SELF.STYLE
-        # ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
+        """ ••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
+        UNA VEZ CREADO EL MARCO YA SE PUEDE HACER: PUSH , IMPRIMIR , GETTING, PULL ,  CREAR RANGOS .... SOBRE SELF( F_r_a_n_k_y )
+        ...Y TODO LO REFERNTE A LOS CARACTERES Y LOS MENSAJES HEAD Y PIE EN:  ■■ self.style()
+        •••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••• """
 
     # IMPRIMIR LA CLASE POR NOMBRE: IMPRIMIR BRACKETS ENTERO
     def __str__(self):                
@@ -2492,15 +2493,17 @@ class Brackets(Tablero):
 
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     # PONE UN MARCO EN TODO EL TABLERO
-    def set_marco(self, margen:int = 0, x_pad:int = 5, pad_x:int = 40):
+    def set_marco_lateral(self, margen:int = 0, x_pad:int = 5, pad_x:int = 40):
         """ >>> Pone un marco en todo el tablero (todas sus filas con '|'  y en todas sus columnas '_' o '-' o '~' o '='
         [margen] (int) el margen entre el inicio de linea y el marco.
         [pad_x] (int) espacio entre el final de la linea y el marco. se asigna a la ultima columna del tablero.
         [x_pad] (int) espacio entre el inicio de la linea y el inicio del contenido. se asigna a la column B. 
 
         """        
-        if not self.dicc_brackets: 
-            return None
+        # CLASE SIN HEAD Y SIN PIE ?
+        if not self.dicc_franky: 
+            # return None
+            pass
 
         # VALIDACION DE TIPOS Y DATOS ERRONEOS
         try:
@@ -2512,8 +2515,8 @@ class Brackets(Tablero):
 
         # ■■■ CACHO EL HEAD Y EL PIE CREADOS EN INIT
         try:
-            HEAD = self.dicc_brackets['head'] if self.dicc_brackets['head'] else None
-            PIE  = self.dicc_brackets['pie']  if self.dicc_brackets['pie']  else None
+            HEAD = self.dicc_franky['head'] if self.dicc_franky['head'] else None
+            PIE  = self.dicc_franky['pie']  if self.dicc_franky['pie']  else None
         except Exception as e:
             return False
 
@@ -2522,110 +2525,176 @@ class Brackets(Tablero):
             try:
                 # ■■ SOBRE LA 1ª COLUMNA
                 # HEAD.set_valor_over_columna(columna='A', valor=f'{self.ESPACIO * margen}█{self.ESPACIO * x_pad}') 
-                HEAD.push(data_push='█' , celda_inicio='' , b_lineal = False )
+                celda_inicio = Celda( fila = HEAD.celda_inicio.fila , columna = HEAD.celda_inicio.columna )
+                if not celda_inicio: 
+                    print('ERROR celda_inicio HEAD')
+                    return False
+
+                data_push = f'{self.ESPACIO * margen}█{self.ESPACIO * x_pad}'
+                HEAD.push( data_push = data_push , celda_inicio = HEAD.celda_inicio.nombre_celda , repetir = True , eje = 'Y' )
                 
                 # ■■ SOBRE LA ULTIMA COLUMNA
-                # HEAD.set_valor_over_columna(columna=HEAD.celda_fin.columna, valor = f'{self.ESPACIO * pad_x}█')         
-                HEAD.push(data_push='█' , celda_inicio='' , b_lineal = False )
+                celda_fin = Celda( fila = HEAD.celda_fin.fila , columna = HEAD.celda_fin.columna )
+                if not celda_fin: 
+                    print('ERROR celda_inicio HEAD')
+                    return False
+                data_push = f'{self.ESPACIO * pad_x}█'
+                HEAD.push( data_push = '█' , celda_inicio = HEAD.celda_fin.nombre_celda , repetir = True , eje = 'Y' )
             except Exception as e:
                 return False
 
         # ■■■ MARCO OVER BODY
-        self.set_valor_over_columna(columna='A', valor=f'{self.ESPACIO * margen}█{self.ESPACIO * x_pad}')
-        self.set_valor_over_columna(columna=self.celda_fin.columna, valor = f'{self.ESPACIO * pad_x}█')
+        data_push = f'{self.ESPACIO * margen}█{self.ESPACIO * x_pad}'
+        self.push( data_push = data_push , celda_inicio = self.celda_inicio.nombre_celda , repetir = True, eje='Y')
+
+        data_push = f'{self.ESPACIO * pad_x}█'
+        self.push( data_push = data_push , celda_inicio = self.celda_fin.nombre_celda , repetir = True, eje = 'Y')
 
         # ■■■ MARCO OVER PIE
         if PIE:
             try:
-                PIE.push(data_push='█' , celda_inicio='' , b_lineal = False )
-                # PIE.set_valor_over_columna( columna = 'A', valor = f'{self.ESPACIO * margen}█{self.ESPACIO * x_pad}' )                                
-                PIE.push(data_push='█' , celda_inicio='' , b_lineal = False )
-                # PIE.set_valor_over_columna( columna = PIE.celda_fin.columna, valor = f'{self.ESPACIO * pad_x}█' )                
+                data_push = f'{self.ESPACIO * margen}█{self.ESPACIO * x_pad}'
+                PIE.push( data_push = data_push, celda_inicio = PIE.celda_inicio.nombre_celda , repetir = True , eje='Y')
+
+                data_push = f'{self.ESPACIO * pad_x}█'
+                PIE.push( data_push = data_push , celda_inicio = PIE.celda_fin.nombre_celda , repetir = True , eje='Y')
+
             except Exception as e:
                 return False
 
-        # ■■■ AHORA TENGO QUE CACHAAR LA LISTA DE self.lst_celdas_reservadas_marco PARA NO INTRODUCIR DATOS EN LAS CELDAS MARCO
-        # self.lst_celdas_reservadas_marco = [f'{self.rango_tablero.get_letra()}:{i}' for i in range(num_filas)]        
-        # self.lst_celdas_reservadas_marco +=[f'{self.rango_tablero.celda_fin.get_letra()}:{i}' for i in range(num_filas)]
-        
-        # RETORNO
+        # ■■■ AHORA TENGO QUE CACHAAR LA LISTA DE self.lst_celdas_reservadas_marco PARA NO INTRODUCIR DATOS EN LAS CELDAS MARCO        
+        self.lst_celdas_reservadas_marco =  self.getting(columna=self.celda_inicio.columna, columna_to=self.celda_inicio.columna,  b_valor=False)
+        self.lst_celdas_reservadas_marco += self.getting(columna=self.celda_fin.columna, columna_to=self.celda_fin.columna,  b_valor=False)        
+       
+        # ■■■ RETORNO ■■■
         return True    
 
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     def preparar_impresion(self):
+        """  """
+
+        # ■■■ CACHO EL HEAD Y EL PIE CREADOS EN INIT        
+        HEAD = self.dicc_franky['head'] if self.dicc_franky['head'] else None
+        PIE  = self.dicc_franky['pie']  if self.dicc_franky['pie']  else None        
         
-        # Recopilando los datos para colocar el marco... incluye: margen, len(marco_h), x_pad, data , pad_x, len(marco_h)
-        len_head = HEAD.get_max_filas()
-        len_body = self.get_max_filas()
-        len_pie = PIE.get_max_filas()
-        maximo : int = max(len_head, len_body, len_pie)
-        print(f'longitud maxima del menu = {maximo}')
+        # ■■■ RECOPILO DATOS PARA COLOCAR EL MARCO.
+        try:
+            len_head = HEAD.get_max_filas()
+            len_body = self.get_max_filas()
+            len_pie = PIE.get_max_filas()
+
+            maximo : int = max(len_head, len_body, len_pie)
+        except Exception as e:
+            return False
         
-        # ╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦
-        # self.total_len: int = self.margen + len(self.marco_h) + self.x_pad + maximo + self.pad_x + len(self.marco_h)
-        self.total_len: int = maximo 
-
-
-        # paso del tablero al rango principal.... de esta forma puedo imprimir con Prango
-        HEAD.tablero_to_rango()
-
-        # colocando el pie
-        lst_length_head = HEAD.get_lst_max_filas( rango = HEAD.rango_tablero )        
-        lst_num_faltan = [ self.total_len - int(length)  for length in lst_length_head ]
-        """ >>> Devuelve una lista con las longitudes que faltan para completar la longitud total (self.total_len / maximo )
+        # BORRAR
+        print(f'longitud maxima de una fila del menu = {maximo}')
+        
+        # █████████████████████
+        self.max_len = maximo 
+        """ ■■ ESTA ASIGNACION ES LA CLAVE PARA CALCULAR EL NÚMERO DE CARACTERES DE CADA FILA HASTA EL MARCO DERECHO(EL IZQUIERDO NO SUFFRE VARIACIONES)
+        self.max_len(int) ::: self.margen + len(self.marco_h) + self.x_pad + maximo + self.pad_x + len(self.marco_h) 
         """
+        
+        """ ■■■ COLOCO EL HEAD ■■■  """
+        # ■■■ SACO UNA LISTA CON EL NUMERO DE CARACTERES QUE TE FALTAN HASTA EL MARCO DERECHO
+        if HEAD:
+            try:
+                lst_length_head = HEAD.get_lst_max_filas()        
+                lst_num_faltan = [ self.max_len - int(length)  for length in lst_length_head ]
+                """ >>> Devuelve una lista con las longitudes que faltan para completar la longitud total (self.max_len / maximo )
+                """
+                # REESCRIBO LA CABECERA ASIGNANDO EL ÚLTIMO CARACTER
+                for i, faltan in enumerate(lst_num_faltan):
+                    celda_inicio = HEAD.celda_inicio.sumar_filas(filas = i) 
+                    data_push = f'{self.ESPACIO * ( faltan + self.pad_x )}█'
 
-        for i, faltan in enumerate(lst_num_faltan):
-            HEAD.xy(fila=i, columna= HEAD.celda_fin.columna, valor=f'{self.ESPACIO * ( faltan + self.pad_x )}█')
-        HEAD.tablero_to_rango()
-        # print(f'{'█'*self.total_len}')
+                    HEAD.push(data_push = data_push , celda_inicio = celda_inicio)
+            except Exception as e:
+                return False
 
-        # paso del tablero al rango principal..... de esta forma puedo imprimir con Prango...in the future
-        self.tablero_to_rango()
-        # colocando el pie
-        lst_length = self.get_lst_max_filas( rango = self.rango_tablero )
-        print(lst_length)
-        lst_num_faltan = [ self.total_len - int(length) for length in lst_length ]
-        # lst_num_faltan = [ self.total_len - self.pad_x for length in lst_length ]
-        for i, faltan in enumerate(lst_num_faltan):
-            self.xy(fila=i, columna= self.celda_fin.columna, valor=f'{self.ESPACIO * (faltan + self.pad_x)}█')
-        self.tablero_to_rango()
+        # print(f'{'█'*self.max_len}')
 
-        # paso del tablero al rango principal..... de esta forma puedo imprimir con Prango
-        PIE.tablero_to_rango()
-        # colocando el pie
-        lst_length_pie = PIE.get_lst_max_filas( rango = PIE.buscar_rango(PIE.BASE_RANGO_TABLERO) )
-        print(lst_length_pie)
-        lst_num_faltan_pie = [ self.total_len - int(length) for length in lst_length_pie ]
-        for i, faltan in enumerate(lst_num_faltan_pie):
-            PIE.xy(fila=i, columna= PIE.celda_fin.columna, valor=f'{self.ESPACIO * (faltan + self.pad_x)}█')
-        PIE.tablero_to_rango()
+        """ ■■■ COLOCO EL BODY ■■■  """
+        # ■■■ SACO UNA LISTA CON EL NUMERO DE CARACTERES QUE TE FALTAN HASTA EL MARCO DERECHO
+        try:
+            lst_length = self.get_lst_max_filas()
+            lst_num_faltan = [ self.max_len - int(length) for length in lst_length ]
 
+            # ■■■ REESCRIBO LA CABECERA ASIGNANDO EL ÚLTIMO CARACTER
+            # lst_num_faltan = [ self.max_len - self.pad_x for length in lst_length ]
+            for i, faltan in enumerate(lst_num_faltan):
+                celda_inicio = HEAD.celda_fin.sumar_filas(filas = i) 
+                data_push = f'{self.ESPACIO * ( faltan + self.pad_x )}█'
 
-    # ╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦
-    #       """ -  IMPRESION DE BRACKETS - """
-    # ╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦       
-    def imprimir(self):
+                self.push( data_push = data_push , celda_inicio = celda_inicio )
+        except Exception as e:
+            return False
+        
+        """ ■■■ COLOCO EL PIE ■■■  """
+        # ■■■ SACO UNA LISTA CON EL NUMERO DE CARACTERES QUE TE FALTAN HASTA EL MARCO DERECHO
+        if PIE:
+            try:
+                lst_length_pie = PIE.get_lst_max_filas()
+                lst_num_faltan_pie = [ self.max_len - int(length) for length in lst_length_pie ]
+                
+                # REESCRIBO LA CABECERA ASIGNANDO EL ÚLTIMO CARACTER 
+                # lst_num_faltan = [ self.max_len - self.pad_x for length in lst_length ]
+                for i, faltan in enumerate(lst_num_faltan_pie):
+                    celda_inicio = HEAD.celda_fin.sumar_filas(filas = i) 
+                    data_push = f'{self.ESPACIO * ( faltan + self.pad_x )}█'
+
+                    PIE.push( data_push = data_push , celda_inicio = celda_inicio )                
+            except Exception as e:
+                return False
+
+        """ ■■■ CARGO TODOS LOS RANGOS EXCEPTO LOS GHOST """
+        HEAD.pull_all() if HEAD else None
+        self.pull_all() 
+        PIE.pull_all()  if PIE else None
+
+        return True
+    
+    """ ■254  █219  ▄220  ▀223  ••••• LE PONEMOS LOS BRACKETS A FRANKY •••••• """
+    # ████████████████████████████████████████████████████████████████████████████
+    def imprimir(self, sp_columna:int = 0 , **kwargs):
         """ ■■■ IMPRIME UN OBJETO BRACKETS EN LA TERMINAL SEGUN LA CONFIGURACION ANTES ESTABLECIDA.
         """
+        # CACHO  LOS DATOS DE ENTRADA
+        ancho_columna = kwargs.get('ancho', None)  # Si no existe, usa 0
+        lista = kwargs.get('lista', None)  # Si no existe, usa 0
+
+
+        if not self.preparar_impresion(): 
+            print('\n\nERROR AL PREPARAR LA IMPRESION :(\n\n')
+            return False
+
+        # CACHO LA CABECERA Y EL PIE
+        HEAD = self.dicc_franky.get('head', None)
+        PIE = self.dicc_franky.get('pie', None)
+
         print()
-        print(f'{'▀' * ( maximo )}')        #220
-        # HEAD.to_print(b_ajustado = False, numSP=0, b_columnas_head = False    , b_num_filas=False, pad_x=0)
-        HEAD.imprimir( nombre_rango = HEAD.BASE_RANGO_TABLERO, column_adjust = 0 , pad_x = 0)
-        print(f'{'▄' * ( maximo  )}')          #220
+        # ________________ IMPRIME UNA LINEA HORIZONTAL DEL MISMO TAMAÑO QUE EL self.max_len 
+        print(f'{'▀' * ( self.max_len )}')            #223                
         
-        self.pull(rango='')
-        self.imprimir(desde = 1, hasta =25, column_adjust = 0 , pad_x = 0 )
+        # ••••••• CONTENIDO •••••••
+        HEAD.imprimir( sp_columna = 0 , ancho = 0 )                     # ■■ MODO LITERAL PURO
+        
+        # ________________ IMPRIME UNA LINEA HORIZONTAL DEL MISMO TAMAÑO QUE EL self.max_len 
+        print(f'{'▄' * ( self.max_len  )}')           #220
 
-        print(f'{'▀' * ( maximo )}')    
-        PIE.imprimir( nombre_rango = PIE.BASE_RANGO_TABLERO, column_adjust = 0, pad_x = 0)
-        print(f'{'▀' * ( maximo )}')        #223 ■
-        # print(f'{'■' * ( maximo + self.x_pad + 2 )}')        #223 ■
+        # ••••••• CONTENIDO •••••••
+        super().imprimir( sp_columna = 0 , ancho = 0 )
 
-        self.preparar_impresion()
-        super.imprimir()
+        # ________________ IMPRIME UNA LINEA HORIZONTAL DEL MISMO TAMAÑO QUE EL self.max_len 
+        print(f'{'▀' * ( self.max_len )}')                            
 
+        # ••••••• CONTENIDO •••••••
+        PIE.imprimir( sp_columna = 0 , ancho = 0 )        
 
+        # ________________ IMPRIME UNA LINEA HORIZONTAL DEL MISMO TAMAÑO QUE EL self.max_len 
+        print(f'{'▀' * ( self.max_len )}')                            #223 ■ up
+        
     # CAMBIA EL ESTILO(CARACTERES DE CABECERA, PIE, PRE-NUM , POST-NUM )
     def style(self, y_head:str = '', head_datapush:str = '' ,  head_y:str = '' ,  y_pie:str = '' , marco_h:str = '' , pie_datapush:str = '' , pie_y:str= '' , pad_x:int = 0 , x_pad:int = 0):
         """ ■■■■■ Cambia el estilo de los caracteres del menu 
@@ -2633,13 +2702,20 @@ class Brackets(Tablero):
         if y_head: self.y_head = y_head
         if head_datapush: self.head_datapush = head_datapush
         if head_y: self.head_y = head_y
+
+        if x_pad: self.x_pad = x_pad
         if marco_h: self.marco_h = marco_h
+        if pad_x: self.pad_x = pad_x
+        
         if y_pie: self.y_pie = y_pie
         if pie_datapush: self.pie_datapush = pie_datapush
         if pie_y: self.pie_y = pie_y
-        if pad_x: self.pad_x = pad_x
-        if x_pad: self.x_pad = x_pad
-    
+
+        """ HABRÁ QUE LLAMAR A SELF.MARCO_LATERAL PARA ESTABLECER LOS LATERALES NUEVOS """
+
+        """ SI CAMBIA PIE_DATAPUSH O HEAD_DATAPUSH HAY QUE HACER PULL_ALL PARA QUE SE RECONOZCA EN TODOS LOS RANGOS """
+
+    """ CUANDO TODO ACABE LE METO COLOR A LOS MARGEES....QUE CHULO!! .... VERSION CON DEPENDENCIAS :( """
     # def texto_fuente_color(self, texto, fuente="mini", color=Fore.CYAN):
     #     ascii_art = pyfiglet.figlet_format(texto, font=fuente)
     #     return color + ascii_art + Style.RESET_ALL

@@ -7,7 +7,7 @@ import os
 # El objeto de estas pruebas xxxxxxxxxxxxxxxxxxxxxxxxxx
 # from classMenuDvd.Tablero_X_Men import Rangutan as Rangutan
 from classMenuDvd.Tablero_X_Men import Rango as Rango
-from classMenuDvd.Tablero_X_Men import Tablero
+from classMenuDvd.Tablero_X_Men import F_r_a_n_k_y
 
 # mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 # El Menu de todo Esto mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
@@ -20,11 +20,10 @@ from classTeclado.Sdata import Sdata
 from classTeclado.Sdata import StringTo as VAL
 
 # ====================================================================================
-# DEF: Desarrollo y memoria de la clase Tablero. 
+# DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ====================================================================================
-# TABLERO = Rangutan(total_columnas_tablero=50, total_filas_tablero=30, valor_inicial='-')
-# TABLERO = None
-TABLERO = Tablero(total_columnas_tablero = 10, total_filas_tablero = 20, valor_inicial='-')
+F_RANK_Y = F_r_a_n_k_y(dimension =  "20x30" , head_datapush = "Mensaje Entrada" , pie_datapush = "Mensaje Salida" )
+
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 #                               XINDEX 
@@ -34,15 +33,15 @@ def main():
     # 1 ■■■■■■■■■■ INSTANCIO EL OBJETO XINDEX 
     The_X_Men = XindeX()
     # 2 ■■■■■■■■■■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS ╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬
-    The_X_Men.addX(titulo='MenuPpal',  padre=None, ipadre=None,  
+    The_X_Men.addX(titulo='MenuPpal',  padre=None, ipadre=None ,  
                     fraseHead="| - M A I N    O V E R   T A B L E R O - "  , 
-                    lst_items=[ ("TABLERO" , info_TABLERO) , ('IMPRIMIR', info_IMPRIMIR) , ("GET" , info_GETTING) , ("PUSH" , info_push) , ("DEL" , info_DEL) , ("RANGOS" , info_RANGO) , ('MISCELANEA', None)] 
+                    lst_items=[ ("F_RANK_Y" , info_TABLERO) , ('IMPRIMIR', info_IMPRIMIR) , ("GET" , info_GETTING) , ("PUSH" , info_push) , ("DEL" , info_DEL) , ("RANGOS" , info_RANGO) , ('MISCELANEA', None)] 
                     )
-    The_X_Men.addX( titulo='SUB_CREAR', padre='MenuPpal' , ipadre="TABLERO"  , lst_items = [("CREAR Tablero",crear_tablero), ("INICIAR Tablero", iniciar_tablero)] )  
+    The_X_Men.addX( titulo='SUB_CREAR', padre='MenuPpal' , ipadre="F_RANK_Y"  , lst_items = [("CREAR FRANKY",crear_tablero), ("INICIAR Tablero", iniciar_tablero)] )  
     The_X_Men.addX( titulo='SUB_IMPR' , padre='MenuPpal' , ipadre="IMPRIMIR" , lst_items = [("IMPRIMIR Modo Max sin/sp",print_max_ssp),("IMPRIMIR Modo Max con/sp",print_max_csp) , ("IMPRIMIR Modo Literal",print_literal) , ('IMPRIMIR Modo Fixed sin/sp', print_fixed_ssp), ("IMPRIMIR Modo Fixed con/sp",print_fixed_csp), ('IMPRIMIR Modo Personal', print_personal), ('IMPRIMIR Ambbigous', print_ambigous), ('IMPRIMIR RANGO', print_rango)] )
     The_X_Men.addX( titulo='SUB_GET'  , padre='MenuPpal' , ipadre="GET"      , lst_items = [("GETTING Fila",get_fila), ("GETTING Columna",get_columna), ("GETTING Valor By Fila-Columna", get_fila_columna), ("GETTING Valor By Celda(A:0)", get_celda), ("GETTING Matriz Values", get_matriz_values)])
     The_X_Men.addX( titulo='SUB_PUSH' , padre='MenuPpal' , ipadre="PUSH"     , lst_items = [("PUSH MATRIZ",matriz_to_tablero), ("PUSH LISTA", push_lista) ,("PUSH OVER Fila",push_valor_over_fila), ("PUSH OVER Column",push_valor_over_columna), ('PUSH Valor By Celda (C:3)', push_celda), ('PUSH valor by fila / columna', push_fila_columna)] )
-    The_X_Men.addX( titulo='SUB_DEL'  , padre='MenuPpal' , ipadre="DEL"      , lst_items = [("DEL Fila Over TABLERO",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
+    The_X_Men.addX( titulo='SUB_DEL'  , padre='MenuPpal' , ipadre="DEL"      , lst_items = [("DEL Fila Over F_RANK_Y",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
     The_X_Men.addX( titulo='SUB_RANGOS', padre='MenuPpal', ipadre="RANGOS"   , lst_items = [("CREAR Rango",crear_rango), ("BUSCAR Rango",buscar_rango), ("ELIMINAR Rango",delete_rango) , ('VER INFO Rangos Tablero', ver_info_rangos), ('PULL TO RANGO', pull)] )  
     The_X_Men.addX( titulo='SUB_MISC'  , padre='MenuPpal', ipadre="MISCELANEA" , lst_items=[("Prueba Impresion Masiva" , impresion_masiva), ('ULTIMA FILA USADA', last_fila_used)] )    
 
@@ -52,14 +51,14 @@ def main():
     print(f"::: THE END en MAIN() ::: {retorno if retorno else 'no retorno'} ")    
     
 
-# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  TABLERO  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  F_RANK_Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def info_TABLERO():
     print(""" 
         ■■■■■■■■  I N F O R M E   T A B L E R O    ■■■■■■■■
 
-        TABLERO CREA UN MARCO DE CELDAS VIRTUALES DONDE SE PUEDEN  IMPRIMIR, OBTENER Y DEVOLVER DATOS EN MÚLTIPLES FORMATOS EN EL SCREEN.
-        BRACKETS, CREA UN TABLERO CON HEAD, BODY Y PIE .... SIRVE PARA XindeX.
-        BADAT, CREA UN TABLERO PARA VISUALIZAR LOS DATOS DE LAS TABLAS DE UNA BASE DE DATOS..... ON PROYECT ;)
+        F_RANK_Y CREA UN MARCO DE CELDAS VIRTUALES DONDE SE PUEDEN  IMPRIMIR, OBTENER Y DEVOLVER DATOS EN MÚLTIPLES FORMATOS EN EL SCREEN.
+        BRACKETS, CREA UN F_RANK_Y CON HEAD, BODY Y PIE .... SIRVE PARA XindeX.
+        BADAT, CREA UN F_RANK_Y PARA VISUALIZAR LOS DATOS DE LAS TABLAS DE UNA BASE DE DATOS..... ON PROYECT ;)
 
         Puedes: 
         ■ [Crear] Tableros: Crea un marco para imprimir datos. Es un Rango, que a su vez es un Conjunto Ordenado y con nombre de Objetos Celdas.
@@ -74,9 +73,9 @@ def info_TABLERO():
 
     """)
 
-# CREA UN TABLERO Y BORRA EL ANTERIOR.
+# CREA UN F_RANK_Y Y BORRA EL ANTERIOR.
 def crear_tablero(): 
-    global TABLERO
+    global F_RANK_Y
     print()
     f_c = Sdata.get_data( key_dict='filas', tipo=int, permite_nulo=False, msg_entrada='\nIntroduce numero de Filas')
     f_c = Sdata.get_data( dicc= f_c, key_dict='columnas', tipo=int, permite_nulo=False, msg_entrada='\nIntroduce numero de columnas')
@@ -86,19 +85,19 @@ def crear_tablero():
     if continuar['if']==False: 
         print('Crear Anulado... Chaoooo')
         return
-    TABLERO = Tablero(total_columnas_tablero = f_c['columnas'], total_filas_tablero = f_c['filas'], valor_inicial='-')
-    print('\nCREAR TABLERO ;)\n')
+    F_RANK_Y = Tablero(total_columnas_tablero = f_c['columnas'], total_filas_tablero = f_c['filas'], valor_inicial='-')
+    print('\nCREAR F_RANK_Y ;)\n')
 
-# PONE EL MISMO VALOR EN TODO EL TABLERO.
+# PONE EL MISMO VALOR EN TODO EL F_RANK_Y.
 def iniciar_tablero():
-    global TABLERO 
+    global F_RANK_Y 
     val = Sdata.get_data( key_dict='val', tipo=str, permite_nulo = True , msg_entrada='\nValor Inicial (este Valor Se pondrá en toda la Tabla) ')    
     # Seguridad_____________
     continuar = Sdata.get_data( key_dict='if', tipo=str, permite_nulo = True , msg_entrada=f'\nSeguro que Quieres Continuar?')    
     if continuar['if']==False: 
         print('Iniciar Anulado... Chaoooo\n')
         return
-    TABLERO.iniciar(valor = val['val'])
+    F_RANK_Y.iniciar(valor = val['val'])
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  IMPRIMIR  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def info_IMPRIMIR():
@@ -122,61 +121,61 @@ def info_IMPRIMIR():
     """)
 
 def print_max_ssp():
-    global TABLERO
+    global F_RANK_Y
     # print() 
     # val = Sdata.get_data( key_dict='val', tipo=int, permite_nulo = True , msg_entrada='\nTamaño Columna (0 by def)')    
     print('\nI m p r i m i r    M a x  s/sp')    
     print('ancho columna = MAX  |  sp_columna = 0')    
     
-    TABLERO.imprimir()
+    F_RANK_Y.imprimir()
 
 def print_max_csp():
-    global TABLERO  
+    global F_RANK_Y  
     dat = Sdata.get_data( key_dict='P', tipo = int , permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
     print('\nI m p r i m i r    M a x  c/sp')    
     
-    TABLERO.imprimir(sp_columna = dat['P'])    
+    F_RANK_Y.imprimir(sp_columna = dat['P'])    
 def print_literal():
-    global TABLERO  
+    global F_RANK_Y  
     print('\nI m p r i m i r   L i t e r a l  P u r o')    
     print('ancho columna = 0  |  sp_columna = 0')
 
-    TABLERO.imprimir( ancho = 0 , sp_columna = 0 )
+    F_RANK_Y.imprimir( sp_columna = 0 , ancho = 0)
 def print_fixed_ssp():
-    global TABLERO  
+    global F_RANK_Y  
     print('\nI m p r i m i r   F i x e d  s/sp\n')    
     print('sp_columna = 0')
     
     dat = Sdata.get_data( key_dict='x', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA')
 
-    TABLERO.imprimir( ancho = dat['x'] , sp_columna = 0 )
+    F_RANK_Y.imprimir( ancho = dat['x'] , sp_columna = 0 )
 
 def print_fixed_csp():
-    global TABLERO  
+    global F_RANK_Y  
     print('\nI m p r i m i r   F i x e d  c/sp\n')    
     dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA ')
     dat = Sdata.get_data( dicc= dat, key_dict='B', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
 
-    TABLERO.imprimir( ancho = dat['A'] , sp_columna = dat['B'] )
+    F_RANK_Y.imprimir( ancho = dat['A'] , sp_columna = dat['B'] )
 
 def print_personal():
-    global TABLERO  
+    global F_RANK_Y  
     print('\nI m p r i m i r   P e r s o n a l  c/sp \n')    
     print(f'lista = [5,3,4,1,3,2]  |  sp_columna = 3')
     
-    TABLERO.imprimir( lista = [5,3,4,1,3,2] , sp_columna = 3 )
+    F_RANK_Y.imprimir( lista = [5,3,4,1,3,2] , sp_columna = 3 )
 
 def print_ambigous():
-    global TABLERO  
+    global F_RANK_Y  
     print('\nI m p r i m i r   A m b i g u o u s\n')    
     print(f'lista = [3, 4, 6]  |   sp_columna = 5')
     
-    TABLERO.imprimir( ancho = 3 , lista = [3, 4, 6] , sp_columna = 5 )
+    F_RANK_Y.imprimir( ancho = 3 , lista = [3, 4, 6] , sp_columna = 5 )
 
 def print_rango():
     dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='\nINTRODUCE EL RANGO A IMPRIMIR')
     
-    rango = TABLERO.buscar_rango(nombre_rango = dat['R'])
+    rango = F_RANK_Y.buscar_rango(nombre_rango = dat['R'])
     if not rango:
         print(f'Rango {dat['R']} NOT FOUND :(  ')
         return
@@ -188,70 +187,70 @@ def info_GETTING():
     print(""" 
         ■■■■■■■■  I N F O R M E   G E T T I N G    ■■■■■■■■
 
-        OBTENEMOS DATOS DEL TABLERO.
+        OBTENEMOS DATOS DEL F_RANK_Y.
 
-        ■ getting = TABLERO.getting( celda = cel_v['celda'] , b_valor=True )  => Devuelve el valor de la celda. el Valor va Tipado.
-        ■ getting = TABLERO.getting( celda = cel_v['celda'] , b_valor=False ) => Devuelve el Objeto Celda.
+        ■ getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=True )  => Devuelve el valor de la celda. el Valor va Tipado.
+        ■ getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=False ) => Devuelve el Objeto Celda.
         
-        ■ getting = TABLERO.getting( fila=fc['f'], columna=fc['c'], b_valor=False )     => Devuelve el Objeto Celda.
-        ■ getting = TABLERO.getting( fila=fc['f'], columna=fc['c'], b_valor=True )      => Devuleve el valor de la celda definida por fila y columna.
+        ■ getting = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=False )     => Devuelve el Objeto Celda.
+        ■ getting = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=True )      => Devuleve el valor de la celda definida por fila y columna.
 
-        ■ getting = TABLERO.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=True )    => Devuelve una matriz de filas de valores desde 'fila' hasta 'fila_to'
-        ■ getting = TABLERO.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=False )   => Devuelve una matriz de filas de celdas desde 'fila' hasta 'fila_to' 
+        ■ getting = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=True )    => Devuelve una matriz de filas de valores desde 'fila' hasta 'fila_to'
+        ■ getting = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=False )   => Devuelve una matriz de filas de celdas desde 'fila' hasta 'fila_to' 
 
-        ■ getting = TABLERO.getting( columna=col['f'], columna_to=col['t'], b_valor=True ) => Devuelve una matriz de columnas de valores desde 'columna' hasta 'columna_to'
-        ■ getting = TABLERO.getting( columna=col['f'], columna_to=col['t'], b_valor=False ) => Devuelve una matriz de columnas de celdas desde 'columna' hasta 'columna_to'
+        ■ getting = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=True ) => Devuelve una matriz de columnas de valores desde 'columna' hasta 'columna_to'
+        ■ getting = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=False ) => Devuelve una matriz de columnas de celdas desde 'columna' hasta 'columna_to'
 
         ■ get_values() => Devuelve la matriz de valores de tablero.(list de list)
         ■ get_lst_rangos()  => Devuelve la lista de los rangos usados en tablero (todos los de fila y columna como minimo.)
 
 
     """)
-# RETORNA UN VALOR DEL TABLERO CUANDO INTRODUCES UNA Cimprime_a_caponELDA (A:0, C:3)
+# RETORNA UN VALOR DEL F_RANK_Y CUANDO INTRODUCES UNA Cimprime_a_caponELDA (A:0, C:3)
 def get_celda():
     cel_v = Sdata.get_data( key_dict='celda', tipo=str, permite_nulo = True , msg_entrada='INTRODUCE CELDA ')
     cel_v = Sdata.get_data(dicc=cel_v , key_dict='elige', tipo='BETWEEN', permite_nulo = True , msg_entrada='Elige Entre: VALOR = 1 , CELDA = 2', valores_between=[1,2])
 
     if cel_v['elige'] == 1:
-        getting = TABLERO.getting( celda = cel_v['celda'] , b_valor=True )
+        getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=True )
     elif cel_v['elige'] == 2:
-        getting = TABLERO.getting( celda = cel_v['celda'] , b_valor=False )
+        getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=False )
     else:
         return None
 
     print(getting) if getting else f'GET CELDA :('
 
-# OBTIENE UN VALOR DEL TABLERO x FILA Y COLUMNA
+# OBTIENE UN VALOR DEL F_RANK_Y x FILA Y COLUMNA
 def get_fila_columna(): 
-    global TABLERO
+    global F_RANK_Y
     fc = Sdata.get_data( key_dict='f', tipo=int ,  permite_nulo=False, msg_entrada='INTRODUCE FILA ')    
     fc = Sdata.get_data( dicc = fc, key_dict='c', tipo=int ,  permite_nulo=False, msg_entrada='INTRODUCE COLUMNA ')    
-    getting = TABLERO.getting( fila=fc['f'], columna=fc['c'], b_valor=False )
+    getting = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=False )
     print(getting) if getting else f'GETTING :('
 
 # OBTIENE UNA FILA
 def get_fila():
-    global TABLERO
+    global F_RANK_Y
     print('OBTIENE UNA LISTA DE DICCIONARIO DE UNA FILA ENTERA')
     dh = Sdata.get_data( key_dict='fd', tipo=int ,  permite_nulo=False, msg_entrada ='(Get Fila) INTRODUCE FILA DESDE ')    
     dh = Sdata.get_data( dicc=dh , key_dict='fh', tipo=int ,  permite_nulo=False, msg_entrada='(Get Fila) INTRODUCE FILA HASTA ')    
 
-    getting = TABLERO.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=True )
+    getting = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=True )
     print(getting) if getting else f'GETTING :('
 
 # OBTIENE UNA COLUMNA
 def get_columna():
-    global TABLERO
+    global F_RANK_Y
     col = Sdata.get_data( key_dict='f', tipo=int, msg_entrada='(GET COLUMNA )INTRODUCE COLUMNA DESDE')    
     col = Sdata.get_data( dicc= col, key_dict='t', tipo=int, msg_entrada='(GET COLUMNA )INTRODUCE COLUMNA HASTA')    
 
-    # lst_columnas = TABLERO.get_columnas(columna_from=col['f'], columna_to=col['t'], b_valor=True)
-    getting = TABLERO.getting( columna=col['f'], columna_to=col['t'], b_valor=True )
+    # lst_columnas = F_RANK_Y.get_columnas(columna_from=col['f'], columna_to=col['t'], b_valor=True)
+    getting = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=True )
     print (getting) if getting else f'GET COLUMNAS :('
 
 def get_matriz_values():
-    global TABLERO
-    lst_values = TABLERO.get_values()
+    global F_RANK_Y
+    lst_values = F_RANK_Y.get_values()
     print(lst_values)
 
 
@@ -260,31 +259,31 @@ def info_DEL():
     print(""" 
         ■■■■■■■■  I N F O R M E   D E L E T E   ■■■■■■■■
 
-        ELIMINA LOS DATOS DEL TABLERO PONIENDO EL VALOR_INICIAL DE TABLERO.
+        ELIMINA LOS DATOS DEL F_RANK_Y PONIENDO EL VALOR_INICIAL DE F_RANK_Y.
         
     """)
-# PONE EL VALOR DE TABLERO.valor_inicial EN TODO EL TABLERO.
+# PONE EL VALOR DE F_RANK_Y.valor_inicial EN TODO EL F_RANK_Y.
 def del_celda():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='F', tipo=int, msg_entrada='INTRODUCE FILA A BORRAR')    
     dat = Sdata.get_data( dicc = dat, key_dict='C', tipo=str, msg_entrada='INTRODUCE COLUMNA A BORRAR [0, "a", "A"] ')
     
-    # OBTENEMOS LA CELDA DEL TABLERO
-    celda = TABLERO.getting(fila=dat['F'], columna=dat['C'])    # b_valor = False byDef
+    # OBTENEMOS LA CELDA DEL F_RANK_Y
+    celda = F_RANK_Y.getting(fila=dat['F'], columna=dat['C'])    # b_valor = False byDef
     if not celda: return
 
     # LE PONEMOS EL VALOR INICIAL EN SU LUGAR
     
-    TABLERO.delete(fila=dat['F'], columna=dat['C'])
-    # TABLERO.push(data_push=TABLERO.get_valor_inicial(), celda_inicio=celda.nombre_celda)
+    F_RANK_Y.delete(fila=dat['F'], columna=dat['C'])
+    # F_RANK_Y.push(data_push=F_RANK_Y.get_valor_inicial(), celda_inicio=celda.nombre_celda)
 
 # ELIMINA LOS VALORES DE TODA UNA FILA Y DEJA EL VALOR INICIAL
 def del_fila():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='F', tipo=int, msg_entrada='INTRODUCE FILA TO DEL')        
     
     # ■■ OBTENGO LA FILA A BORRAR. AQUÍ SE PODRÍAN ELIMINAR VARIAS FILAS A LA VEZ.
-    matriz = TABLERO.getting(fila=dat['F'], fila_to=dat['F'] , b_valor = False )
+    matriz = F_RANK_Y.getting(fila=dat['F'], fila_to=dat['F'] , b_valor = False )
     if not matriz: return    
 
     # UN AVISO AL ELIMINAR, ES CORTESÍA
@@ -293,17 +292,17 @@ def del_fila():
         print('Crear Anulado... Chaoooo') 
         return 
     # ■■ OPERO. TB PUEDO HACER UN PUSH DEL VALOR INICIAL SOBRE LA FILA CON REPETIR = TRUE 
-    TABLERO.delete(fila=dat['F'])
+    F_RANK_Y.delete(fila=dat['F'])
     # for fila in matriz:
     #     for celda in fila:
-    #         celda.valor = TABLERO.get_valor_inicial()
+    #         celda.valor = F_RANK_Y.get_valor_inicial()
 
 # ELIMINA LOS VALORES DE TODA UNA COLUMNA Y DEJA EL VALOR INICIAL
 # USO OTRO MÉTODO(PUSH) DISTINTO QUE EN DEL_FILA (OPERO)
 def del_columna():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='C', tipo=str, msg_entrada='INTRODUCE LA COLUMNA A BORRAR [0, "a", "A"] ')    
-    celda = TABLERO.get_celda(fila=0, columna=dat['C'])
+    celda = F_RANK_Y.get_celda(fila=0, columna=dat['C'])
     if not celda: 
         return
     # UN AVISO AL ELIMINAR, ES CORTESÍA
@@ -312,8 +311,8 @@ def del_columna():
         print('Crear Anulado... Chaoooo') 
         return 
 
-    TABLERO.delete(columna = celda.columna)
-    # TABLERO.push(data_push=TABLERO.get_valor_inicial(), celda_inicio=f'{celda.letra}:0', b_lineal=False, repetir=True, eje='Y')
+    F_RANK_Y.delete(columna = celda.columna)
+    # F_RANK_Y.push(data_push=F_RANK_Y.get_valor_inicial(), celda_inicio=f'{celda.letra}:0', b_lineal=False, repetir=True, eje='Y')
 
 
 
@@ -321,9 +320,9 @@ def del_columna():
 def info_RANGO():
     print(""" 
         ■■■■■■■■  I N F O R M E   R A N G O   ■■■■■■■■
-    GESTIONA LA LISTA lst_rangos del Objeto TABLERO.
+    GESTIONA LA LISTA lst_rangos del Objeto F_RANK_Y.
 
-    • [crear_rango] Dentro del Objeto TABLERO se pueden creaar Objetos Rango() .... self.lst_rangos(list)
+    • [crear_rango] Dentro del Objeto F_RANK_Y se pueden creaar Objetos Rango() .... self.lst_rangos(list)
                   Se necesita un nombre(str) y una dimension(str) que puede ser: celda_fin  ó  filasXcolumnas
                   [valor_entrada] Se va a introducir siempre 'plano' si es un iterable y su valor si no es iterable. puede ser una matriz.
     
@@ -331,17 +330,17 @@ def info_RANGO():
     
     • [delet e_rango] = Elimina un Objeto Rango de self.lst_rangos. Devuelve el objeto Rango.
     
-    • [ver_info_rangos] = Da información de los rangos de TABLERO. puedes filtrar X  like_name y X  flag   para el listado.
+    • [ver_info_rangos] = Da información de los rangos de F_RANK_Y. puedes filtrar X  like_name y X  flag   para el listado.
     
-    • [pull] = Lleva los datos desde TABLERO hasta el rango pasado como argumento.
+    • [pull] = Lleva los datos desde F_RANK_Y hasta el rango pasado como argumento.
     
-    • [pull_All] = Lleva los datos desde TABLERO hasta todos los rangos. Admite FILTRO LIKE para nombre.
+    • [pull_All] = Lleva los datos desde F_RANK_Y hasta todos los rangos. Admite FILTRO LIKE para nombre.
 
     """)
 
-#  CREACION DE UN RANGO DENTRO DE TABLERO
+#  CREACION DE UN RANGO DENTRO DE F_RANK_Y
 def crear_rango():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='R', tipo=str, msg_entrada='NOMBRE DEL RANGO')    
     dat = Sdata.get_data( dicc= dat, key_dict='C', tipo=str, msg_entrada='CELDA DE INICIO ( A:0 ) ')    
     dat = Sdata.get_data( dicc= dat, key_dict='D', tipo=str, msg_entrada='DIMENSION ( 3x4 ) ó  CELDA-FIN ( M:8 )')  
@@ -350,41 +349,41 @@ def crear_rango():
 
     # print('RANGO CREADO :)') if rango else f'REVISA LOS DATOS DE ENTRADA, EL RANGO NO HA SIDO CREADO :('
 
-    rango = TABLERO.crear_rango(nombre=dat['R'], celda_inicio=dat['C'], dimension=dat['D'])
+    rango = F_RANK_Y.crear_rango(nombre=dat['R'], celda_inicio=dat['C'], dimension=dat['D'])
     print('RANGO CREADO :)') if rango else f'REVISA LOS DATOS DE ENTRADA, EL RANGO NO HA SIDO CREADO :('
 
 # BUSCAR UN RANGO POR NOMBRE
 def buscar_rango():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='n', tipo=str, msg_entrada='NOMBRE DEL RANGO A BUSCAR', permite_nulo=True)    
     if dat['n'] == '':
-        print(TABLERO)
+        print(F_RANK_Y)
     else:
-        rango = TABLERO.buscar_rango(nombre_rango=dat['n'])
+        rango = F_RANK_Y.buscar_rango(nombre_rango=dat['n'])
         print (rango) if rango else f'BUSCAR RANGO :('
 
 def delete_rango():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='R', tipo=str, msg_entrada='NOMBRE DEL RANGO A ELIMINAR')    
-    # rango = TABLERO.delete_rango(rango = dat['R'])
-    retorno = TABLERO.delete(rango=dat['R'], b_rango=True)
+    # rango = F_RANK_Y.delete_rango(rango = dat['R'])
+    retorno = F_RANK_Y.delete(rango=dat['R'], b_rango=True)
     print(retorno) if retorno else f'BORRAR RANGO :('
 
 def ver_info_rangos():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='N', tipo=str, msg_entrada='NOMBRE DEL RANGO A BUSCAR', permite_nulo=True)    
     dat = Sdata.get_data( dicc = dat, key_dict='L', tipo=str, msg_entrada='LIKE NAME', permite_nulo=True)    
     dat = Sdata.get_data( dicc = dat, key_dict='F', tipo=str, msg_entrada='FLAG', permite_nulo=True)    
-    TABLERO.ver_rangos(nombre_rango = dat['N'] , like_name = dat['L'] , flag = dat['F'])
+    F_RANK_Y.ver_rangos(nombre_rango = dat['N'] , like_name = dat['L'] , flag = dat['F'])
        
 def pull():    
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='R', tipo=str, msg_entrada='NOMBRE DEL RANGO A BUSCAR( NULL = ALL )', permite_nulo=True)    
 
     if dat['R'] == '':       # BUSCA TODOS LOS RANGOS
-        TABLERO.pull_all()
+        F_RANK_Y.pull_all()
     else:
-        TABLERO.pull(rango = dat['R'])
+        F_RANK_Y.pull(rango = dat['R'])
 
 
 
@@ -420,33 +419,33 @@ def info_push():
         █ 6- STR_CELDA      █ 7- STR_REPETIDO_FILA   █ 8- STR_REPETIDO_COLUMNA    █ 9- STR_TO_LISTAWORDS   █ 10- X_TO_CELDA (int, float, bool,...) █
         ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
          
-        ■■■ TABLERO.push( data_push = '◙◙◙' )  ▓  celda_inicio = 'A:0' ▓ b_lineal = False ▓ repetir = False ▓ eje = 'X'
+        ■■■ F_RANK_Y.push( data_push = '◙◙◙' )  ▓  celda_inicio = 'A:0' ▓ b_lineal = False ▓ repetir = False ▓ eje = 'X'
             SI MATRIZ ◙◙◙   Mete la matriz en 'A:0' de forma matricial. ni ■ eje ni ■ repetir tienen efecto.
             SI LIST   ◙◙◙   Mete la lista de forma Horizontal. 
             SI STR    ◙◙◙   Intro 'Loren Ipsum' desde A:0  ocupando una celda.
             SI OTRO   ◙◙◙   Intro X desde A:0 ocupando una celda.
         
-        ■■■ TABLERO.push( data_push = '◙◙◙' , celda_inicio = 'C:3')   ▓ b_lineal = False  ▓ repetir = False ▓ eje = 'X'
+        ■■■ F_RANK_Y.push( data_push = '◙◙◙' , celda_inicio = 'C:3')   ▓ b_lineal = False  ▓ repetir = False ▓ eje = 'X'
             SI MATRIZ ◙◙◙   Mete la matriz en 'C:3' de forma matricial. ni ■ eje ni ■ repetir tienen efecto.
             SI LIST   ◙◙◙   Mete la lista de forma Horizontal.
             SI STR    ◙◙◙   Intro 'Loren Ipsum' desde A:0  ocupando una celda.
             SI OTRO   ◙◙◙   Intro X desde A:0 ocupando una celda.
         
-        ■■■ TABLERO.push( data_push = '◙◙◙', celda_inicio = 'C:3' , b_lineal = False )    ▓ repetir = False ▓ eje = 'X'
+        ■■■ F_RANK_Y.push( data_push = '◙◙◙', celda_inicio = 'C:3' , b_lineal = False )    ▓ repetir = False ▓ eje = 'X'
             SI MATRIZ ◙◙◙   Mete la matriz en C:3 de Forma MATRICIAL (b_lineal = False ). ni ■ eje ni ■ repetir tienen efecto.
             SI LIST   ◙◙◙   Mete la list(items separados por comas) en C:3 , b_lineal no le afecta(una lista siempre es plana), si eje = None, en list pasa a 'X' (horizontal) byDef 
             SI STR    ◙◙◙   Mete el str en C:3. 
                             Si b_lineal = False (byDef) introduce la cadena en la celda. 
             SI OTRO   ◙◙◙   Mete X en C:3.
         
-        ■■■ TABLERO.push( data_push = '◙◙◙', celda_inicio = 'C:3' , b_lineal = True)      ▓ repetir = False ▓ eje = 'X'
+        ■■■ F_RANK_Y.push( data_push = '◙◙◙', celda_inicio = 'C:3' , b_lineal = True)      ▓ repetir = False ▓ eje = 'X'
             SI MATRIZ ◙◙◙   Mete la matriz en C:3 de Forma LINEAL (b_lineal = True ). ni ■ eje ni ■ repetir tienen efecto.
             SI LIST   ◙◙◙   Mete la list(items separados por comas) en C:3 , b_lineal no le afecta(una lista siempre es plana), 
                             Si eje = None es 'X' (horizontal) byDef 
             SI STR    ◙◙◙   Si b_lineal = True introduce la cadena separando las palabras como una lista a partir de la celda en el eje X. DIMESION 1 X n
             SI OTRO   ◙◙◙   Mete X en C:3. [eje] no le afecta. [repetir] no le afecta. [b_lineal] no le afecta. DIMESION 1 X 1
         
-        ■■■ TABLERO.push( data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = True ,  eje = 'Y' , repetir = True  ) 
+        ■■■ F_RANK_Y.push( data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = True ,  eje = 'Y' , repetir = True  ) 
             SI MATRIZ ◙◙◙   Mete la matriz en C:3 de forma LINEAL pero manteniendo la Matriz. ni ■ eje ni ■ repetir tienen efecto.
                             Coge los items de entrada en plano y los mete en la matriz con la dimension según las filas y columnas de data_push.(no ideal)
                             ni [eje] ni [repetir] le afectan. DIMESION n X m
@@ -454,19 +453,19 @@ def info_push():
             SI STR    ◙◙◙   Mete el str en C:3. [eje] = 'Y' no le afecta. [repetir] hace que repita el string  desde C:3 hasta el final de la fila.
             SI OTRO   ◙◙◙   Mete X en C:3. [eje] 'Y' no le afecta. [repetir] no le afecta. [b_lineal] no le afecta. DIMESION 1X1
         
-        ■■■ TABLERO.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'X' , repetir = True )  
+        ■■■ F_RANK_Y.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'X' , repetir = True )  
             SI MATRIZ ◙◙◙ Mete la matriz de forma MATRICIAL. ni ■ eje ni ■ repetir tienen efecto.   DIMESION n X m
             SI LIST   ◙◙◙ Mete la lista de forma lineal sobre el eje X (HORIZONTL). ■ b_lineal no tiene efecto pq una LISTA siempre es LINEAL. DIMESION 1 X n
             SI STR    ◙◙◙ Mete el string en la celda de inicio. DIMESION 1X1 
             SI OTRO   ◙◙◙ Mete el datoX(int, float, bool) en la celda de inicio. DIMESION 1X1
         
-        ■■■ TABLERO.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'X'   )  ▓ repetir = False
+        ■■■ F_RANK_Y.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'X'   )  ▓ repetir = False
             SI MATRIZ ◙◙◙ Mete la matriz de forma MATRICIAL. ni ■ eje ni ■ repetir tienen efecto. DIMESION n X m
             SI LIST   ◙◙◙ Mete la lista de forma lineal sobre el eje X (HORIZONTL)  DIMESION 1Xn
             SI STR    ◙◙◙ Mete el string en la celda de inicio.                  DIMESION 1X1
             SI OTRO   ◙◙◙ Mete el datoX(int, float, bool) en la celda de inicio. DIMESION 1X1
         
-        ■■■ TABLERO.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'Y'   )  ▓ repetir = False
+        ■■■ F_RANK_Y.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'Y'   )  ▓ repetir = False
             SI MATRIZ ◙◙◙ Mete la matriz de forma LINEAL (le da igual la estructura de datos, los va a aplanar y meter uno x uno en la matriz.)
             SI LIST   ◙◙◙ Mete la lista de forma lineal sobre el eje Y (VERTICAL)
             SI STR    ◙◙◙ Mete el string en la celda de inicio. ni ■ eje ni ■ repetir tienen efecto.
@@ -476,33 +475,33 @@ def info_push():
 
 # PUSH MATRIZ
 def matriz_to_tablero():
-    global TABLERO
+    global F_RANK_Y
     matriz = [
         [1, 2, 3],
         [4, 5,6, 0],
         [7, 8, 9]
     ]
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
-    retorno = TABLERO.push(data_push = matriz , celda_inicio = dat['C'] )
+    retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )
     if retorno:    
-        print('\nMATRIZ TO TABLERO\n')
-        TABLERO.imprimir( sp_columna = 3 )
+        print('\nMATRIZ TO F_RANK_Y\n')
+        F_RANK_Y.imprimir( sp_columna = 3 )
 
 # ESTABLECE UN VALOR EN UNA CELDA PIDIENDO FILA Y COLUMNA
 def push_fila_columna():      
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo=False, msg_entrada='INTRODUCE FILA TO PUSH')
     dat = Sdata.get_data( dicc=dat, key_dict='C' , tipo=int, permite_nulo=False, msg_entrada='INTRODUCE COLUMNA TO PUSH')
     dat = Sdata.get_data( dicc=dat, key_dict='V', tipo=str, permite_nulo=False, msg_entrada='INTRODUCE VALOR')
     
-    celda_inicio = TABLERO.getting(fila = dat['F'], columna = dat['C'])
+    celda_inicio = F_RANK_Y.getting(fila = dat['F'], columna = dat['C'])
 
     if celda_inicio:
-        TABLERO.push(data_push = dat['V'], celda_inicio = celda_inicio.nombre_celda , b_lineal=False )
+        F_RANK_Y.push(data_push = dat['V'], celda_inicio = celda_inicio.nombre_celda , b_lineal=False )
 
 # ESTABLECE UN VALOR EN UNA CELDA (A:0)
 def push_celda():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA TO PUSH')
     dat = Sdata.get_data( dicc=dat,  key_dict='V', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE VALOR')
     dat = Sdata.get_data( dicc=dat , key_dict='CL', tipo='between' , msg_entrada='Elige Entre: (L)ista ó (C)adena', permite_nulo=False, valores_between=['L','C'])    
@@ -513,33 +512,33 @@ def push_celda():
     elif dat['CL'] == 'C':
         b_lineal = False
 
-    TABLERO.push(data_push = dat['V'], celda_inicio = dat['C'] , b_lineal = b_lineal)
+    F_RANK_Y.push(data_push = dat['V'], celda_inicio = dat['C'] , b_lineal = b_lineal)
 
 # ESTABLECE UN VALOR EN UNA FILA
 def push_valor_over_fila():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo=False , msg_entrada='INTRODUCE FILA TO PUSH')            
     dat = Sdata.get_data( dicc=dat,  key_dict='V', tipo=str, permite_nulo=True, msg_entrada=f'INTRODUCE VALOR')    
     
-    # celda_inicio = f'{TABLERO.celda_inicio.letra}:{dat['F']}'
-    celda_inicio = TABLERO.getting(celda=f'{TABLERO.celda_inicio.letra}:{dat['F']}')    
+    # celda_inicio = f'{F_RANK_Y.celda_inicio.letra}:{dat['F']}'
+    celda_inicio = F_RANK_Y.getting(celda=f'{F_RANK_Y.celda_inicio.letra}:{dat['F']}')    
 
     if celda_inicio:
-        TABLERO.push(data_push = dat['V'], celda_inicio = celda_inicio.nombre_celda, b_lineal=False, eje='X' , repetir = True )
+        F_RANK_Y.push(data_push = dat['V'], celda_inicio = celda_inicio.nombre_celda, b_lineal=False, eje='X' , repetir = True )
     
 # ESTABLECE UNA COLUMNA
 def push_valor_over_columna():
-    global TABLERO
+    global F_RANK_Y
     dat = Sdata.get_data( key_dict='C', tipo=int, permite_nulo=False, msg_entrada='INTRODUCE COLUMNA TO PUSH')    
     dat = Sdata.get_data( dicc=dat, key_dict='V', tipo=str, permite_nulo=False, msg_entrada=f'INTRODUCE VALOR')    
             
-    celda_inicio = TABLERO.getting(columna=dat['C'], fila=0)
+    celda_inicio = F_RANK_Y.getting(columna=dat['C'], fila=0)
 
     if celda_inicio:
-        TABLERO.push(data_push = dat['V'], celda_inicio = celda_inicio.nombre_celda, b_lineal=False, eje='Y' , repetir = True  )
+        F_RANK_Y.push(data_push = dat['V'], celda_inicio = celda_inicio.nombre_celda, b_lineal=False, eje='Y' , repetir = True  )
 
 def push_lista():
-    global TABLERO
+    global F_RANK_Y
     b_lineal = None
     dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=False)
     dat = Sdata.get_data( dicc=dat , key_dict='i', tipo=str , msg_entrada='INTRODUCE CELDA DE INICIO', permite_nulo=False)
@@ -549,17 +548,17 @@ def push_lista():
     #     b_lineal = True
     # else:
     #     b_lineal = False
-    TABLERO.push(data_push=dat['L'], celda_inicio=dat['i'] , b_lineal=True, eje = dat['VH'])
+    F_RANK_Y.push(data_push=dat['L'], celda_inicio=dat['i'] , b_lineal=True, eje = dat['VH'])
 
 def last_fila_used():
-    global TABLERO
-    ultima_fila_usada = TABLERO.last_fila_used()
+    global F_RANK_Y
+    ultima_fila_usada = F_RANK_Y.last_fila_used()
     print(f'\nULTIMA FILA USADA = {ultima_fila_usada}')
 
 # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 
 def impresion_masiva():
-    global TABLERO
+    global F_RANK_Y
     matriz_pruebas = [  ['wIP', 12, '14', 16], 
                         [23 , '25', 27], 
                         [37, "WIP" , '34' ]]
