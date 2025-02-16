@@ -22,7 +22,7 @@ from classTeclado.Sdata import StringTo as VAL
 # ====================================================================================
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ====================================================================================
-F_RANK_Y = F_r_a_n_k_y(dimension =  "20x30" , head_datapush = "Mensaje Entrada" , pie_datapush = "Mensaje Salida" )
+F_RANK_Y = F_r_a_n_k_y(dimension =  "20x30" , head_datapush = "Mensaje Entrada Algo Mas Largo" , pie_datapush = "Mensaje Salida" )
 
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -135,6 +135,7 @@ def print_max_csp():
     print('\nI m p r i m i r    M a x  c/sp')    
     
     F_RANK_Y.imprimir(sp_columna = dat['P'])    
+
 def print_literal():
     global F_RANK_Y  
     print('\nI m p r i m i r   L i t e r a l  P u r o')    
@@ -592,10 +593,10 @@ def impresion_masiva():
     print('\nI m p r i m i r   A m b i g u o u s   \n')    
     rango.imprimir( ancho = 15 , lista = [3] , sp_columna = 5 )
 
-    tablero = Tablero(total_columnas_tablero = 15, total_filas_tablero = 10, valor_inicial='-')
+    tablero = F_r_a_n_k_y(dimension = "20x30" , head_datapush = "Cabecera de Prueba Masiva" , pie_datapush = "Masive Pie - Salida - ")
 
     # retorno = tablero.push(data_push = matriz_pruebas, celda_inicio = 'C:3' )
-    retorno = tablero.push(data_push = matriz_pruebas, celda_inicio = 'A:1' )
+    retorno = tablero.push(data_push = matriz_pruebas , celda_inicio = "B:1")
     # tablero.push(data_push = [1,2,'3',4,[5,6]], celda_inicio = 'B:1' )
     if retorno:    
         print('\nI m p r i m i r   T a b l e r o   c o n   P u s h \n')
