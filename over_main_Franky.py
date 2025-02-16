@@ -142,6 +142,7 @@ def print_literal():
     print('ancho columna = 0  |  sp_columna = 0')
 
     F_RANK_Y.imprimir( sp_columna = 0 , ancho = 0)
+    
 def print_fixed_ssp():
     global F_RANK_Y  
     print('\nI m p r i m i r   F i x e d  s/sp\n')    
