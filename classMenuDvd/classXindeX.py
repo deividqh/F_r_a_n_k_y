@@ -293,7 +293,7 @@ class MenuDvd():
     # FILA DE SALIR
     def get_row_Salir(self):
         salir =  f'{ self.lst__X_num[0] }'      # 'Opt-' SALIR Siempre es numerado y se pone la de todos
-        salir += f'{'| (Salir).... <<<   |   (Help).... ?   |  (Repeat).... < ' }'  # 'SALIR'
+        salir += f'{'█ (Salir).... <<<   |   (Help).... ?   |  (Repeat).... < ' }'  # 'SALIR'
         salir += f'{ self.lst__num_X[0] }'      # '-' SALIR Siempre es numerado y se pone la de todos
         salir += f'{ MenuDvd.__TAB }'           # TAB('    ')
         salir += f'{''}'                        # ZERO ( 0 )
@@ -833,10 +833,10 @@ class XindeX(MenuDvd):
             # AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
             # ASIGNA VALORES A LAS COLUMNAS:....
             """ >>> La impresion trabaja linea a linea, al trabajar con lista de lista de str, puedo trabajar como matriz y alterar las columnas antes de ser impreso todo como lineas. """
-            self.lst_INICIO = [f'{'|'}{' '*1}' for i in range(len(lst_Str_Valid_Opt_REMAT))]
+            self.lst_INICIO = [f'{'█'}{' '*1}' for i in range(len(lst_Str_Valid_Opt_REMAT))]
             self.lst_2SP = [f'{' '*1}' for i in range(len(lst_Str_Valid_Opt_REMAT))]
             self.lst_LEVEL = [f'{int(row[2])*'    '}' for row in self.lst__men_itm_lev_ape_name_padr_ipadr]
-            self.lst_FIN = [f'{'|'}' for i in range(len(lst_Str_Valid_Opt_REMAT))]
+            self.lst_FIN = [f'{'█'}' for i in range(len(lst_Str_Valid_Opt_REMAT))]
             self.lst_VACIO = [f'{''}' for i in range(len(lst_Str_Valid_Opt_REMAT))]            
 
             
@@ -872,7 +872,7 @@ class XindeX(MenuDvd):
             formato_fila = "{:<" + str(self.total_length) + "}" + "{:<" + str(2) + "}"
             
             # Crear una nueva lista formateada para impresión
-            self.lst_Impresion = [formato_fila.format(line, '|') for line in lst_Mystyca_Transformacion]
+            self.lst_Impresion = [formato_fila.format(line, '█') for line in lst_Mystyca_Transformacion]
             """ >>> Aquí es donde se formatea cada LINEA de Mystyca  con un caracter que será el muro final de cada linea 
             Esto lo hago así por estética, para crear un marco al menú. la LOGICA de Mystica realmente termina enn lst_Mystica_Swap"""
             if not self.lst_Impresion: 
@@ -1088,17 +1088,17 @@ class XindeX(MenuDvd):
         FROM.......Franky-Franky-Franky-Franky-Franky-Franky_Franky-Franky-Franky-Franky
         FROM.......Franky-Franky-Franky-Franky-Franky-Franky_Franky-Franky-Franky-Franky
         """   
-        menu_dvd.style(num_char=self.total_length+1 , char_head='*',char_cuello='*')         
+        menu_dvd.style(num_char=self.total_length+1 , char_head='▀',char_cuello='▄')         
         print(menu_dvd.F_r_a_n_k_Y(bSombrero=True, bCabeza=True, bCuello=True, esNumerado=True)) 
         pass            
         # IMPRIME Mystyca_skin()::: lst_skin formateada en todas sus columnas
         for fila_mystyca_str in self.lst_Impresion:
             print(fila_mystyca_str)                
         pass
-        menu_dvd.style(char_pie='~', num_char=self.total_length+1) 
+        menu_dvd.style(char_pie='▀', num_char=self.total_length+1) 
         print(menu_dvd.F_r_a_n_k_Y(bPie=True))    
         pass
-        menu_dvd.style(char_pie='~', num_char=self.total_length+1)         
+        menu_dvd.style(char_pie='▄', num_char=self.total_length+1)         
         print(menu_dvd.F_r_a_n_k_Y(bPie=True, bSalir=True)) 
         pass
         """ 
@@ -1129,7 +1129,7 @@ class XindeX(MenuDvd):
             else:
                 lst_funcionExe.append(' ( - ) ')
             # __________________________
-            lst_barraFinal.append('|')
+            lst_barraFinal.append('█')
         # _____________________________________
         # self.set_lst_columna_skin(menu_dvd=menu_dvd, lst_skin=self.lst_skin, columna=5, lst_newValues = lst_final_dir)
         # self.set_lst_columna_skin(menu_dvd=menu_dvd, lst_skin=self.lst_skin, columna=6, lst_newValues = lst_funcionExe)
