@@ -170,17 +170,27 @@ def print_fixed_csp():
 def print_personal():
     global F_RANK_Y  
     print('\nI m p r i m i r   P e r s o n a l  c/sp \n')    
-    print(f'lista = [1,2,3,2]  |  sp_between = 1')
+    dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA ')
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
     
-    F_RANK_Y.imprimir( lista = [1,2,3,2] , sp_between = 1 )
+    print(f'lista = [1,2,3,2]  |  sp_between = {dat['S']}  |  ancho = {dat['A']} ')
+
+
+    F_RANK_Y.imprimir( lista = [1,2,3,2] , sp_between = dat['S'], ancho = dat['A'] )
+    # F_RANK_Y.imprimir( lista = [1,2,3,2] , sp_between = dat['S'], ancho = None )
 
 # B7
 def print_ambigous():
     global F_RANK_Y  
     print('\nI m p r i m i r   A m b i g u o u s\n')    
-    print(f'lista = [3, 4, 6]  |  ancho = 1  |  sp_between = 1 ')
     
-    F_RANK_Y.imprimir( ancho = 1 , lista = [3, 4, 6] , sp_between = 1 )
+    # dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA ')
+    dat = Sdata.get_data( key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
+    
+    print(f'lista = [3, 4, 6]  |  sp_between = {dat['S']}  |  ancho = None ')
+
+
+    F_RANK_Y.imprimir( ancho = None , lista = [3, 4, 6] , sp_between = dat['S'])
 
 # B8
 def print_rango():
@@ -191,7 +201,7 @@ def print_rango():
     if not rango:
         print(f'Rango {dat['R']} NOT FOUND :(  ')
         return
-    rango.imprimir(sp_between = 3)  # maximo de la columna con espacio entre columnas
+    rango.imprimir(sp_between = 2)  # maximo de la columna con espacio entre columnas
 
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  GETTING  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -489,9 +499,9 @@ def info_push():
 def matriz_to_tablero():
     global F_RANK_Y
     matriz = [
-        [1, 2, 3],
+        [1, 2, 3333],
         [4, 5,6, 0],
-        [7, 8, 9]
+        [7, 88, 9]
     ]
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
     retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )

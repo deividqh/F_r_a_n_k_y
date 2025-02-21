@@ -776,13 +776,16 @@ class Rango(Celda):
         if not self.matriz: return None
         
         # VALOR INICIO ... puede ser una lista, una matriz, un str, int, bool...
+        self.valor_inicial = None
         if isinstance(valor_inicial , list) or isinstance(valor_inicial, tuple) or isinstance(valor_inicial, set):
             self.__push_plana(data_push = valor_inicial, relleno = valor_inicial)
+            self.valor_inicial = Celda.VALOR_INICIAL
         else:
-            self.iniciar(valor=valor_inicial)
-        
+            self.iniciar(valor=valor_inicial)        
+            self.valor_inicial = valor_inicial
+
         pass
-            
+
 
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     # Info del Rango
@@ -1769,11 +1772,11 @@ class Rango(Celda):
             if sp_between == 0:   
                 """ ■■  < MODE MAX-LEN COLUMNA sin/sp >  
                 """
-                str_formato = self.__formato_to_prango_maxcol( sp_between = 0  )
+                str_formato = self.__formato_max_columnas( sp_between = 0  )
             else:
                 """ ■■  < MODE MAX-LEN COLUMNA con/sp >   ...con espacio entre columnas   
                 """
-                str_formato = self.__formato_to_prango_maxcol(  sp_between = sp_between  )
+                str_formato = self.__formato_max_columnas(  sp_between = sp_between  )
         
         elif ancho_columna != None and lista == None:       # A n c h o   d e   C o l u m n a   F i x e d .
             ancho_columna = abs(ancho_columna)
@@ -1782,23 +1785,23 @@ class Rango(Celda):
             if ancho_columna == 0 and sp_between == 0:                   
                 """ ■■ < MODE LITERAL >                      | sin tamaño de columna | escribes literalmente 
                 """
-                str_formato = self.__formato_to_prango_fixed(  len_columnas = 0, sp_between = 0)
+                str_formato = self.__formato_imprimir_fixed(  len_columnas = 0, sp_between = 0 )
 
             elif ancho_columna == 0 and sp_between > 0:                   
                 """ ■■ < MODE LITERAL con/sp>                      | con  Espacios Entre Columnas 
                 """
-                str_formato = self.__formato_to_prango_fixed(  len_columnas = 0, sp_between = sp_between)
+                str_formato = self.__formato_imprimir_fixed(  len_columnas = 0, sp_between = sp_between )
                 # lst_max_len = self.get_lst_max_filas()
             
             elif ancho_columna > 0 and sp_between == 0:                   
                 """ ■■  < MODE FIXED sin/sp > 
                 """
-                str_formato = self.__formato_to_prango_fixed( len_columnas = ancho_columna, sp_between = 0)
+                str_formato = self.__formato_imprimir_fixed( len_columnas = ancho_columna, sp_between = 0 )
 
             elif ancho_columna > 0 and sp_between > 0:                   
                 """ ■■  < MODE FIXED con/sp > 
                 """
-                str_formato = self.__formato_to_prango_fixed( len_columnas = ancho_columna, sp_between = sp_between)
+                str_formato = self.__formato_imprimir_fixed( len_columnas = ancho_columna, sp_between = sp_between )
                 # lst_max_len = self.get_lst_max_filas()
             pass
         
@@ -1811,12 +1814,12 @@ class Rango(Celda):
                 lst_len = [int(item) for item in lista]
 
                 # Igualo la lista aquí y así ya entra formateada bien
-                fila_zero = self.get_filas(fila_from=0, fila_to=0)
-                new_list_len_fila = [celda.valor for fila in fila_zero for celda in fila ]
-                new_lista = SttS.igualar_listas(lista_keys = new_list_len_fila, lista_to_relong = lst_len, valor_relleno = ancho_columna)
+                # fila_zero = self.get_filas(fila_from=0, fila_to=0)
+                # new_list_len_fila = [celda.valor for fila in fila_zero for celda in fila ]
+                # new_lista = SttS.igualar_listas(lista_keys = new_list_len_fila, lista_to_relong = lst_len, valor_relleno = ancho_columna)
 
                 # Crea el formato preparado con los datos de la lista
-                str_formato = self.__formato_to_prango_list(lista = new_lista , sp_between = sp_between)
+                str_formato = self.__formato_imprimir_list( lista = lst_len , sp_between = sp_between , ancho_columna = ancho_columna)
             except Exception as e:
                 return None
             pass
@@ -1829,7 +1832,7 @@ class Rango(Celda):
                 lst_lens = [int(item) for item in lista]
 
                 # Crea el formato preparado con los datos de la lista
-                str_formato = self.__formato_to_prango_list(lista=lst_lens , sp_between = sp_between)
+                str_formato = self.__formato_imprimir_list( lista = lst_lens , sp_between = sp_between ,  ancho_columna = ancho_columna)
             except Exception as e:
                 print(f'Error ::: imprimir ::: formato columnas ::: {e}')
                 return None
@@ -1841,6 +1844,166 @@ class Rango(Celda):
         # RETORNO
         return str_formato
 
+    
+    # RECOGE TODAS LAS OPCIONES DE IMPRESION CON: ANCHO_COLUMNA Y/O LISTA + ESPACIO_ENTRE_COLUMNAS
+    def imprimir_style(self, sp_between:int = 0, ancho_columna:int = 0, lista:list = None):
+        """ CACHA TODAS LAS OPCIONES DE IMPRESION:
+        [sp_between]:int: ESPACIO ENTRE LAS COLUMNAS DE CONTENIDO.
+        [ancho_columna](int): ANCHO DE LA COLUMNA
+        [lista](list)(INT): LISTA DE INT, QUE DEFINE LOS ANCHOS DE LAS COLUMNAS.
+
+        """
+        str_formato:str = ''
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # MAXIMO_COLUMNA - SSP  - SIN LISTA - HASTA  LAST_COLUMNA_USED
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        if ancho_columna == None and lista == None and sp_between == 0:
+            """ ■ MAX-COLUMNA SSP (PURO) """
+            try:
+                str_formato = self.__formato_max_columnas( sp_between = 0  )
+            except Exception as e:
+                print(f'{e}')
+                return None
+
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # MAXIMO_COLUMNA CSP - SIN LISTA - HASTA  LAST_COLUMNA_USED
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        elif ancho_columna == None and lista == None and sp_between != 0:
+            """ ■ MAX-COLUMNA CSP"""
+            try:
+                str_formato = self.__formato_max_columnas(  sp_between = sp_between  )
+            except Exception as e:
+                print(f'{e}')
+                return None
+
+        elif ancho_columna != None and lista == None and sp_between == 0:
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # FIXED - SSP - SIN LISTA
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            if ancho_columna == 0:
+                """ ■ LITERAL SSP (PURO) """
+                try:
+                    str_formato = self.__formato_imprimir_fixed(  len_columnas = 0, sp_between = 0 )
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # FIXED - CSP  - SIN LISTA
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            else:
+                """ ■ FIXED SSP"""
+                try:
+                    str_formato = self.__formato_imprimir_fixed( len_columnas = ancho_columna, sp_between = 0)
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+
+        elif ancho_columna != None and lista == None and sp_between != 0:
+
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # LITERAL - CSP - SIN LISTA - MOSAICO
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            if ancho_columna == 0:
+                """ ■ LITERAL + CSP + + ANCHO-ZERO """
+                try:
+                    str_formato = self.__formato_imprimir_fixed(  len_columnas = 0, sp_between = sp_between)
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+            else:
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+                # FIXED - CSP - SIN LISTA
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+                """ ■ FIXED CSP"""
+                try:
+                    str_formato = self.__formato_imprimir_fixed( len_columnas = ancho_columna, sp_between = sp_between)
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # █ CON LISTAS - RESTO MAX_COLUMNA - SSP 
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        elif ancho_columna == None and lista != None and sp_between == 0:
+            """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO) """
+            if not isinstance(lista, list):
+                try:
+                    # SON INT O PETA
+                    lst_lens = [int(item) for item in lista]
+                    str_formato = self.__formato_imprimir_list( lista=lst_lens , sp_between = 0 , ancho_columna = None )
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # █ CON LISTAS - RESTO MAX_COLUMNA - CSP 
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        elif ancho_columna == None and lista != None and sp_between != 0:
+            """ ■ LISTA PERSONAL + CSP + ANCHO-MAX(RESTO) """
+            try:
+                lst_lens = [int(item) for item in lista]
+                str_formato = self.__formato_imprimir_list( lista=lst_lens , sp_between = sp_between , ancho_columna = None )
+            except Exception as e:
+                print(f'{e}')
+                return None
+
+        elif ancho_columna != None and lista != None and sp_between == 0:
+
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # █ CON LISTAS - RESTO ZERO (LITERAL)- SSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            if ancho_columna == 0:
+                """ ■ LISTA + SSP + ANCHO-ZERO"""
+                try:
+                    lst_lens = [int(item) for item in lista]
+                    str_formato = self.__formato_imprimir_list( lista=lst_lens , sp_between = 0 , ancho_columna = 0 )
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # █ CON LISTAS - RESTO FIXED - SSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            else:
+                """ ■ LISTA + ANCHO FIXED + SSP """
+                try:
+                    lst_lens = [int(item) for item in lista]
+                    # str_formato = self.__formato_imprimir_list(lista = new_lista , sp_between = 0 , ancho_columna = ancho_columna )
+                    str_formato = self.__formato_imprimir_list(lista = lst_lens , sp_between = 0 , ancho_columna = ancho_columna )
+                except Exception as e:
+                    print(f'{e}')                    
+                    return None
+
+        elif ancho_columna != None and lista != None and sp_between != 0:
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # █ CON LISTAS - RESTO ZERO (LITERAL) - CSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            if ancho_columna == 0:
+                """ ■ LISTA + CSP + ANCHO-ZERO"""
+                try:
+                    lst_lens = [int(item) for item in lista]
+                    str_formato = self.__formato_imprimir_list(lista = lst_lens , sp_between = sp_between , ancho_columna = 0 )
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # █ CON LISTAS - RESTO FIXED (LITERAL) - CSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            else:
+                """ ■ LISTA + ANCHO + CSP """
+                try:
+                    # SON INT O PETA
+                    lst_lens = [int(item) for item in lista]
+                    # CREA EL FORMATO
+                    str_formato = self.__formato_imprimir_list(lista = lst_lens , sp_between = sp_between , ancho_columna = ancho_columna )
+                except Exception as e:
+                    print(f'{e}')
+                    return None
+        pass
+        return str_formato
+
+
     #  BORRAR..... SUSTITUIDA POR self.get_filas()
     def __get_fila_rango_prango(self,  fila_a_buscar:int):
         if SttS.b_fila_valida( fila = fila_a_buscar , from_incl=0, to_incl = self.total_filas ) == False: 
@@ -1850,7 +2013,7 @@ class Rango(Celda):
                 return fila
 
     # FORMATO IMPR _____________________________
-    def __formato_to_prango_maxcol(self,  sp_between:int = 0 ):        
+    def __formato_max_columnas(self,  sp_between:int = 0 ):        
         """ >>> Pone cada columna a su maximo 
         strformato += "{:<" + str(num_espacios_columna) + "}"  pejem: {:<"+str(15)+"}" 
         [sp_between](int): cuanndo b_ajustado = True -> es el espacio que tiene que haber entre el final de una columna y la siguiente.
@@ -1860,7 +2023,7 @@ class Rango(Celda):
         try:
             sp_between = abs(sp_between)
         except Exception as e:
-            print(f'Error __formato_to_prango_maxcol ::: {e}')
+            print(f'Error __formato_max_columnas ::: {e}')
 
         for i in range (self.total_columnas): 
             maximo = self.get_len_max_columna( columna = i )
@@ -1871,7 +2034,7 @@ class Rango(Celda):
         return strformato
     
     # FORMATO IMPR _____________________________
-    def __formato_to_prango_fixed(self,  len_columnas = 0, sp_between=0):        
+    def __formato_imprimir_fixed(self,  len_columnas = 0, sp_between=0):        
         """ >>> Imprime un Rango sin ajuste de ventanas.
         [len_columnas](int) : Longitud de la columna fijo... cuando b_ajustado = False
         [sp_between](int): cuanndo b_ajustado = True -> es el espacio que tiene que haber entre el final de una columna y el siguiente.
@@ -1886,8 +2049,8 @@ class Rango(Celda):
         return strformato
     
     # FORMATO IMPR _____________________________
-    def __formato_to_prango_list(self, lista , sp_between:int=0):        
-        """ >>> Establece el formto de una fila. 
+    def __formato_imprimir_list( self, lista , ancho_columna:int , sp_between:int=0 ):        
+        """ >>> ESTABLECE EL FORMATO DE UNA FILA DE LA MATRIZ . 
         introduce una columna de mas between  item a imprimir(sp_between). 
 
         [lista](list) : Lista con las Longitudes de la columna fijo... cuando b_ajustado = False
@@ -1896,20 +2059,40 @@ class Rango(Celda):
         strformato = ''
         """ >>> strformato += "{:<" + str(len(item)) + "}"  pejem: {:<"+str(15)+"}"  """                
         if not self.matriz: return None
-        lista_fila = self.matriz[0]       # Una opción mas directa pero que me gusta menos.
-        # print(lista_fila)
 
+        len_lista = len(lista)
 
-        # obtengo la fila zero... sólo la quiero por el tamaño.
-        fila_zero = self.get_filas(fila_from=0, fila_to=0)
+        # Una opción mas directa  de coger una fila(para su tamaño) pero que me gusta menos.
+        lista_fila = self.matriz[0]       
+        len_lista_fila = len(lista_fila)
         
-        # Creo la fila de valores... insisto, solo la quiero por el tamaño para luego llamar a igualar_listas
-        new_lista_fila = [celda.valor for fila in fila_zero  for celda in fila ]
-        
-        # iguala las listas
-        lista = SttS.igualar_listas(lista_keys = lista_fila, lista_to_relong = lista, valor_relleno=sp_between)
+        # CALCULO LA DIFERENCIA ENTRE LA LONGITUD DE LA PRIMERA FILA DE LA MATRIZ Y LA LISTA
+        diferencia_filas = len_lista_fila - len_lista
 
-        # crea el formato
+        if diferencia_filas != 0:
+            # ASEGURA QUE SE GESTIONA diferencia_filas POSITIVO.
+            if diferencia_filas < 0:        # ENTRA UNA LISTA MAYOR QUE LA MATRIZ.
+                lista = SttS.igualar_listas( lista_keys = lista_fila , lista_to_relong = lista)
+            else:
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+                # ■■■ EMPIEZA EL ANALISIS Y PROCESO ■■■
+                if ancho_columna == None:
+                    """ ■ RESTO MAX """
+                    for i in range(diferencia_filas):
+                        lista = lista + [self.get_len_max_columna(columna = len_lista + i )]                    
+                elif ancho_columna == 0:
+                    if ancho_columna == 0:                
+                        """ ■ RESTO ZERO """
+                        lista = SttS.igualar_listas( lista_keys = lista_fila , lista_to_relong = lista , valor_relleno = 0 )
+                elif ancho_columna != 0:
+                    """ ■ RESTO FIXED """
+                    for i in range(diferencia_filas):
+                        lista = lista + [ancho_columna]
+        pass
+        if not lista: 
+            return None
+
+        # ■■■ CON LA LISTA REMODELADA SE CREA EL FORMATO DE IMPRESION DE LISTAS ■■■
         for item in lista:
             # strformato += "{:<" + str(len_columnas + sp_between) + "}" 
             strformato += "{:<" + str(item) + "}" + "{:<" + str(sp_between) + "}"
@@ -1917,7 +2100,10 @@ class Rango(Celda):
 
     # LONGITUD MAXIMA DEL CONTENIDO DE UNA COLUMNA DEL RANGO.
     def get_len_max_columna(self, columna):
-        # OBTIENE LA MATRIZ DE LA COLUMNA 
+        """ ■ OBTIENE LA MATRIZ DE LAS LONGITUDES DE UNA COLUMNA.
+        [columna](int)(str): puede ser el número o la letra de la columna.
+        """
+
         matriz_columnas = self.get_columnas(columna_from = columna , columna_to= columna)
         if not matriz_columnas: return None
 
@@ -2421,146 +2607,7 @@ class Tablero(Rango):
             typo = Type_Rng(RECTG)
         return typo
 
-    # RECOGE TODAS LAS OPCIONES DE IMPRESION CON: ANCHO_COLUMNA Y/O LISTA + ESPACIO_ENTRE_COLUMNAS
-    def imprimir_style(self, sp_between:int, ancho_columna, lista):
-        """ CACHA TODAS LAS OPCIONES DE IMPRESION:
-        [sp_between]:int: ESPACIO ENTRE LAS COLUMNAS DE CONTENIDO.
-        [ancho_columna](int): ANCHO DE LA COLUMNA
-        [lista](list)(INT): LISTA DE INT, QUE DEFINE LOS ANCHOS DE LAS COLUMNAS.
-
-        """
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # MAXIMO_COLUMNA - SSP  - SIN LISTA
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        if ancho_columna == None and lista == None and sp_between == 0:
-            """ ■ MAX-COLUMNA SSP (PURO) """
-            try:
-                pass
-            except Exception as e:
-                return None
-            return """ ■ MAX-COLUMNA SSP (PURO) """
-
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # MAXIMO_COLUMNA CSP - SIN LISTA
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        elif ancho_columna == None and lista == None and sp_between != 0:
-            """ ■ MAX-COLUMNA CSP"""
-            try:
-                pass
-            except Exception as e:
-                return None
-            return """ ■ MAX-COLUMNA CSP"""
-
-        elif ancho_columna != None and lista == None and sp_between == 0:
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # FIXED - SSP - SIN LISTA
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            if ancho_columna == 0:
-                """ ■ LITERAL SSP (PURO) """
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ LITERAL SSP (PURO) """
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # FIXED - CSP  - SIN LISTA
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            else:
-                """ ■ FIXED SSP"""
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ FIXED SSP"""
-
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # FIXED - CSP - SIN LISTA
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        elif ancho_columna != None and lista == None and sp_between != 0:
-
-            if ancho_columna == 0:
-                """ ■ LITERAL + CSP + + ANCHO-ZERO """
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ LITERAL CSP + ANCHO-ZERO"""
-            else:
-                """ ■ FIXED CSP"""
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ FIXED + CSP + ANCHO """
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # CON LISTAS - RESTO MAX_COLUMNA - SSP 
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        elif ancho_columna == None and lista != None and sp_between == 0:
-            """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO) """
-            len_lst = len(lista)
-            if not isinstance(lista, list):
-                try:
-                    pass
-                except Exception as e:
-                    return None
-            return """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO)"""
-
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # CON LISTAS - RESTO MAX_COLUMNA - CSP 
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        elif ancho_columna == None and lista != None and sp_between != 0:
-            """ ■ LISTA PERSONAL + CSP + ANCHO-MAX(RESTO) """
-            try:
-                pass
-            except Exception as e:
-                return None
-            return """ ■ LISTA PERSONAL + CSP + ANCHO-MAX(RESTO) """
-
-        elif ancho_columna != None and lista != None and sp_between == 0:
-
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # CON LISTAS - RESTO ZERO (LITERAL)- SSP 
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            if ancho_columna == 0:
-                """ ■ LISTA + SSP + ANCHO-ZERO"""
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ LISTA + SSP + ANCHO-ZERO"""
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # CON LISTAS - RESTO FIXED - SSP 
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            else:
-                """ ■ LISTA + ANCHO FIXED + SSP """
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ LISTA + ANCHO FIXED + SSP """
-
-        elif ancho_columna != None and lista != None and sp_between != 0:
-
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # CON LISTAS - RESTO ZERO (LITERAL) - CSP 
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            if ancho_columna == 0:
-                """ ■ LISTA + CSP + ANCHO-ZERO"""
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ LISTA + CSP """
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # CON LISTAS - RESTO FIXED (LITERAL) - CSP 
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            else:
-                """ ■ LISTA + ANCHO + CSP """
-                try:
-                    pass
-                except Exception as e:
-                    return None
-                return """ ■ LISTA + ANCHO + CSP """
+    
 
    
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
@@ -2721,37 +2768,24 @@ class F_r_a_n_k_y(Tablero):
 
         """        
 
-
-        # CACHO  LOS DATOS DE ENTRADA - SIRVEN PARA CREAR str_formato
+        # ■■■ CACHO  LOS DATOS DE ENTRADA - SIRVEN PARA CREAR str_formato
         ancho_columna = kwargs.get('ancho', None)   # Si no existe, usa 0
         lista = kwargs.get('lista', None)           # Si no existe, usa 0, ■ RECORDAR QUE LISTA Y ANCHO PUEDEN SER CONNFIGURADOS
 
         # INFO QUE VOY A USAR PARA HACER FRANKY PARA TODAS LAS IMPRESIONES
         print(f'ULTIMA FILA USADA = {self.last_fila_used()}')
         print(f'ULTIMA COLUMNA USADA = {self.last_columna_used()}')
-        print(f'ESTILO DE IMPRESION::: {self.imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)} ')
-
-        # ═════════════════════════════════════════════════════════════════════════════════════════════
-        # ══════════════════════════════════════════════════════ FORMA DE IGUALAR TODAS LAS VERSIONES
-         
-        # FIXED (desde la ultima columna escrita )
-        # (ancho_columna * self.total_columnas) + (sp_between * self.total_columnas)
+        print(f'ESTILO DE IMPRESION = {self.imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)} ')
         
-        # MAX-COLUMNA
-        # lst_maximos_columna * columna + sp_between * columna
-        
-
-        # LISTA(la lst_ancho y continúa con la lst_maximo_columna )
-        # (lst_ancho * index_columna + lst_maximo_columna * index_columna) + sp_between * index_columna
-
-        # LISTA
-        # (lst_ancho * index_columna) + sp_between * index_columna
-        # ══════════════════════════════════════════════════════════════════════════════════════════════
-        # ══════════════════════════════════════════════════════════════════════════════════════════════
         
         """ 
-        ■■■■ ANALIZA Y CREA LA CADENA DE FORMATO. ■■■■ """
-        str_formato = self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista )        
+        ■■■■ ANALIZA Y CREA LA CADENA DE FORMATO. ■■■■ 
+        """
+        str_formato = self.imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        total_len_columnas = self.sumar_numeros_de_formato(cadena=str_formato)
+        print(f'TOTAL LEN COLUMNAS = {total_len_columnas}')
+
+        # str_formato = self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista )        
         # str_formato = self.get_str_format(sp_between = 0 , ancho_columna = 0 , lista = None )         # LITERAL
         if not str_formato:
             print("Error Imprimir::: Error al formar str_formato:::get_str_format() ")
@@ -2764,7 +2798,8 @@ class F_r_a_n_k_y(Tablero):
         str_formato = str_formato + "{:>" + str(self.pad_x) + "}" + "{:>" + str(len(self.char_marco)) + "}"
 
         """ 
-        ■■■ CALCULA LO QUE HAY QUE AÑADIR PARA IGUALAR EL MARCO: """                
+        ■■■ CALCULA LO QUE HAY QUE AÑADIR PARA IGUALAR EL MARCO: 
+        """                
         # ■ LISTA DEL LEN DE CADA FILA
         lst_len_filas_head:list = self.head.get_lst_max_filas()  if self.head else None
         lst_len_filas:list = self.get_lst_max_filas()
@@ -2907,11 +2942,21 @@ class F_r_a_n_k_y(Tablero):
 
         """ SI CAMBIA PIE_DATAPUSH O HEAD_DATAPUSH HAY QUE HACER PULL_ALL PARA QUE SE RECONOZCA EN TODOS LOS RANGOS """
 
-    """ CUANDO TODO ACABE LE METO COLOR A LOS MARGEES....QUE CHULO!! .... VERSION CON DEPENDENCIAS :( """
+    """ ■■■■ CUANDO TODO ACABE LE METO COLOR A LOS MARGEES....QUE CHULO!! .... VERSION CON DEPENDENCIAS :( """
     # def texto_fuente_color(self, texto, fuente="mini", color=Fore.CYAN):
     #     ascii_art = pyfiglet.figlet_format(texto, font=fuente)
     #     return color + ascii_art + Style.RESET_ALL
-   
+
+
+    
+    # ENTRA UNA CADENA DE FOMATO Y LE DEVOLVEMOS LAS CANTIDADES
+    def sumar_numeros_de_formato(self, cadena):
+        """ IA :) para sumar los numeros de las cadenas de formato.
+         "{:>" + str(3) + "}" + "{:<" + str(5)  + "}"   ==>  3 + 5 ==>  8
+        """
+        numeros = map(int, re.findall(r'\d+', cadena))  # Extrae todos los números y los convierte a enteros
+        return sum(numeros)
+
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     # •••••••••  By David Quesada Heredia davidquesadaheredia@gmail.com ••••••••••
