@@ -1146,34 +1146,64 @@ class Rango(Celda):
             return matriz_valores if matriz_valores else None
             pass
 
+    # def get_columnas(self, columna_from:int, columna_to:int, b_valor:bool=False):
+    #     """ >>> Obtiene las columnas consecutivas de un rango en una lista. """
+    #     if not self.matriz: return None
+    #     try:
+    #         columna_from = abs(int(columna_from))
+    #         columna_to = abs(int(columna_to))
+    #         if b_valor == False:
+    #             """ DEVUELVE LA COLUMNA DE CELDAS """
+    #             matriz_retorno =  [celda for fila in self.matriz 
+    #                             for j , celda in enumerate(fila) if columna_from <= j <= columna_to ]
+    #             return matriz_retorno if matriz_retorno else None
+    #         else:
+    #             """ DEVUELVE LA COLUMNA DE VALORES. """
+    #             matriz_retorno =  [celda.valor for fila in self.matriz 
+    #                             for j , celda in enumerate(fila) if columna_from <= j <= columna_to ]
+    #             return matriz_retorno if matriz_retorno else None
+
+
+    #             matriz_valores = []
+    #             for fila in self.matriz:
+    #                 lst_valores_columna = []
+    #                 b_match = False
+    #                 for j , celda in enumerate(fila):
+    #                     if columna_from <= j <= columna_to:
+    #                         lst_valores_columna.append(celda.valor)
+    #                         b_match = True
+    #                 if b_match == True:
+    #                     matriz_valores.append(lst_valores_columna)                        
+    #             pass
+    #             return matriz_valores or None
+    #             pass
+    #     except Exception as e:
+    #         return None
+
+
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-    def get_columnas(self, columna_from:int, columna_to:int, b_valor:bool=False):
-        """ >>> Obtiene las columnas consecutivas de un rango en una lista. """
-        if not self.matriz: return None
+    # OBTIENE LAS COLUMNAS FROM - TO DE self.matriz.
+    def get_columnas(self, columna_from:int, columna_to:int, b_valor:bool=False):        
         try:
-            columna_from = abs(int(columna_from))
-            columna_to = abs(int(columna_to))
-            if b_valor == False:
-                """ DEVUELVE LA COLUMNA DE CELDAS """
-                return [celda for fila in self.matriz 
-                                for j , celda in enumerate(fila) if columna_from <= j <= columna_to ]
-            else:
-                """ DEVUELVE LA COLUMNA DE VALORES. """
-                matriz_valores = []
-                for fila in self.matriz:
-                    lst_valores_columna = []
-                    b_match = False
-                    for j , celda in enumerate(fila):
-                        if columna_from <= j <= columna_to:
-                            lst_valores_columna.append(celda.valor)
-                            b_match = True
-                    if b_match == True:
-                        matriz_valores.append(lst_valores_columna)
-                pass
-                return matriz_valores if matriz_valores else None
-                pass
+            matriz_valores = []
+            for fila in self.matriz:
+                lst_valores_columna = []
+                for j, celda in enumerate(fila):
+                    if columna_from <= j <= columna_to:
+                        if b_valor==False:
+                            lst_valores_columna.append(celda)           # DEVUELVE LA CELDA.
+                        else:
+                            lst_valores_columna.append(celda.valor)     # DEVUELVE EL VALOR.
+
+                if lst_valores_columna:
+                    matriz_valores.append(lst_valores_columna)
+
+            # Transponer la matriz para devolver columnas
+            return [list(col) for col in zip(*matriz_valores)] if matriz_valores else None
+
         except Exception as e:
             return None
+
 
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     # DEVUELVE UNA LISTA DE LOS VALORES EN FORMATO MATRIZ O IMPRIME VALORES BASIC
@@ -1811,7 +1841,6 @@ class Rango(Celda):
         # RETORNO
         return str_formato
 
-
     #  BORRAR..... SUSTITUIDA POR self.get_filas()
     def __get_fila_rango_prango(self,  fila_a_buscar:int):
         if SttS.b_fila_valida( fila = fila_a_buscar , from_incl=0, to_incl = self.total_filas ) == False: 
@@ -1888,8 +1917,15 @@ class Rango(Celda):
 
     # LONGITUD MAXIMA DEL CONTENIDO DE UNA COLUMNA DEL RANGO.
     def get_len_max_columna(self, columna):
-        lst_columna = self.get_columnas(columna_from = columna , columna_to= columna)
-        longitudes = [len(str(celda.valor)) for celda in lst_columna]
+        # OBTIENE LA MATRIZ DE LA COLUMNA 
+        matriz_columnas = self.get_columnas(columna_from = columna , columna_to= columna)
+        if not matriz_columnas: return None
+
+        longitudes=[]
+        for lst_columna in matriz_columnas:
+            for celda in lst_columna:
+                longitudes.append(len(str(celda.valor)))
+                
         return max(longitudes) if longitudes else 0                
 
     # LONGITUD MAXIMA DE TODAS LAS FILAS    
@@ -1934,7 +1970,7 @@ class Rango(Celda):
     
     # ULTIMA FILA CON USO DE UN TABLERO
     def last_fila_used(self):
-        """ Devuelve el índice de la última fila que contiene algún valor distinto de 'valor_inicial'. """    
+        """ ■■ DEVUELVE EL INDICE DE LA ÚLTIMA FILA USADA ....que contiene algún valor distinto de 'valor_inicial'. """    
         if not self.matriz:
             return None    
 
@@ -1943,6 +1979,18 @@ class Rango(Celda):
                 return len(self.matriz) - 1 - i  # Convertir índice de reversed al original
 
         return None
+
+    def last_columna_used(self):
+        """ ■■ DEVUELVE EL ÍNDICE DE LA ÚLTIMA COLUMNA USADA EN LA MATRIZ DE CELDAS.  """
+        if not self.matriz:
+            return None    
+        
+        # OBTENGO UNA MATRIZ CON LAS COLUMNAS DESDE LA PRIMERA A LA ÚLTIMA(MATRIZ TRANSPUESTA)
+        matriz_columnas = self.get_columnas( columna_from=self.celda_inicio.columna , columna_to=self.celda_fin.columna )
+        # RECORRO LA MATRIZ TRANSPUESTA EMPEZANDO POR LA ÚLTIMA COLUMNA Y PREGUNTO SI HAY ALGÚN VALOR DISTINTO DEL VALOR_INCIIAL ('')
+        for i, columna in enumerate(reversed(matriz_columnas)):
+            if any(celda.valor != self.valor_inicial  for celda in columna):
+                return len(matriz_columnas) - i - 1
 
 
     @staticmethod
@@ -2373,6 +2421,147 @@ class Tablero(Rango):
             typo = Type_Rng(RECTG)
         return typo
 
+    # RECOGE TODAS LAS OPCIONES DE IMPRESION CON: ANCHO_COLUMNA Y/O LISTA + ESPACIO_ENTRE_COLUMNAS
+    def imprimir_style(self, sp_between:int, ancho_columna, lista):
+        """ CACHA TODAS LAS OPCIONES DE IMPRESION:
+        [sp_between]:int: ESPACIO ENTRE LAS COLUMNAS DE CONTENIDO.
+        [ancho_columna](int): ANCHO DE LA COLUMNA
+        [lista](list)(INT): LISTA DE INT, QUE DEFINE LOS ANCHOS DE LAS COLUMNAS.
+
+        """
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # MAXIMO_COLUMNA - SSP  - SIN LISTA
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        if ancho_columna == None and lista == None and sp_between == 0:
+            """ ■ MAX-COLUMNA SSP (PURO) """
+            try:
+                pass
+            except Exception as e:
+                return None
+            return """ ■ MAX-COLUMNA SSP (PURO) """
+
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # MAXIMO_COLUMNA CSP - SIN LISTA
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        elif ancho_columna == None and lista == None and sp_between != 0:
+            """ ■ MAX-COLUMNA CSP"""
+            try:
+                pass
+            except Exception as e:
+                return None
+            return """ ■ MAX-COLUMNA CSP"""
+
+        elif ancho_columna != None and lista == None and sp_between == 0:
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # FIXED - SSP - SIN LISTA
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            if ancho_columna == 0:
+                """ ■ LITERAL SSP (PURO) """
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ LITERAL SSP (PURO) """
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # FIXED - CSP  - SIN LISTA
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            else:
+                """ ■ FIXED SSP"""
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ FIXED SSP"""
+
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # FIXED - CSP - SIN LISTA
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        elif ancho_columna != None and lista == None and sp_between != 0:
+
+            if ancho_columna == 0:
+                """ ■ LITERAL + CSP + + ANCHO-ZERO """
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ LITERAL CSP + ANCHO-ZERO"""
+            else:
+                """ ■ FIXED CSP"""
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ FIXED + CSP + ANCHO """
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # CON LISTAS - RESTO MAX_COLUMNA - SSP 
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        elif ancho_columna == None and lista != None and sp_between == 0:
+            """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO) """
+            len_lst = len(lista)
+            if not isinstance(lista, list):
+                try:
+                    pass
+                except Exception as e:
+                    return None
+            return """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO)"""
+
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # CON LISTAS - RESTO MAX_COLUMNA - CSP 
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        elif ancho_columna == None and lista != None and sp_between != 0:
+            """ ■ LISTA PERSONAL + CSP + ANCHO-MAX(RESTO) """
+            try:
+                pass
+            except Exception as e:
+                return None
+            return """ ■ LISTA PERSONAL + CSP + ANCHO-MAX(RESTO) """
+
+        elif ancho_columna != None and lista != None and sp_between == 0:
+
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # CON LISTAS - RESTO ZERO (LITERAL)- SSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            if ancho_columna == 0:
+                """ ■ LISTA + SSP + ANCHO-ZERO"""
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ LISTA + SSP + ANCHO-ZERO"""
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # CON LISTAS - RESTO FIXED - SSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            else:
+                """ ■ LISTA + ANCHO FIXED + SSP """
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ LISTA + ANCHO FIXED + SSP """
+
+        elif ancho_columna != None and lista != None and sp_between != 0:
+
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # CON LISTAS - RESTO ZERO (LITERAL) - CSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            if ancho_columna == 0:
+                """ ■ LISTA + CSP + ANCHO-ZERO"""
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ LISTA + CSP """
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # CON LISTAS - RESTO FIXED (LITERAL) - CSP 
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            else:
+                """ ■ LISTA + ANCHO + CSP """
+                try:
+                    pass
+                except Exception as e:
+                    return None
+                return """ ■ LISTA + ANCHO + CSP """
+
    
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
@@ -2532,10 +2721,34 @@ class F_r_a_n_k_y(Tablero):
 
         """        
 
+
         # CACHO  LOS DATOS DE ENTRADA - SIRVEN PARA CREAR str_formato
         ancho_columna = kwargs.get('ancho', None)   # Si no existe, usa 0
         lista = kwargs.get('lista', None)           # Si no existe, usa 0, ■ RECORDAR QUE LISTA Y ANCHO PUEDEN SER CONNFIGURADOS
 
+        # INFO QUE VOY A USAR PARA HACER FRANKY PARA TODAS LAS IMPRESIONES
+        print(f'ULTIMA FILA USADA = {self.last_fila_used()}')
+        print(f'ULTIMA COLUMNA USADA = {self.last_columna_used()}')
+        print(f'ESTILO DE IMPRESION::: {self.imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)} ')
+
+        # ═════════════════════════════════════════════════════════════════════════════════════════════
+        # ══════════════════════════════════════════════════════ FORMA DE IGUALAR TODAS LAS VERSIONES
+         
+        # FIXED (desde la ultima columna escrita )
+        # (ancho_columna * self.total_columnas) + (sp_between * self.total_columnas)
+        
+        # MAX-COLUMNA
+        # lst_maximos_columna * columna + sp_between * columna
+        
+
+        # LISTA(la lst_ancho y continúa con la lst_maximo_columna )
+        # (lst_ancho * index_columna + lst_maximo_columna * index_columna) + sp_between * index_columna
+
+        # LISTA
+        # (lst_ancho * index_columna) + sp_between * index_columna
+        # ══════════════════════════════════════════════════════════════════════════════════════════════
+        # ══════════════════════════════════════════════════════════════════════════════════════════════
+        
         """ 
         ■■■■ ANALIZA Y CREA LA CADENA DE FORMATO. ■■■■ """
         str_formato = self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista )        
@@ -2586,7 +2799,7 @@ class F_r_a_n_k_y(Tablero):
         try:
             if self.head:
                 # print(f'{'▀' * ( maximo_franky  + len_fija_derecha + len_fija_izquierda  )}')             #223  # ________________ LINEA HORIZONTAL     self.head      
-                print(f'{'▀' * (  maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between*self.total_columnas + ancho_columna*self.total_columnas  )}')             #223  # ________________ LINEA HORIZONTAL     self.head      
+                print(f'{'▀' * (  maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between*self.head.total_columnas + ancho_columna*self.head.total_columnas )}')             #223  # ________________ LINEA HORIZONTAL     self.head      
                 self.__imprimir_tablero(tablero = self.head , str_formato = str_formato, sp_between = sp_between , maximo_franky = maximo_franky , lst_to_add = lst_to_add_head) 
         except Exception as e:
             print(f'{e}')
@@ -2632,7 +2845,7 @@ class F_r_a_n_k_y(Tablero):
             if self.pie:        
                 # self.pie.imprimir( sp_between = 0 , ancho = 0 )          
                 self.__imprimir_tablero(tablero = self.pie , str_formato = str_formato , sp_between = sp_between , maximo_franky = maximo_franky , lst_to_add = lst_to_add_pie) 
-                print(f'{'▄' * ( maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between*self.total_columnas + ancho_columna*self.total_columnas   )}')             #220  # ________________ LINEA HORIZONTAL     PIE        
+                print(f'{'▄' * ( maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between*self.pie.total_columnas + ancho_columna*self.pie.total_columnas   )}')             #220  # ________________ LINEA HORIZONTAL     PIE        
         except Exception as e:
             print(f'{e}')
             return None
@@ -2658,7 +2871,6 @@ class F_r_a_n_k_y(Tablero):
                 # PREPARA VALORES:
                 for celda in fila:
                     lst_valores_fila_format_to_print.append(celda.valor)
-                    # lst_valores_fila_format_to_print.append('')
                     lst_valores_fila_format_to_print.append(self.ESPACIO*sp_between )
                 
                 # PREPARA PAD_X Y MARCO FINAL

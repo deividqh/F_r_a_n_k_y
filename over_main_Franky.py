@@ -121,6 +121,7 @@ def info_IMPRIMIR():
 
     """)
 
+# B1
 def print_max_ssp():
     global F_RANK_Y
     # print() 
@@ -130,6 +131,7 @@ def print_max_ssp():
     
     F_RANK_Y.imprimir()
 
+# B2
 def print_max_csp():
     global F_RANK_Y  
     dat = Sdata.get_data( key_dict='P', tipo = int , permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
@@ -137,13 +139,15 @@ def print_max_csp():
     
     F_RANK_Y.imprimir(sp_between = dat['P'])    
 
+# B3
 def print_literal():
     global F_RANK_Y  
     print('\nI m p r i m i r   L i t e r a l  P u r o')    
     print('ancho columna = 0  |  sp_between = 0')
 
     F_RANK_Y.imprimir( sp_between = 0 , ancho = 0)
-    
+
+# B4
 def print_fixed_ssp():
     global F_RANK_Y  
     print('\nI m p r i m i r   F i x e d  s/sp\n')    
@@ -153,6 +157,7 @@ def print_fixed_ssp():
 
     F_RANK_Y.imprimir( ancho = dat['x'] , sp_between = 0 )
 
+# B5
 def print_fixed_csp():
     global F_RANK_Y  
     print('\nI m p r i m i r   F i x e d  c/sp\n')    
@@ -161,28 +166,32 @@ def print_fixed_csp():
 
     F_RANK_Y.imprimir( ancho = dat['A'] , sp_between = dat['B'] )
 
+# B6
 def print_personal():
     global F_RANK_Y  
     print('\nI m p r i m i r   P e r s o n a l  c/sp \n')    
-    print(f'lista = [5,3,4,1,3,2]  |  sp_between = 3')
+    print(f'lista = [1,2,3,2]  |  sp_between = 1')
     
-    F_RANK_Y.imprimir( lista = [5,3,4,1,3,2] , sp_between = 3 )
+    F_RANK_Y.imprimir( lista = [1,2,3,2] , sp_between = 1 )
 
+# B7
 def print_ambigous():
     global F_RANK_Y  
     print('\nI m p r i m i r   A m b i g u o u s\n')    
-    print(f'lista = [3, 4, 6]  |   sp_between = 5')
+    print(f'lista = [3, 4, 6]  |  ancho = 1  |  sp_between = 1 ')
     
-    F_RANK_Y.imprimir( ancho = 3 , lista = [3, 4, 6] , sp_between = 5 )
+    F_RANK_Y.imprimir( ancho = 1 , lista = [3, 4, 6] , sp_between = 1 )
 
+# B8
 def print_rango():
     dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='\nINTRODUCE EL RANGO A IMPRIMIR')
-    
+    print(f'IMPRIMIR RANGO {dat['R']} ')
+
     rango = F_RANK_Y.buscar_rango(nombre_rango = dat['R'])
     if not rango:
         print(f'Rango {dat['R']} NOT FOUND :(  ')
         return
-    rango.imprimir(sp_between = 5)  # maximo de la columna con espacio entre columnas
+    rango.imprimir(sp_between = 3)  # maximo de la columna con espacio entre columnas
 
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  GETTING  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
