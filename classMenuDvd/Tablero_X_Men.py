@@ -693,6 +693,23 @@ class Type_Rng(TypeRng):
     COL = 2
     CUADR = 3
     RECTG = 4    
+
+from enum import Enum as TYPEIMPR
+class TYPE_IMPR(TYPEIMPR):
+    LITERAL = 0
+    MOSAICO = 10
+    MAX_SSP = 20
+    MAX_CSP = 30
+    FIXED_SSP = 40
+    FIXED_CSP = 50
+    LIST_LITERAL = 60
+    LIST_MOSAICO = 70
+    LIST_FIXED_SSP = 80
+    LIST_FIXED_CSP = 90
+    LIST_AMBG_SSP = 100
+    LIST_AMBG_CSP = 110
+
+
 # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 # >>> Con la celda de inicio[C:2] y la dimension(3x4) ( o celda fin[H:8] ) tenemos todos los datos para crear un rango......
@@ -1149,40 +1166,7 @@ class Rango(Celda):
             return matriz_valores if matriz_valores else None
             pass
 
-    # def get_columnas(self, columna_from:int, columna_to:int, b_valor:bool=False):
-    #     """ >>> Obtiene las columnas consecutivas de un rango en una lista. """
-    #     if not self.matriz: return None
-    #     try:
-    #         columna_from = abs(int(columna_from))
-    #         columna_to = abs(int(columna_to))
-    #         if b_valor == False:
-    #             """ DEVUELVE LA COLUMNA DE CELDAS """
-    #             matriz_retorno =  [celda for fila in self.matriz 
-    #                             for j , celda in enumerate(fila) if columna_from <= j <= columna_to ]
-    #             return matriz_retorno if matriz_retorno else None
-    #         else:
-    #             """ DEVUELVE LA COLUMNA DE VALORES. """
-    #             matriz_retorno =  [celda.valor for fila in self.matriz 
-    #                             for j , celda in enumerate(fila) if columna_from <= j <= columna_to ]
-    #             return matriz_retorno if matriz_retorno else None
-
-
-    #             matriz_valores = []
-    #             for fila in self.matriz:
-    #                 lst_valores_columna = []
-    #                 b_match = False
-    #                 for j , celda in enumerate(fila):
-    #                     if columna_from <= j <= columna_to:
-    #                         lst_valores_columna.append(celda.valor)
-    #                         b_match = True
-    #                 if b_match == True:
-    #                     matriz_valores.append(lst_valores_columna)                        
-    #             pass
-    #             return matriz_valores or None
-    #             pass
-    #     except Exception as e:
-    #         return None
-
+    
 
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     # OBTIENE LAS COLUMNAS FROM - TO DE self.matriz.
@@ -1743,110 +1727,60 @@ class Rango(Celda):
             return None
     
     # DEVUELVE LA CADENA DE FORMATO PARA IMPRIMIR. LOS PARAMETROS SON LOS MISMOS QUE self.imprimir()
-    def get_str_format(self, sp_between, ancho_columna , lista ):
-        """ OBTIENE EL FORMATO DE LAS COLUMNAS A IMPRIMIR. INCLUYENDO EL ESPACIO ENTRE COLUMNAS( SP_BETWEEN )
+    def get_imprimir_style(self, sp_between, ancho_columna , lista ):
+        """ DEVUELVE EL ENUM TYPE_IMPR SEGUN LOS ARGUMENTOS DE IMPRESION PASADOS.
+        SIRVE PARA CALCULAR EL ESPACIO ESCRITO EN EL RANGO.
+        
         [sp_between] (int): el espacio entre columnas
         [ancho](int)  = ancho de columna fixed or 
         [lista](list) = lista de anchos para cada columna.  """
 
-        # CACHO  LOS DATOS DE ENTRADA
-        # ancho_columna = kwargs.get('ancho', None)  # Si no existe, usa 0
-        # lista = kwargs.get('lista', None)  # Si no existe, usa 0
-
-        # VALIDACION   y asignacion a numero natural (por si se introducen numeros negativos)
-        try:
-            if ancho_columna != None: 
-                ancho_columna = abs(ancho_columna)
-            if lista != None:
-                if not isinstance(lista, list): 
-                    if isinstance(lista, int) or isdigit(lista):    # Aunque tiene que meter una lista pone list pero mete un 3 o '3' pejem.
-                        lista = [(abs(lista))]
-                    else:
-                        return None
-        except Exception as e:
-            print(f'Error ::: imprimir ::: {e}')
-            return None
-
-        #  ANALISIS DE LOS DATOS DE ENTRADA
-        if ancho_columna == None and lista == None:     # No mete ningún dato sobre el ancho de la columna ni en numero ni en lista. 
-            if sp_between == 0:   
-                """ ■■  < MODE MAX-LEN COLUMNA sin/sp >  
-                """
-                str_formato = self.__formato_max_columnas( sp_between = 0  )
+        if ancho_columna == None and lista == None and sp_between == 0:
+            """ ■ MAX-COLUMNA SSP (PURO) """
+            return TYPE_IMPR.MAX_SSP
+        elif ancho_columna == None and lista == None and sp_between != 0:
+            """ ■ MAX-COLUMNA CSP"""
+            return TYPE_IMPR.MAX_CSP
+        elif ancho_columna != None and lista == None and sp_between == 0:
+            if ancho_columna == 0:
+                """ ■ LITERAL SSP (PURO) """
+                return TYPE_IMPR.LITERAL
             else:
-                """ ■■  < MODE MAX-LEN COLUMNA con/sp >   ...con espacio entre columnas   
-                """
-                str_formato = self.__formato_max_columnas(  sp_between = sp_between  )
-        
-        elif ancho_columna != None and lista == None:       # A n c h o   d e   C o l u m n a   F i x e d .
-            ancho_columna = abs(ancho_columna)
-            sp_between = abs(sp_between)
+                """ ■ FIXED SSP"""
+                return TYPE_IMPR.FIXED_SSP
+        elif ancho_columna != None and lista == None and sp_between != 0:
+            if ancho_columna == 0:
+                """ ■ LITERAL + CSP + ANCHO-ZERO """
+                return TYPE_IMPR.MOSAICO
+            else:
+                """ ■ FIXED CSP"""
+                return TYPE_IMPR.FIXED_CSP
+        elif ancho_columna == None and lista != None and sp_between == 0:
+            """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO) """
+            return TYPE_IMPR.LIST_AMBG_SSP
 
-            if ancho_columna == 0 and sp_between == 0:                   
-                """ ■■ < MODE LITERAL >                      | sin tamaño de columna | escribes literalmente 
-                """
-                str_formato = self.__formato_imprimir_fixed(  len_columnas = 0, sp_between = 0 )
+        elif ancho_columna == None and lista != None and sp_between != 0:
+            """ ■ LISTA PERSONAL + CSP + ANCHO-MAX(RESTO) """
+            return TYPE_IMPR.LIST_AMBG_CSP
 
-            elif ancho_columna == 0 and sp_between > 0:                   
-                """ ■■ < MODE LITERAL con/sp>                      | con  Espacios Entre Columnas 
-                """
-                str_formato = self.__formato_imprimir_fixed(  len_columnas = 0, sp_between = sp_between )
-                # lst_max_len = self.get_lst_max_filas()
-            
-            elif ancho_columna > 0 and sp_between == 0:                   
-                """ ■■  < MODE FIXED sin/sp > 
-                """
-                str_formato = self.__formato_imprimir_fixed( len_columnas = ancho_columna, sp_between = 0 )
-
-            elif ancho_columna > 0 and sp_between > 0:                   
-                """ ■■  < MODE FIXED con/sp > 
-                """
-                str_formato = self.__formato_imprimir_fixed( len_columnas = ancho_columna, sp_between = sp_between )
-                # lst_max_len = self.get_lst_max_filas()
-            pass
-        
-        elif ancho_columna != None and lista != None:
-            """ ■■  < Modo  Personalizado >  ... PERO RELLENA CON ANCHO_COLUMNA EN CASO DE QUE LA LISTA SEA MAS CORTA. 
-            Y SP_COLUMNA
-            """            
-            try:
-                # Valida que son enteros lo que hay en la lista y si no, peta aquí.
-                lst_len = [int(item) for item in lista]
-
-                # Igualo la lista aquí y así ya entra formateada bien
-                # fila_zero = self.get_filas(fila_from=0, fila_to=0)
-                # new_list_len_fila = [celda.valor for fila in fila_zero for celda in fila ]
-                # new_lista = SttS.igualar_listas(lista_keys = new_list_len_fila, lista_to_relong = lst_len, valor_relleno = ancho_columna)
-
-                # Crea el formato preparado con los datos de la lista
-                str_formato = self.__formato_imprimir_list( lista = lst_len , sp_between = sp_between , ancho_columna = ancho_columna)
-            except Exception as e:
-                return None
-            pass
-
-        elif ancho_columna == None and lista != None:       
-            """ ■■  < Modo  personalizado Yo Elijo >                
-            """            
-            try:
-                # Valida que son enteros lo que hay en la lista y si no, peta aquí.
-                lst_lens = [int(item) for item in lista]
-
-                # Crea el formato preparado con los datos de la lista
-                str_formato = self.__formato_imprimir_list( lista = lst_lens , sp_between = sp_between ,  ancho_columna = ancho_columna)
-            except Exception as e:
-                print(f'Error ::: imprimir ::: formato columnas ::: {e}')
-                return None
-            pass
-        
-        else:
-            return None
-        pass
-        # RETORNO
-        return str_formato
+        elif ancho_columna != None and lista != None and sp_between == 0:
+            if ancho_columna == 0:
+                """ ■ LISTA + SSP + ANCHO-ZERO"""
+                return TYPE_IMPR.LIST_LITERAL
+            else:
+                """ ■ LISTA + ANCHO FIXED + SSP """
+                return TYPE_IMPR.LIST_FIXED_SSP
+        elif ancho_columna != None and lista != None and sp_between != 0:
+            if ancho_columna == 0:
+                """ ■ LISTA + CSP + ANCHO-ZERO"""
+                return TYPE_IMPR.LIST_MOSAICO
+            else:
+                """ ■ LISTA + ANCHO + CSP """
+                return TYPE_IMPR.LIST_FIXED_CSP
 
     
     # RECOGE TODAS LAS OPCIONES DE IMPRESION CON: ANCHO_COLUMNA Y/O LISTA + ESPACIO_ENTRE_COLUMNAS
-    def imprimir_style(self, sp_between:int = 0, ancho_columna:int = 0, lista:list = None):
+    def get_str_format(self, sp_between:int = 0, ancho_columna:int = 0, lista:list = None):
         """ CACHA TODAS LAS OPCIONES DE IMPRESION:
         [sp_between]:int: ESPACIO ENTRE LAS COLUMNAS DE CONTENIDO.
         [ancho_columna](int): ANCHO DE LA COLUMNA
@@ -1927,7 +1861,7 @@ class Rango(Celda):
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         elif ancho_columna == None and lista != None and sp_between == 0:
             """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO) """
-            if not isinstance(lista, list):
+            if isinstance(lista, list):
                 try:
                     # SON INT O PETA
                     lst_lens = [int(item) for item in lista]
@@ -1935,6 +1869,8 @@ class Rango(Celda):
                 except Exception as e:
                     print(f'{e}')
                     return None
+            else:
+                return None
 
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         # █ CON LISTAS - RESTO MAX_COLUMNA - CSP 
@@ -2772,34 +2708,19 @@ class F_r_a_n_k_y(Tablero):
         ancho_columna = kwargs.get('ancho', None)   # Si no existe, usa 0
         lista = kwargs.get('lista', None)           # Si no existe, usa 0, ■ RECORDAR QUE LISTA Y ANCHO PUEDEN SER CONNFIGURADOS
 
+        """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        ■■■ CALCULA LO QUE HAY QUE AÑADIR PARA IGUALAR EL MARCO: ■■■
+        """                
+        
         # INFO QUE VOY A USAR PARA HACER FRANKY PARA TODAS LAS IMPRESIONES
         print(f'ULTIMA FILA USADA = {self.last_fila_used()}')
         print(f'ULTIMA COLUMNA USADA = {self.last_columna_used()}')
-        print(f'ESTILO DE IMPRESION = {self.imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)} ')
         
+        print(f'FORMATO DE IMPRESION = {self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)} ')
         
-        """ 
-        ■■■■ ANALIZA Y CREA LA CADENA DE FORMATO. ■■■■ 
-        """
-        str_formato = self.imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
-        total_len_columnas = self.sumar_numeros_de_formato(cadena=str_formato)
-        print(f'TOTAL LEN COLUMNAS = {total_len_columnas}')
-
-        # str_formato = self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista )        
-        # str_formato = self.get_str_format(sp_between = 0 , ancho_columna = 0 , lista = None )         # LITERAL
-        if not str_formato:
-            print("Error Imprimir::: Error al formar str_formato:::get_str_format() ")
-            return None
+        # BORRAR
+        print(f'ESTYLE DE IMPRESION = {self.get_imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)} ')
         
-        # ■ AÑADO AL FORMATO YA CREADO EL MARGEN Y EL X_PAD (POR LA IZQUIERDA)
-        str_formato =  "{:>" + str(self.margen) + "}" + "{:<" + str(self.x_pad)  + "}" + str_formato
-        
-        # ■ Y SE METE EL PAD_X  Y LA LONGITUD DEL CHAR_MARCO ('█')  (POR LA DERECHA)
-        str_formato = str_formato + "{:>" + str(self.pad_x) + "}" + "{:>" + str(len(self.char_marco)) + "}"
-
-        """ 
-        ■■■ CALCULA LO QUE HAY QUE AÑADIR PARA IGUALAR EL MARCO: 
-        """                
         # ■ LISTA DEL LEN DE CADA FILA
         lst_len_filas_head:list = self.head.get_lst_max_filas()  if self.head else None
         lst_len_filas:list = self.get_lst_max_filas()
@@ -2824,7 +2745,61 @@ class F_r_a_n_k_y(Tablero):
         lst_to_add = [ maximo_franky - len_fila for len_fila in lst_len_filas]
         lst_to_add_pie = [ maximo_franky - len_fila for len_fila in lst_len_filas_pie] if lst_len_filas_pie else None
 
-        # ████████████████ IMPRIME ██████████████████
+        """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        ■■■■ ANALIZA Y CREA LA CADENA DE FORMATO. ■■■■ 
+        """
+        str_formato = self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        if not str_formato:
+            print("Error Imprimir::: Error al formar str_formato:::get_str_format() ")
+            return None
+        
+        total_len_columnas = self.sumar_numeros_de_formato(cadena=str_formato)
+        print(f'TOTAL LEN COLUMNAS = {total_len_columnas}')
+        
+        # CACHA EL ESTYLE DE IMPRESION PARA CALCULAR CUANTOS CARACTERES
+        imprimir_style = self.get_imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        if imprimir_style == TYPE_IMPR.MAX_SSP:
+            """ SUMATORIO de long HASTA la ULTIMA COLUMNA USED ■ SIN ESPACIOS """
+            pass
+        elif imprimir_style == TYPE_IMPR.MAX_CSP:
+            """ SUMATORIO de long HASTA la ULTIMA COLUMNA USED ■ CON ESPACIOS """
+            pass
+        elif imprimir_style == TYPE_IMPR.LITERAL:
+            """ SUMATORIO DE LONG FILAS """
+            # ■ AÑADO AL FORMATO YA CREADO EL MARGEN Y EL X_PAD (POR LA IZQUIERDA)
+            str_formato =  "{:>" + str(self.margen) + "}" + "{:<" + str(self.x_pad)  + "}" + str_formato            
+            # ■ Y SE METE EL PAD_X  Y LA LONGITUD DEL CHAR_MARCO ('█')  (POR LA DERECHA)
+            str_formato = str_formato + "{:>" + str(self.pad_x) + "}" + "{:>" + str(len(self.char_marco)) + "}"
+
+        elif imprimir_style == TYPE_IMPR.MOSAICO:
+            """ SUMATORIO DE LONG FILAS + ESPACIOS """
+            pass
+        elif imprimir_style == TYPE_IMPR.FIXED_SSP:
+            """ SUMATORIO DE COLUMNAS + SIN ESPACIOS ==> HASTA LA ULTIMA COLUMNA """
+            pass
+        elif imprimir_style == TYPE_IMPR.FIXED_CSP:
+            """ SUMATORIO DE COLUMNAS Y ESPACIOS ==> HASTA LA ÚLTIMA COLUMNA USED """
+            pass
+        elif imprimir_style == TYPE_IMPR.LIST_AMBG_SSP:
+            """ LISTA. SUMAR LISTA + MAXIMO COLUMNA + SIN ESPACIOS """
+            pass
+        elif imprimir_style == TYPE_IMPR.LIST_AMBG_CSP:
+            """ LISTA. SUMAR LISTA + MAXIMO COLUMNA + SUMAR ESPACIOS """
+            pass
+        elif imprimir_style == TYPE_IMPR.LIST_LITERAL:
+            """ LISTA. SUMAR LISTA + ZERO COLUMNAS + SIN ESPACIOS """
+            pass
+        elif imprimir_style == TYPE_IMPR.LIST_MOSAICO:
+            """ LISTA. SUMAR LISTA + ZERO COLUMNAS + CON ESPACIOS """
+            pass
+        elif imprimir_style == TYPE_IMPR.LIST_FIXED_SSP:
+            """ LISTA. SUMAR LISTA + SUMATORIO DE COLUMNAS + SIN ESPACIOS ==> HASTA LA ULTIMA COLUMA USED"""
+            pass
+        elif imprimir_style == TYPE_IMPR.LIST_FIXED_CSP:
+            """ LISTA. SUMAR LISTA + SUMATORIO DE COLUMNAS + CON ESPACIOS """
+            pass
+
+        """ ████████████████ IMPRIME ██████████████████ """
         
         if ancho_columna == None:   ancho_columna = 0
 
@@ -2884,6 +2859,7 @@ class F_r_a_n_k_y(Tablero):
         except Exception as e:
             print(f'{e}')
             return None
+
         # ██████████████████████████████████████████
         
 

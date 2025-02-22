@@ -576,6 +576,7 @@ def last_fila_used():
     global F_RANK_Y
     ultima_fila_usada = F_RANK_Y.last_fila_used()
     print(f'\nULTIMA FILA USADA = {ultima_fila_usada}')
+    print(f'ULTIMA COLUMNA USADA = {F_RANK_Y.last_columna_used()}')
 
 # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 
