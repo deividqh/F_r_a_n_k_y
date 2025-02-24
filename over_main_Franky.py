@@ -144,8 +144,10 @@ def print_literal():
     global F_RANK_Y  
     print('\nI m p r i m i r   L i t e r a l  P u r o')    
     print('ancho columna = 0  |  sp_between = 0')
+        
+    dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
 
-    F_RANK_Y.imprimir( sp_between = 0 , ancho = 0)
+    F_RANK_Y.imprimir( sp_between = dat['SP'] , ancho = 0)
 
 # B4
 def print_fixed_ssp():
