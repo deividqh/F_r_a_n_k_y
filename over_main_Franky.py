@@ -22,7 +22,7 @@ from classTeclado.Sdata import StringTo as VAL
 # ====================================================================================
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ====================================================================================
-F_RANK_Y = F_r_a_n_k_y(dimension =  "10x30" , head_datapush = "Mensaje Entrada Algo Mas Largo" , pie_datapush = "Mensaje Salida" , pad_x=5 )
+F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo" , pie_datapush = "Mensaje Salida" , pad_x=5 )
 
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
