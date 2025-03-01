@@ -1718,9 +1718,9 @@ class Rango(Celda):
                 lst_values_fila = [celda.valor for fila in matriz_fila for celda in fila ]
 
                 # INTERCALA EL CARACTER CHAR ENTRE LOS VALORES DE LA LISTA: [1,2,3,4] => [1,'',2,'',3,'',4,''] => PARA CONTEMPLAR  sp_between.
-                lst_valores_fila_format_to_print = Rango.between_listas( lista = lst_values_fila, char = self.valor_inicial)
+                lst_valores_formato_print_x_fila = Rango.between_listas( lista = lst_values_fila, char = self.valor_inicial)
                                 
-                print(str_formato.format(*lst_valores_fila_format_to_print))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
+                print(str_formato.format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
 
         except Exception as e:
             print(f'{e}')
@@ -2928,7 +2928,8 @@ class F_r_a_n_k_y(Tablero):
     # ■■■■■■■■■■■■■■■■■■■■■■ FIXED ■■■■■■■■■■■■■■■■■■■■■■■■■■        
     def imprimir_fixed(self, sp_between:int, ancho_columna:int):
         """ IMPRIME COn UN ANCHO DE COLUMNA FIJO y SP_BETWEEN = 0 ó n (INT):
-        TIENE QUE SER CALCULADO EL ANCHO DE COLUMNA Y SU SP_BETW HASTA LA ULTIMA COLUMNA USADA... A PARTIR DE AHÍ, LITERAL==> '{:>0}{:>0} EN CELDA.VALOR Y SP_BETWEEN'.
+        Tiene que ser calculado el ancho de columna y su sp_betw hasta la ultima columna usada... A partir de ahí, Literal==> '{:>0}{:>0} en celda.valor y sp_between'.
+        Corta el contenido en la celda al ancho establecido... es responsabilidad del usuario.
 
         [sp_between](int): el espacio entre columnas
         [ancho_columna](int): el ancho de la columna
@@ -2939,17 +2940,14 @@ class F_r_a_n_k_y(Tablero):
             print("Error Imprimir::: Error al formar str_formato ::: __imprimir_tablero_mosaico() ")
             return None
 
-        # ■■ RECONVIERTE EL STR_FORMATO A UNA LISTA PERSONALIZADA CON LOS ESPACIOS DE SP_BETWEEN. 
-        # lst_str_formato = self.__get_formato_last_columna_between(str_formato = str_formato)
-        # lst_str_formato_basic = self.__get_formato_basic_ultima_columna(str_formato = str_formato)
+        # ████ RECONVIERTE EL STR_FORMATO A UNA LISTA PERSONALIZADA CON LOS ESPACIOS DE SP_BETWEEN. 
         lst_str_formato_cuadrado_basic = self.__get_formato_cuadrado_ultima_columna(str_formato = str_formato, sp_between = sp_between)
-        # print([f'{lst_str_formato_basic}' for lst_str_formato_basic in lst_str_formato_basic])
         """ >>> HACE MODO LITERAL A PARTIR DE LA ULTIMA COLUMNA USADA """
 
         # CALCULA EL MAXIMO QUE TENDRÍA QUE OCUPAR POR CADA COLUMNA Y ESPACIO
         ultima_columna_used = self.last_columna_used()
 
-        """ ███████ MAXIMO_FRANKY ( MAXIMO ENTRE HEAD/BODY/PIE ) """
+        # ████ MAXIMO_FRANKY ( MAXIMO ENTRE HEAD/BODY/PIE )
         maximo_head:int = self.head.get_max_filas() if self.head else 0                     
         maximo_pie:int = self.pie.get_max_filas() if self.pie else 0
         maximo_body = (ultima_columna_used-1) * sp_between + (ultima_columna_used) * ancho_columna
@@ -2960,14 +2958,14 @@ class F_r_a_n_k_y(Tablero):
         # SI ZERO, HAY QUE COMPROBAR CON EL ORGANICO PQ PUEDE INTRODUCIR DATOS EN A:0, B:0, ...
         lst_last_columna_used_x_fila = self.get_lst_last_columna_used_x_fila()        
         
-        # ■■ LISTA DE LONGITUDES ■ ORGANICA ■
+        # ████ LISTA DE LONGITUDES ■ ORGANICA ■
         lst_len_x_fila_organico = self.__get_lst_lentotal_x_fila(sp_between = sp_between)        
 
-        # ■■ LISTA DE LONGITUDES ■ ESTRUCTURAL ■ (sp_between , ancho_columna) 
+        # ████ LISTA DE LONGITUDES ■ ESTRUCTURAL ■ (sp_between , ancho_columna) 
         # (ultima_columna_used-1) no contabiliza el espacio entre columnas de la ultima columna usada. 
         lst_len_x_fila_estructura  = [(ultima_columna_used-1) * sp_between + (ultima_columna_used) * ancho_columna  
-                                        if (last_columna_used_x_fila != 0) and (lst_len_x_fila_organico[i] != 0) else 0 
-                                            for last_columna_used_x_fila in enumerate(lst_last_columna_used_x_fila) ]
+                                        if (last_columna_used_x_fila != 0) or (lst_len_x_fila_organico[i] != 0) else 0 
+                                            for i, last_columna_used_x_fila in enumerate(lst_last_columna_used_x_fila) ]
         
         # ■ LIST CON LOS INT  QUE HAY QUE AÑADIR EN CADA FILA .... PARA B3 - LITERAL
         lst_resto_to_add = [ maximo_franky - len_fila for len_fila in lst_len_x_fila_estructura ]   
@@ -2992,41 +2990,43 @@ class F_r_a_n_k_y(Tablero):
             """ ■■■■ TRABAJAMOS SOBRE LOS VALORES x FILA E IMPRIMIMOS FILA A FILA """
             try:
                 for i, fila in enumerate(self.matriz):
-                    lst_valores_fila_format_to_print=[]
-                    # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_str_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
-                    lst_str_formato_between = self.desempaqueta_str_formato(str_formato=lst_str_formato_cuadrado_basic[i], b_between=True)
-                    lst_str_formato_ancho = self.desempaqueta_str_formato(str_formato=lst_str_formato_cuadrado_basic[i], b_between=False)
+                    lst_valores_formato_print_x_fila=[]
 
-                    # ■■■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
-                    lst_valores_fila_format_to_print.append(self.ESPACIO * self.margen)
-                    lst_valores_fila_format_to_print.append(self.char_marco)                
-                    lst_valores_fila_format_to_print.append(self.ESPACIO * self.x_pad)                
+                    # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
+                    lst_formato_between = self.desempaqueta_str_formato(str_formato=lst_str_formato_cuadrado_basic[i], b_between=True)
+                    lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=lst_str_formato_cuadrado_basic[i], b_between=False)
+
+                    # █████ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
+                    lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)
+                    lst_valores_formato_print_x_fila.append(self.char_marco)                
+                    lst_valores_formato_print_x_fila.append(self.ESPACIO * self.x_pad)                
                     pass
                     for j, celda in enumerate(fila):
                         """ 
                         ■■■ PREPARA VALOR: ■■■ """
                         # EN CASO DE QUE SEA MAYOR QUE EL ANCHO DE LA COLUMNA FIJA, ■CORTA■ EL VALOR HASTA EL ANCHO FIXED.
-                        if lst_str_formato_ancho[j] == '{:>0}':
-                            lst_valores_fila_format_to_print.append('')                
+                        if lst_formato_ancho_columna[j] == '{:>0}':
+                            lst_valores_formato_print_x_fila.append('')                
                         else:
                             if len(str(celda.valor)) > ancho_columna:                             
-                                lst_valores_fila_format_to_print.append(str(celda.valor)[:ancho_columna])
+                                lst_valores_formato_print_x_fila.append(str(celda.valor)[:ancho_columna])
                             else:
-                                lst_valores_fila_format_to_print.append(celda.valor)
+                                lst_valores_formato_print_x_fila.append(celda.valor)
 
                         """ 
                         ■■■ PREPARA: BETWEEN ■■■"""
-                        if lst_str_formato_between[j] == '{:>0}':
-                            lst_valores_fila_format_to_print.append('')                
+                        if lst_formato_between[j] == '{:>0}':
+                            lst_valores_formato_print_x_fila.append('')                
                         else:
-                            lst_valores_fila_format_to_print.append(self.ESPACIO * sp_between )
+                            lst_valores_formato_print_x_fila.append(self.ESPACIO * sp_between )
                     pass                
                     # PREPARA: RESTO HASTA EL FINAL | PAD_X | MARCO DERECHO
-                    lst_valores_fila_format_to_print.append( self.ESPACIO * lst_resto_to_add[i] )  # AÑADE EL RESTO EN ESPACIOS
-                    lst_valores_fila_format_to_print.append( self.ESPACIO * self.pad_x )           # AÑADE PAD_X EN ESPACIOS      
-                    lst_valores_fila_format_to_print.append( self.char_marco )                     # AÑADE EL MARCO HORIZONTAL █
-                    # ■■■■■■ IMPRIME LOS VALORES DE LA FILA  ■■■■■■
-                    print(lst_str_formato[i].format(*lst_valores_fila_format_to_print))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
+                    lst_valores_formato_print_x_fila.append( self.ESPACIO * lst_resto_to_add[i] )  # AÑADE EL RESTO EN ESPACIOS
+                    lst_valores_formato_print_x_fila.append( self.ESPACIO * self.pad_x )           # AÑADE PAD_X EN ESPACIOS      
+                    lst_valores_formato_print_x_fila.append( self.char_marco )                     # AÑADE EL MARCO HORIZONTAL █
+                    
+                    # ██████ IMPRIME LOS VALORES DE LA FILA  
+                    print(lst_str_formato[i].format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
             except Exception as e:
                 print(f'{e}')
                 return None
@@ -3101,25 +3101,25 @@ class F_r_a_n_k_y(Tablero):
         try:
             # TRABAJAMOS SOBRE LOS VALORES.
             for i, fila in enumerate(tablero.matriz):
-                lst_valores_fila_format_to_print=[]
+                lst_valores_formato_print_x_fila=[]
                 
                 """ ■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■ """           
                 # PREPARA: MARGEN | MARCO IZQUIERDO | X_PAD
-                lst_valores_fila_format_to_print.append(self.ESPACIO * self.margen)                     # ESPACIO ANTES DEL MARCO-IZQ
-                lst_valores_fila_format_to_print.append(self.char_marco + self.ESPACIO * self.x_pad)    # MARCO-IZQ(█) Y ESPACIO ANTES DE CONTENIDO
+                lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)                     # ESPACIO ANTES DEL MARCO-IZQ
+                lst_valores_formato_print_x_fila.append(self.char_marco + self.ESPACIO * self.x_pad)    # MARCO-IZQ(█) Y ESPACIO ANTES DE CONTENIDO
                 # PREPARA: VALORES | SP_BETWEEN
                 for celda in fila:
-                    lst_valores_fila_format_to_print.append(celda.valor)                                # CONTENIDO
-                    lst_valores_fila_format_to_print.append(self.ESPACIO*sp_between )                   # EL ESPACIO ENTRE LAS COLUMNAS     
+                    lst_valores_formato_print_x_fila.append(celda.valor)                                # CONTENIDO
+                    lst_valores_formato_print_x_fila.append(self.ESPACIO*sp_between )                   # EL ESPACIO ENTRE LAS COLUMNAS     
                 # PREPARA: RESTO HASTA EL FINAL | PAD_X | MARCO DERECHO
-                lst_valores_fila_format_to_print.append( self.ESPACIO * lst_resto_to_add[i] )           # AÑADE EL RESTO EN ESPACIOS
-                lst_valores_fila_format_to_print.append( self.ESPACIO * self.pad_x )                    # AÑADE PAD_X EN ESPACIOS      
-                lst_valores_fila_format_to_print.append( self.char_marco )                              # AÑADE EL MARCO HORIZONTAL █
+                lst_valores_formato_print_x_fila.append( self.ESPACIO * lst_resto_to_add[i] )           # AÑADE EL RESTO EN ESPACIOS
+                lst_valores_formato_print_x_fila.append( self.ESPACIO * self.pad_x )                    # AÑADE PAD_X EN ESPACIOS      
+                lst_valores_formato_print_x_fila.append( self.char_marco )                              # AÑADE EL MARCO HORIZONTAL █
 
                 """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
                 ■■■■■■ IMPRIME LOS VALORES ■■■■■■ """
-                # print(str_formato.format(*lst_valores_fila_format_to_print))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
-                print(lst_str_formato[i].format(*lst_valores_fila_format_to_print))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
+                # print(str_formato.format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
+                print(lst_str_formato[i].format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
             
         except Exception as e:
             print(f'{e}')
@@ -3165,7 +3165,7 @@ class F_r_a_n_k_y(Tablero):
         Genera una lista de formatos ajustados a la última columna utilizada en cada fila.
 
         [str_formato] (str): Cadena base de formato.
-        [b_between] (bool): Indica si se usa lst_str_formato_between (True) o lst_str_formato_ancho_columna (False).
+        [b_between] (bool): Indica si se usa lst_formato_between (True) o lst_formato_ancho_columna (False).
 
         Retorna:
             (list) Lista de formatos ajustados por fila.
@@ -3174,8 +3174,8 @@ class F_r_a_n_k_y(Tablero):
         lst_last_columna_used = self.get_lst_last_columna_used_x_fila() 
 
         """ ███████ DESHAGO EL FORMATO CREADO ( MAXIMO ENTRE HEAD/BODY/PIE ) """
-        lst_str_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
-        lst_str_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
+        lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
+        lst_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
 
         lista_formato_final = []
     
@@ -3183,10 +3183,10 @@ class F_r_a_n_k_y(Tablero):
             # CREO UN FORMATO DE COLUMNA AJUSTADA A LA ULTIMA COLUMNA USADA
             lst_between_new = [
                 str_formato_between if j < last_columna_used else '{:>0}'                 
-                for j , str_formato_between in enumerate(lst_str_formato_between)
+                for j , str_formato_between in enumerate(lst_formato_between)
             ]
             # GENERAR LA CADENA DE FORMATO INTERCALANDO ANCHO Y BETWEEN
-            formato_final = ''.join(a + b for a, b in zip(lst_str_formato_ancho_columna, lst_between_new))
+            formato_final = ''.join(a + b for a, b in zip(lst_formato_ancho_columna, lst_between_new))
             
             # AGREGAR EL FORMATO AJUSTADO A LA LISTA
             lista_formato_final.append(formato_final)
@@ -3198,7 +3198,7 @@ class F_r_a_n_k_y(Tablero):
         Genera una lista de formatos ajustados a la última columna utilizada en cada fila.
 
         [str_formato] (str): Cadena base de formato.
-        [b_between] (bool): Indica si se usa lst_str_formato_between (True) o lst_str_formato_ancho_columna (False).
+        [b_between] (bool): Indica si se usa lst_formato_between (True) o lst_formato_ancho_columna (False).
 
         Retorna:
             (list) Lista de formatos ajustados por fila.
@@ -3207,15 +3207,15 @@ class F_r_a_n_k_y(Tablero):
         lst_last_columna_used_x_fila = self.get_lst_last_columna_used_x_fila() 
 
         """ ███████ DESHAGO EL FORMATO CREADO ( MAXIMO ENTRE HEAD/BODY/PIE ) """
-        lst_str_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
-        lst_str_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
+        lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
+        lst_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
 
         """  """
         lista_formato_final = []    
         for last_columna_used in lst_last_columna_used_x_fila:
             # CREO UN FORMATO DE COLUMNA AJUSTADA A LA ULTIMA COLUMNA USADA
-            lst_ancho_new   = [ formato_ancho       if j < last_columna_used else '{:>0}' for j , formato_ancho       in enumerate(lst_str_formato_ancho_columna) ]
-            lst_between_new = [ str_formato_between if j < last_columna_used else '{:>0}' for j , str_formato_between in enumerate(lst_str_formato_between) ]
+            lst_ancho_new   = [ formato_ancho       if j < last_columna_used else '{:>0}' for j , formato_ancho       in enumerate(lst_formato_ancho_columna) ]
+            lst_between_new = [ str_formato_between if j < last_columna_used else '{:>0}' for j , str_formato_between in enumerate(lst_formato_between) ]
             
             # GENERAR LA CADENA DE FORMATO INTERCALANDO ANCHO Y BETWEEN
             formato_final = ''.join(a + b for a, b in zip(lst_ancho_new, lst_between_new))            
@@ -3232,7 +3232,7 @@ class F_r_a_n_k_y(Tablero):
         a la última columna utilizada en la fila más larga.
 
         [str_formato] (str): Cadena base de formato.
-        [b_between] (bool): Indica si se usa lst_str_formato_between (True) o lst_str_formato_ancho_columna (False).
+        [b_between] (bool): Indica si se usa lst_formato_between (True) o lst_formato_ancho_columna (False).
 
         Retorna:
             (list) Lista de formatos ajustados por fila.
@@ -3248,21 +3248,21 @@ class F_r_a_n_k_y(Tablero):
         lst_len_x_fila_organico = self.__get_lst_lentotal_x_fila(sp_between = sp_between)  
 
         """ ███████ DESHAGO EL FORMATO CREADO ( MAXIMO ENTRE HEAD/BODY/PIE ) """
-        lst_str_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
-        lst_str_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
+        lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
+        lst_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
 
         """  """
         lista_formato_final = []    
         for i, last_columna in enumerate(lst_last_columna_used_x_fila):
             
             # ███ CREO UN FORMATO DE COLUMNA AJUSTADA A LA ULTIMA COLUMNA USADA PARA EL ANCHO Y EL SP_BETWEEN ███
-            lst_ancho_new   = [ formato_ancho       if (j < last_columna_used) and (last_columna != 0) and (lst_len_x_fila_organico[i] !=0 ) 
+            lst_ancho_new   = [ formato_ancho       if (j < last_columna_used) and ( (last_columna != 0) or (lst_len_x_fila_organico[i] != 0 ) )
                                                     else '{:>0}' 
-                                                        for j , formato_ancho  in enumerate(lst_str_formato_ancho_columna) ]
+                                                        for j , formato_ancho  in enumerate(lst_formato_ancho_columna) ]
 
-            lst_between_new = [ str_formato_between if (j < last_columna_used) and (last_columna != 0) and (lst_len_x_fila_organico[i] !=0 )
+            lst_between_new = [ str_formato_between if (j < last_columna_used) and ( (last_columna != 0) or (lst_len_x_fila_organico[i] != 0 ) )
                                                     else '{:>0}' 
-                                                        for j , str_formato_between in enumerate(lst_str_formato_between) ]
+                                                        for j , str_formato_between in enumerate(lst_formato_between) ]
             
             # ■■ GENERAR LA CADENA DE FORMATO INTERCALANDO ANCHO Y BETWEEN
             formato_final = ''.join(a + b for a, b in zip(lst_ancho_new, lst_between_new))            
@@ -3347,35 +3347,35 @@ class F_r_a_n_k_y(Tablero):
         """ ■■■■ TRABAJAMOS SOBRE LOS VALORES x FILA E IMPRIMIMOS FILA A FILA """
         try:
             for i, fila in enumerate(tablero.matriz):
-                lst_valores_fila_format_to_print=[]
+                lst_valores_formato_print_x_fila=[]
 
-                # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_str_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
-                lst_str_formato_between = self.desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=True)
+                # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
+                lst_formato_between = self.desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=True)
                 
                 # ■■■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                 
                 # PREPARA: MARGEN | MARCO IZQUIERDO | X_PAD
-                lst_valores_fila_format_to_print.append(self.ESPACIO * self.margen)
-                lst_valores_fila_format_to_print.append(self.char_marco)                
-                lst_valores_fila_format_to_print.append(self.ESPACIO * self.x_pad)                
+                lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)
+                lst_valores_formato_print_x_fila.append(self.char_marco)                
+                lst_valores_formato_print_x_fila.append(self.ESPACIO * self.x_pad)                
                 
                 # PREPARA: VALORES | SP_BETWEEN
                 for j, celda in enumerate(fila):
-                    lst_valores_fila_format_to_print.append(celda.valor)
+                    lst_valores_formato_print_x_fila.append(celda.valor)
 
-                    if lst_str_formato_between[j] == '{:>0}':
-                        lst_valores_fila_format_to_print.append('')                
+                    if lst_formato_between[j] == '{:>0}':
+                        lst_valores_formato_print_x_fila.append('')                
                     else:
-                        lst_valores_fila_format_to_print.append(self.ESPACIO * sp_between )                
+                        lst_valores_formato_print_x_fila.append(self.ESPACIO * sp_between )                
                 
                 # PREPARA: RESTO HASTA EL FINAL | PAD_X | MARCO DERECHO
-                lst_valores_fila_format_to_print.append( self.ESPACIO * lst_resto_to_add[i] )  # AÑADE EL RESTO EN ESPACIOS
-                lst_valores_fila_format_to_print.append( self.ESPACIO * self.pad_x )           # AÑADE PAD_X EN ESPACIOS      
-                lst_valores_fila_format_to_print.append( self.char_marco )                     # AÑADE EL MARCO HORIZONTAL █
+                lst_valores_formato_print_x_fila.append( self.ESPACIO * lst_resto_to_add[i] )  # AÑADE EL RESTO EN ESPACIOS
+                lst_valores_formato_print_x_fila.append( self.ESPACIO * self.pad_x )           # AÑADE PAD_X EN ESPACIOS      
+                lst_valores_formato_print_x_fila.append( self.char_marco )                     # AÑADE EL MARCO HORIZONTAL █
 
                 # ■■■■■■ IMPRIME LOS VALORES DE LA FILA  ■■■■■■
-                # print(str_formato.format(*lst_valores_fila_format_to_print))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
-                print(lst_str_formato[i].format(*lst_valores_fila_format_to_print))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
+                # print(str_formato.format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
+                print(lst_str_formato[i].format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
             
         except Exception as e:
             print(f'{e}')
