@@ -502,8 +502,8 @@ def matriz_to_tablero():
     global F_RANK_Y
     matriz = [
         [1, 2, 3333],
-        [4, 5,6, 0],
-        [7, 88, 9]
+        [4, 5,6, 7],
+        [8, 9, 'A0']
     ]
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
     retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )
