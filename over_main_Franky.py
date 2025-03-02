@@ -23,6 +23,8 @@ from classTeclado.Sdata import StringTo as VAL
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ====================================================================================
 F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo" , pie_datapush = "Mensaje Salida" , pad_x=5 )
+# F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , pie_datapush = "Mensaje Salida" , pad_x=5 )
+# F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo"  , pad_x=5 )
 
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -77,15 +79,20 @@ def info_TABLERO():
 def crear_tablero(): 
     global F_RANK_Y
     print()
-    f_c = Sdata.get_data( key_dict='filas', tipo=int, permite_nulo=False, msg_entrada='\nIntroduce numero de Filas')
-    f_c = Sdata.get_data( dicc= f_c, key_dict='columnas', tipo=int, permite_nulo=False, msg_entrada='\nIntroduce numero de columnas')
+    dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo=False, msg_entrada='\nINTRUDUCE NUMERO DE FILAS (1/5)')
+    dat = Sdata.get_data( dicc= dat, key_dict='C', tipo=int, permite_nulo=False, msg_entrada='INTRUDUCE NUMERO DE COLUMNAS (2/5)')
+    dat = Sdata.get_data( dicc= dat, key_dict='P', tipo=int, permite_nulo=False, msg_entrada='INTRUDUCE EL PAD DERECHO (3/5)')
+
+    dat = Sdata.get_data( dicc= dat, key_dict='E', tipo=str, permite_nulo = True, msg_entrada='INTRUDUCE MENSAJE DE CABECERA (4/5)')
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=str, permite_nulo = True, msg_entrada='INTRUDUCE MENSAJE DEL PIE (5/5)')
     # _______________________
     # Pregunta de Seguridad
     continuar = Sdata.get_data( key_dict='if', tipo=bool, permite_nulo = True , msg_entrada=f'\nSeguro que Quieres Continuar?')    
     if continuar['if']==False: 
         print('Crear Anulado... Chaoooo')
         return
-    F_RANK_Y = Tablero(total_columnas_tablero = f_c['columnas'], total_filas_tablero = f_c['filas'], valor_inicial='-')
+
+    F_RANK_Y = F_r_a_n_k_y(dimension =  f'{dat['F']}X{dat['C']}' , head_datapush = dat['E'] , pie_datapush = dat['S'] , pad_x = dat['P'] )
     print('\nCREAR F_RANK_Y ;)\n')
 
 # PONE EL MISMO VALOR EN TODO EL F_RANK_Y.
@@ -108,16 +115,16 @@ def info_IMPRIMIR():
         Imprime el Rango con configuracion. Es la base de impresion sobre todo. 
         [sp_between] (int): el espacio entre columnas
         [**kwargs] (dict):  
-            ■ [ancho](int)  = ancho de columna fixed or 
+            ■ [ancho_columna](int)  = ancho_columna de columna fixed or 
             ■ [lista](list) = lista de anchos para cada columna. 
         Ejemplos:
         ■ imprimir( ) => ajusta al maximo de cada columna ( MAX-sin/sp )
         ■ imprimir( sp_between = 2 ) => maximo de cada columna ( MAX-con/sp )        
-        ■ imprimir( ancho = 0 , sp_between = 0 ) => ( LITERAL PURO ) ....XindeX
-        ■ mprimir( ancho = 0 , sp_between = 2 ) => (LITERAL) (sin espacio para las celdas pero con espacio entre las columnas.)(No muy usado)
-        ■ imprimir( ancho = 15 , sp_between = 5 ) => columnas al 15 todas. █ sp_between = 5: espacio entre columnas de 5 char
+        ■ imprimir( ancho_columna = 0 , sp_between = 0 ) => ( LITERAL PURO ) ....XindeX
+        ■ mprimir( ancho_columna = 0 , sp_between = 2 ) => (LITERAL) (sin espacio para las celdas pero con espacio entre las columnas.)(No muy usado)
+        ■ imprimir( ancho_columna = 15 , sp_between = 5 ) => columnas al 15 todas. █ sp_between = 5: espacio entre columnas de 5 char
         ■ imprimir( lista = [0,1,5,4,3,2] , sp_between = 5 ) => cada columna a su ajuste personalizado y si falta de la lista al max █ 5 entre columnas
-        ■ imprimir( ancho = 15 , lista = [0,1,5,4,3,2] , sp_between = 3 ) => cada columna a la lista y si falta el resto al ancho=15. █ deja 3 entre columnas.
+        ■ imprimir( ancho_columna = 15 , lista = [0,1,5,4,3,2] , sp_between = 3 ) => cada columna a la lista y si falta el resto al ancho_columna=15. █ deja 3 entre columnas.
 
     """)
 
@@ -126,8 +133,7 @@ def print_max_ssp():
     global F_RANK_Y
     # print() 
     # val = Sdata.get_data( key_dict='val', tipo=int, permite_nulo = True , msg_entrada='\nTamaño Columna (0 by def)')    
-    print('\nI m p r i m i r    M a x  s/sp')    
-    print('ancho columna = MAX  |  sp_between = 0')    
+    print('ANCHO-COLUMNA MAXIMO  |  sp_between = 0')    
     
     F_RANK_Y.imprimir()
 
@@ -135,19 +141,21 @@ def print_max_ssp():
 def print_max_csp():
     global F_RANK_Y  
     dat = Sdata.get_data( key_dict='P', tipo = int , permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
-    print('\nI m p r i m i r    M a x  c/sp')    
+    print(f'\nIMPRIMIR MAXIMO-COLUMNA: ESPACIO ENTRE COLUMNAS = {dat['P']}')    
     
     F_RANK_Y.imprimir(sp_between = dat['P'])    
 
 # B3
 def print_literal():
-    global F_RANK_Y  
-    print('\nI m p r i m i r   L i t e r a l  P u r o')    
-    print('ancho columna = 0  |  sp_between = 0')
-        
+    global F_RANK_Y          
     dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
+    print(f'ANCHO COLUMNAA = 0  ■  ESPACIO ENTRE COLUMNAS = {dat['SP']}')
+    if dat['SP'] == 0:
+        print('IMPRIMIR LITERAL')
+    else:
+        print('\nMIPRIMIR MOSAICO')    
 
-    F_RANK_Y.imprimir( sp_between = dat['SP'] , ancho = 0)
+    F_RANK_Y.imprimir( sp_between = dat['SP'] , ancho_columna = 0)
 
 # B4
 def print_fixed_ssp():
@@ -157,7 +165,7 @@ def print_fixed_ssp():
     
     dat = Sdata.get_data( key_dict='x', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA')
 
-    F_RANK_Y.imprimir( ancho = dat['x'] , sp_between = 0 )
+    F_RANK_Y.imprimir( ancho_columna = dat['x'] , sp_between = 0 )
 
 # B5
 def print_fixed_csp():
@@ -166,38 +174,39 @@ def print_fixed_csp():
     dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA ')
     dat = Sdata.get_data( dicc= dat, key_dict='B', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
 
-    F_RANK_Y.imprimir( ancho = dat['A'] , sp_between = dat['B'] )
+    F_RANK_Y.imprimir( ancho_columna = dat['A'] , sp_between = dat['B'] )
 
 # B6
 def print_personal():
     global F_RANK_Y  
-    print('\nI m p r i m i r   P e r s o n a l  c/sp \n')    
-    dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA ')
-    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
     
-    print(f'lista = [1,2,3,2]  |  sp_between = {dat['S']}  |  ancho = {dat['A']} ')
+    print(f'\nIMPRIME CON UNA LISTA DE ENTEROS PERSONAL')    
+    dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=False)
+    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(si las hay)')
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS(0 byDef)')
 
+    print(f'lista = {dat['L']}  ■  sp_between = {dat['S']}  ■  ancho_columna = {dat['A']} ')
 
-    F_RANK_Y.imprimir( lista = [1,2,3,2] , sp_between = dat['S'], ancho = dat['A'] )
-    # F_RANK_Y.imprimir( lista = [1,2,3,2] , sp_between = dat['S'], ancho = None )
+    F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] )
 
 # B7
 def print_ambigous():
     global F_RANK_Y  
-    print('\nI m p r i m i r   A m b i g u o u s\n')    
+    lista = [3, 4, 6]
     
-    # dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA ')
-    dat = Sdata.get_data( key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
+    print('\nIMPRIME LISTA DE ENTEROS PERO CON ANCHO COLUMNA = NONE (AMBIGUOUS) .... EL RESTO DE COLUMNAS SE AJUSTAN AL MAXIMO-COLUMNA')    
+    dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=False)
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
+    print(f'\nIMPRIMIR AMBIGUOUS:')    
+    print(f'lista = {dat['L']}  |  sp_between = {dat['S']}  |  ancho_columna = {None} ')
     
-    print(f'lista = [3, 4, 6]  |  sp_between = {dat['S']}  |  ancho = None ')
-
-
-    F_RANK_Y.imprimir( ancho = None , lista = [3, 4, 6] , sp_between = dat['S'])
+    F_RANK_Y.imprimir( ancho_columna = None , lista = [3, 4, 6] , sp_between = dat['S'])
 
 # B8
 def print_rango():
-    dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='\nINTRODUCE EL RANGO A IMPRIMIR')
-    print(f'IMPRIMIR RANGO {dat['R']} ')
+    global F_RANK_Y  
+    dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='\nINTRODUCE EL RANGO A IMPRIMIR')    
+    print(f'IMPRIMIR RANGO {dat['R']} ■ MAX-COLUMNA ■ ESPACIO ENTRE-COLUMNAS = 2 ■ LISTA = None\n')
 
     rango = F_RANK_Y.buscar_rango(nombre_rango = dat['R'])
     if not rango:
@@ -506,10 +515,13 @@ def matriz_to_tablero():
         [8, 9, 'A0']
     ]
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
+
     retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )
+    F_RANK_Y.push(data_push = 'Hidalgo Caballero', celda_inicio ='H:2' , b_lineal = False)
+    F_RANK_Y.push(data_push = 'Loren Ipsum', celda_inicio = 'A:0' , b_lineal = False)
     if retorno:    
         print('\nMATRIZ TO F_RANK_Y\n')
-        F_RANK_Y.imprimir(sp_between = 0 , ancho = 0)
+        F_RANK_Y.imprimir(sp_between = 0 , ancho_columna = 0)
 
 # ESTABLECE UN VALOR EN UNA CELDA PIDIENDO FILA Y COLUMNA
 def push_fila_columna():      
@@ -587,44 +599,52 @@ def impresion_masiva():
     matriz_pruebas = [  ['wIP', 12, '14', 16], 
                         [23 , '25', 27], 
                         [37, "WIP" , '34' ]]
-    rango = Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = '-')
-    print()
+    rango = Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = "-")
+    
+    print('\nRANGO CREADO: Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = "-")')
     print(rango)
-    print('\nV e r   V a l o r e s:\n')
+
+    rango.push(data_push = matriz_pruebas , celda_inicio = "C:2")
+
+    print('\nGET VALUES:')
     rango.get_values()
     
-    print('\nV e r   R A N G O \n')
+    print('\nVER RANGO:')
     rango.ver_matriz()
     
-    print('\nI m p r i m i r    M a x  s/sp  \n')    
+    print('\n MAXIMO ANCHO COLUMNA : ■ ANCHO COLUMNA = NONE    ■ SP_BETWEEN = 0\n')    
     rango.imprimir()
     
-    print('\nI m p r i m i r    M a x  c/sp  \n')    
+    print('\n MAXIMO ANCHO COLUMNA : ■ ANCHO COLUMNA = NONE    ■ SP_BETWEEN = 2\n')    
     rango.imprimir(sp_between=2)
     
-    print('\nI m p r i m i r   L i t e r a l  P u r o \n')    
-    rango.imprimir( ancho = 0 , sp_between = 0 )
+    print('\nLITERAL PURO ■ ANCHO COLUMNA = 0    ■ SP_BETWEEN = 0 \n')    
+    rango.imprimir( ancho_columna = 0 , sp_between = 0 )
+            
+    print('\nIMPRIME FIXED: ■ ANCHO COLUMNA = 2   ■ SP_BETWEEN = 0 \n')    
+    rango.imprimir( ancho_columna = 2 , sp_between = 0 )
     
-    print('\nI m p r i m i r   F i x e d  s/sp  \n')    
-    rango.imprimir( ancho = 2 , sp_between = 0 )
+    print('\nIMPRIME FIXED: ■ ANCHO COLUMNA = 5   ■ SP_BETWEEN = 2 \n')    
+    rango.imprimir( ancho_columna = 5 , sp_between = 2 )
     
-    print('\nI m p r i m i r   F i x e d  c/sp \n')    
-    rango.imprimir( ancho = 5 , sp_between = 1 )
+    print('\nIMPRIME CON LISTA PERSONAL: ■ lista = [3,3,4,4]    ■ SP_BETWEEN = 0  \n')    
+    rango.imprimir( lista = [3,3,4,4] , sp_between = 0 )
     
-    print('\nI m p r i m i r   P e r s o n a l  c/sp \n')    
-    rango.imprimir( lista = [1,1,1,1,1,1] , sp_between = 0 )
-    
-    print('\nI m p r i m i r   A m b i g u o u s   \n')    
-    rango.imprimir( ancho = 1 , lista = [1] , sp_between = 0 )
+    print('\nIMPRIME AMBIGUOUS: ■ ANCHO(RESTO) = 3   ■ LISTA = [7,5]   ■ SP_BETWEEN = 0   \n')    
+    rango.imprimir( ancho_columna = 3 , lista = [7,5] , sp_between = 0 )
 
+    print('AHORA CREO UN F_R_A_N_K_Y / LE AÑADO UNA MATRIZ Y HAGO UN PUSH DE LA MATRIZ EN UNA CELDA')
     tablero = F_r_a_n_k_y(dimension = "20x30" , head_datapush = "Cabecera de Prueba Masiva" , pie_datapush = "Masive Pie - Salida - ")
 
-    # retorno = tablero.push(data_push = matriz_pruebas, celda_inicio = 'C:3' )
-    retorno = tablero.push(data_push = matriz_pruebas , celda_inicio = "B:1")
+    retorno = tablero.push(data_push = matriz_pruebas , celda_inicio = "C:2")
     # tablero.push(data_push = [1,2,'3',4,[5,6]], celda_inicio = 'B:1' )
     if retorno:    
-        print('\nI m p r i m i r   T a b l e r o   c o n   P u s h \n')
+        print(f"\nMATRIZ USADA: {matriz_pruebas}")
+        print('\nIMPRIME TABLERO:  ■ CON PUSH ■ TAMAÑO DE COLUMNA NONE = MAX ■ ESPACIO ENTRE COLUMNAS = 3 \n')
         tablero.imprimir( sp_between = 3 )
+    else:
+        print('NO SE HA HECHO EL PUSH :(')
+        return
 # ==============================================================================================
 # ==============================================================================================
 # ==============================================================================================
