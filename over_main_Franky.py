@@ -140,7 +140,7 @@ def print_max_ssp():
 # B2
 def print_max_csp():
     global F_RANK_Y  
-    dat = Sdata.get_data( key_dict='P', tipo = int , permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
+    dat = Sdata.get_data( key_dict='P', tipo = int , permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
     print(f'\nIMPRIMIR MAXIMO-COLUMNA: ESPACIO ENTRE COLUMNAS = {dat['P']}')    
     
     F_RANK_Y.imprimir(sp_between = dat['P'])    
@@ -148,7 +148,7 @@ def print_max_csp():
 # B3
 def print_literal():
     global F_RANK_Y          
-    dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
+    dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
     print(f'ANCHO COLUMNAA = 0  ■  ESPACIO ENTRE COLUMNAS = {dat['SP']}')
     if dat['SP'] == 0:
         print('IMPRIMIR LITERAL')
@@ -163,7 +163,7 @@ def print_fixed_ssp():
     print('\nI m p r i m i r   F i x e d  s/sp\n')    
     print('sp_between = 0')
     
-    dat = Sdata.get_data( key_dict='x', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA')
+    dat = Sdata.get_data( key_dict='x', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO DE  COLUMNA')
 
     F_RANK_Y.imprimir( ancho_columna = dat['x'] , sp_between = 0 )
 
@@ -171,8 +171,8 @@ def print_fixed_ssp():
 def print_fixed_csp():
     global F_RANK_Y  
     print('\nI m p r i m i r   F i x e d  c/sp\n')    
-    dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO DE  COLUMNA ')
-    dat = Sdata.get_data( dicc= dat, key_dict='B', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
+    dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO DE  COLUMNA ')
+    dat = Sdata.get_data( dicc= dat, key_dict='B', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
 
     F_RANK_Y.imprimir( ancho_columna = dat['A'] , sp_between = dat['B'] )
 
@@ -180,10 +180,11 @@ def print_fixed_csp():
 def print_personal():
     global F_RANK_Y  
     
-    print(f'\nIMPRIME CON UNA LISTA DE ENTEROS PERSONAL')    
+    # LLEVA A LIST_MOSAICO O A LIST_FIXED(CON Y SI ESPACIO BETWEEN)    
+    print(f'\nIMPRIME CON UNA LISTA DE ENTEROS PERSONAL ■ SI ANCHO == 0 Y BETWEEN == 0 => LISTA_LITERAL(MOSAICO) ■ SI ANCHO == 0 Y BETWEEN > 0 => LISTA_MOSAICO ■ SI ANCHO > 0 => LISTA_FIXED\n')    
     dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=False)
-    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(si las hay)')
-    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS(0 byDef)')
+    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(0 byDef)')
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS(0 byDef)')
 
     print(f'lista = {dat['L']}  ■  sp_between = {dat['S']}  ■  ancho_columna = {dat['A']} ')
 
@@ -196,16 +197,16 @@ def print_ambigous():
     
     print('\nIMPRIME LISTA DE ENTEROS PERO CON ANCHO COLUMNA = NONE (AMBIGUOUS) .... EL RESTO DE COLUMNAS SE AJUSTAN AL MAXIMO-COLUMNA')    
     dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=False)
-    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='\nINTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
     print(f'\nIMPRIMIR AMBIGUOUS:')    
     print(f'lista = {dat['L']}  |  sp_between = {dat['S']}  |  ancho_columna = {None} ')
     
-    F_RANK_Y.imprimir( ancho_columna = None , lista = [3, 4, 6] , sp_between = dat['S'])
+    F_RANK_Y.imprimir( ancho_columna = None , lista = dat['L'] , sp_between = dat['S'])
 
 # B8
 def print_rango():
     global F_RANK_Y  
-    dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='\nINTRODUCE EL RANGO A IMPRIMIR')    
+    dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='INTRODUCE EL RANGO A IMPRIMIR')    
     print(f'IMPRIMIR RANGO {dat['R']} ■ MAX-COLUMNA ■ ESPACIO ENTRE-COLUMNAS = 2 ■ LISTA = None\n')
 
     rango = F_RANK_Y.buscar_rango(nombre_rango = dat['R'])
