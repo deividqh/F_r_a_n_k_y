@@ -1778,7 +1778,6 @@ class Rango(Celda):
             else:
                 """ ■ LISTA + ANCHO + CSP """
                 return TYPE_IMPR.LIST_FIXED_CSP
-
     
     # RECOGE TODAS LAS OPCIONES DE IMPRESION CON: ANCHO_COLUMNA Y/O LISTA + ESPACIO_ENTRE_COLUMNAS
     def get_str_format(self, sp_between:int = 0, ancho_columna:int = 0, lista:list = None):
@@ -1939,7 +1938,6 @@ class Rango(Celda):
                     return None
         pass
         return str_formato
-
 
     #  BORRAR..... SUSTITUIDA POR self.get_filas()
     def __get_fila_rango_prango(self,  fila_a_buscar:int):
@@ -2132,7 +2130,6 @@ class Rango(Celda):
         for i, columna in enumerate(reversed(matriz_columnas)):
             if any(celda.valor != self.valor_inicial  for celda in columna):
                 return len(matriz_columnas) - i - 1
-
 
     @staticmethod
     def between_listas(lista:list , char:str=Celda.VALOR_INICIAL):
@@ -2562,9 +2559,6 @@ class Tablero(Rango):
             typo = Type_Rng(RECTG)
         return typo
 
-    
-
-   
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
 # ████████████████████████████████████████████████████████████████████████████████████████████████████████████
 """  
@@ -2578,8 +2572,9 @@ class Tablero(Rango):
 
 # •••••••••••••••••••••••••••••••••
 # VARIABLES GLOBALES Y CONSTANTES 
-# import pyfiglet                       # Letras compuestas de diferentes tamaños
-# from colorama import Fore, Style      # Colores
+import pyfiglet                       # Letras compuestas de diferentes tamaños
+from colorama import init , Fore, Style      # Colores
+init(autoreset=True)
 
 # ■■■■■■■■■■■■■■■■■■■■■■■■
 # ■■■■■■■■■■■■■■■■■■■■■■■■
@@ -2605,7 +2600,17 @@ class F_r_a_n_k_y(Tablero):
     >>> DATA_ENTRADA:  Datos de entrada(HEAD) del menu. Puede ser un str o una lista de str o matriz de str
     >>> DATA:          Datos del cuerpo del menu. Puede ser un str o una lista de str o matriz de str
     >>> DATA_SALIDA:   Datos de salida(PIE) del menu. Puede ser un str o una lista de str o matriz de str
-    """   
+    """
+    FRANKY_STYLE = { 'y_head' : '■',          # Char de arriba del HEAD ■ 
+                    'head_y' : '■' ,          # Char bajo el HEAD / sobre el BODY
+                    'y_pie'  : '■' ,          # Char de arriba el PIE / bajo el BODY
+                    'pie_y' : '■'  ,          # Char del abajo del PIE.
+                    'char_marco' : '█'  ,     # Char Horizontal del BODY
+                    'x_pad' : 0   ,           # Espacio entre el char_marco izquierdo y el Tablero.
+                    'pad_x' : 5   ,           # Espacio entre el último caracter mayor de (HEAD/BODY/PIE) y el char_marco derecho.
+                    'head_datapush': None ,   # (Opcional)Contenido de HEAD(str/list/matriz) ... va a ser impreso Literal.
+                    'pie_datapush' : None     # (Opcional)Contenido de PIE(str/list/matriz) ... va a ser impreso Literal.
+                    }            
 
     def __init__( self, dimension:str= "20x30" , head_datapush = None , pie_datapush = None , margen:int = 0 ,  pad_x:int = 20 , x_pad:int = 2 ):        
         """ ■■■■ Inicializa el Menu con los valores de la cabecera y el pie.
@@ -2753,8 +2758,6 @@ class F_r_a_n_k_y(Tablero):
                 return None
         # IMPRIME RESULTADOS... BORRAR
         print(f'FROM FILA {fila_from}, TO FILA {fila_to}\n')               
-
-
                 
         # ■■■ VALIDACION INICIAL
         str_formato = self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
@@ -2766,35 +2769,34 @@ class F_r_a_n_k_y(Tablero):
         imprimir_style = self.get_imprimir_style(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
         
         if imprimir_style == TYPE_IMPR.MAX_SSP:                 # SUMATORIO DE LONG COLUMNAS + ZERO COLUMNAS = ESTRUCTURAL PURO
-            # self.imprimir_max_columna( ancho_columna = None, sp_between = 0,  lista = None)
             self.imprimir_max_columna( sp_between = 0 , 
-                                        fila_from=fila_from, fila_to=fila_to)
+                                        fila_from=fila_from, 
+                                        fila_to=fila_to)
         
         elif imprimir_style == TYPE_IMPR.MAX_CSP:               # SUMATORIO DE LONG COLUMNAS + ESPACIOS = ESTRUCTURAL PURO
-            # self.imprimir_max_columna( ancho_columna = None, sp_between = Y,  lista = None)
             self.imprimir_max_columna( sp_between = sp_between , 
-                                        fila_from=fila_from, fila_to=fila_to)
+                                        fila_from=fila_from, 
+                                        fila_to=fila_to)
         
         elif imprimir_style == TYPE_IMPR.LITERAL:               # SUMATORIO DE LONG FILAS + ZERO COLUMNAS = ORGANICO PURO
-            # self.imprimir_literal(ancho_columna = 0, sp_between = 0,  lista = None)
-            self.imprimir_literal( fila_from=fila_from, fila_to=fila_to)
+            self.imprimir_literal( fila_from=fila_from, 
+                                    fila_to=fila_to)
 
         elif imprimir_style == TYPE_IMPR.MOSAICO:               # SUMATORIO DE LONG FILAS + ESPACIOS = ORGANICO
-            # self.imprimir_mosaico(ancho_columna = 0, sp_between = Y,  lista = None)
             self.imprimir_mosaico( ancho_columna = ancho_columna, 
                                     sp_between = sp_between,  
                                     lista = None , 
-                                    fila_from=fila_from, fila_to=fila_to)
+                                    fila_from=fila_from, 
+                                    fila_to=fila_to)
         
         elif imprimir_style == TYPE_IMPR.FIXED_SSP:             # SUMATORIO DE COLUMNAS + SIN ESPACIOS ==> HASTA LA ULTIMA COLUMNA
-            # self.imprimir_fixed(ancho_columna = X, sp_between = 0,  lista = None)            
             self.imprimir_fixed( ancho_columna = ancho_columna, 
                                 sp_between = sp_between,  
                                 lista = None , 
-                                fila_from=fila_from, fila_to=fila_to)            
+                                fila_from=fila_from, 
+                                fila_to=fila_to)            
         
         elif imprimir_style == TYPE_IMPR.FIXED_CSP:             # SUMATORIO DE COLUMNAS Y ESPACIOS ==> HASTA LA ÚLTIMA COLUMNA USED
-            # self.imprimir_fixed(ancho_columna = X, sp_between = Y,  lista = None)
             self.imprimir_fixed( ancho_columna = ancho_columna, 
                                 sp_between = sp_between,  
                                 lista = None , 
@@ -2802,47 +2804,46 @@ class F_r_a_n_k_y(Tablero):
                                 fila_to=fila_to)
         
         elif imprimir_style == TYPE_IMPR.LIST_AMBG_SSP:         # LISTA. SUMAR LISTA + MAXIMO COLUMNA + SIN ESPACIOS
-            # self.imprimir_lista_max_columna( ancho_columna = None, sp_between = 0,  lista = lista)
             self.imprimir_lista_max_columna( ancho_columna = ancho_columna, 
                                             sp_between = sp_between,  
                                             lista = lista , 
-                                            fila_from=fila_from, fila_to=fila_to)
+                                            fila_from=fila_from, 
+                                            fila_to=fila_to)
         
         elif imprimir_style == TYPE_IMPR.LIST_AMBG_CSP:         # LISTA. SUMAR LISTA + MAXIMO COLUMNA + SUMAR ESPACIOS
-            # self.imprimir_lista_max_columna( ancho_columna = None, sp_between = Y,  lista = lista)
             self.imprimir_lista_max_columna( ancho_columna = ancho_columna, 
                                                 sp_between = sp_between,  
                                                 lista = lista, 
-                                                fila_from=fila_from, fila_to=fila_to )
+                                                fila_from=fila_from, 
+                                                fila_to=fila_to )
         
         elif imprimir_style == TYPE_IMPR.LIST_LITERAL:          # LISTA. SUMAR LISTA + ZERO COLUMNAS + SIN ESPACIOS
             self.imprimir_lista_mosaico(ancho_columna = ancho_columna, 
                                         sp_between = sp_between,  
                                         lista = lista , 
-                                        fila_from=fila_from, fila_to=fila_to)
-            pass
+                                        fila_from=fila_from, 
+                                        fila_to=fila_to)
 
         elif imprimir_style == TYPE_IMPR.LIST_MOSAICO:          # LISTA. SUMAR LISTA + ZERO COLUMNAS + CON ESPACIOS
             self.imprimir_lista_mosaico(ancho_columna = ancho_columna, 
                                         sp_between = sp_between,  
                                         lista = lista , 
-                                        fila_from=fila_from, fila_to=fila_to)
-            pass        
+                                        fila_from=fila_from, 
+                                        fila_to=fila_to)
 
         elif imprimir_style == TYPE_IMPR.LIST_FIXED_SSP:        # LISTA. SUMAR LISTA + SUMATORIO DE COLUMNAS + SIN ESPACIOS ==> HASTA LA ULTIMA COLUMA USED
-            # self.imprimir_lista_fixed(ancho_columna = X, sp_between = 0,  lista = lista)
             self.imprimir_lista_fixed(ancho_columna = ancho_columna, 
                                         sp_between = sp_between,  
                                         lista = lista , 
-                                        fila_from=fila_from, fila_to=fila_to)
+                                        fila_from=fila_from, 
+                                        fila_to=fila_to)
         
         elif imprimir_style == TYPE_IMPR.LIST_FIXED_CSP:        # LISTA. SUMAR LISTA + SUMATORIO DE COLUMNAS + CON ESPACIOS
-            # self.imprimir_lista_fixed(ancho_columna = X, sp_between = Y,  lista = lista)
             self.imprimir_lista_fixed(ancho_columna = ancho_columna, 
                                         sp_between = sp_between,  
                                         lista = lista , 
-                                        fila_from=fila_from, fila_to=fila_to)
-    
+                                        fila_from=fila_from, 
+                                        fila_to=fila_to)    
     
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     # ■■■■■■■■■■■■■■■■■■■■■■ LITERAL  ■■■■■■■■■■■■■■■■■■■■■■■        
@@ -3088,7 +3089,9 @@ class F_r_a_n_k_y(Tablero):
                             lst_valores_formato_print_x_fila.append('')                
                         else:
                             if len(str(celda.valor)) > ancho_columna:                             
-                                lst_valores_formato_print_x_fila.append( str(celda.valor)[:ancho_columna] )                            
+                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:ancho_columna], color=Fore.RED)
+                                lst_valores_formato_print_x_fila.append( valor_cortado_y_color )
+                                # lst_valores_formato_print_x_fila.append( str(celda.valor)[:ancho_columna] )
                             else:
                                 lst_valores_formato_print_x_fila.append( celda.valor )
                         """ 
@@ -3312,7 +3315,10 @@ class F_r_a_n_k_y(Tablero):
                             lst_valores_formato_print_x_fila.append('')                
                         else:
                             if len(str(celda.valor)) > lst_ancho_columna[j]:                             
-                                lst_valores_formato_print_x_fila.append( str(celda.valor)[:lst_ancho_columna[j]] )                            
+                                # lst_valores_formato_print_x_fila.append( str(celda.valor)[:lst_ancho_columna[j]] )     
+                                
+                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:ancho_columna], color=Fore.RED)
+                                lst_valores_formato_print_x_fila.append( valor_cortado_y_color )                       
                             else:
                                 lst_valores_formato_print_x_fila.append( celda.valor )
                         """ 
@@ -3427,7 +3433,9 @@ class F_r_a_n_k_y(Tablero):
                             lst_valores_formato_print_x_fila.append('')                
                         else:
                             if len(str(celda.valor)) > lst_ancho_columna[j]:                             
-                                lst_valores_formato_print_x_fila.append( str(celda.valor)[:lst_ancho_columna[j]] )                            
+                                # lst_valores_formato_print_x_fila.append( str(celda.valor)[:lst_ancho_columna[j]] )     
+                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:ancho_columna], color=Fore.RED)
+                                lst_valores_formato_print_x_fila.append( valor_cortado_y_color )                       
                             else:
                                 lst_valores_formato_print_x_fila.append( celda.valor )
                         """ 
@@ -3593,7 +3601,9 @@ class F_r_a_n_k_y(Tablero):
                         # PREPARA: VALORES 
                         if 0 <= j < long_fixed:
                             if len(str(celda.valor)) > int(lista[j]):                             
-                                lst_valores_formato_print_x_fila.append( str(celda.valor)[:int(lista[j])] )                            
+                                # lst_valores_formato_print_x_fila.append( str(celda.valor)[:int(lista[j])] )
+                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:ancho_columna], color=Fore.RED)
+                                lst_valores_formato_print_x_fila.append( valor_cortado_y_color )                            
                             else:
                                 lst_valores_formato_print_x_fila.append( celda.valor )
                         else:
@@ -3620,7 +3630,6 @@ class F_r_a_n_k_y(Tablero):
         
         # PIE ■■■■■■■■■■■■■■■■■■■■■■■■■■        
         self.__imprimir_pie( maximo_franky = maximo_franky )
-
 
     # ██████████████████████████████████████████████████████████████
     # ████████████████ XA LITERAL / HEAD Y PIE █████████████████████
@@ -3976,32 +3985,54 @@ class F_r_a_n_k_y(Tablero):
             print(f'{e}')
             return None
 
-        
     # ████████████████████████████████████████████████████████████████████
     # CAMBIA EL ESTILO(CARACTERES DE CABECERA, PIE, PRE-NUM , POST-NUM )
-    def style(self, y_head:str = '■', head_datapush:str = '' ,  head_y:str = '■' ,  y_pie:str = '■' , char_marco:str = '█' , pie_datapush:str = '' , pie_y:str= '■' , pad_x:int = 5 , x_pad:int = 0):
+    """ ■254  ▄220  ▀223  █219  ••••• LE PONEMOS LOS BRACKETS A FRANKY •••••• """
+    def style(self, y_head:str = None,           # Char de arriba del HEAD
+                    head_datapush:str = None ,   # (Opcional)Contenido de HEAD(str/list/matriz) ... va a ser impreso Literal.
+                    head_y:str = None ,          # Char bajo el HEAD / sobre el BODY
+                    y_pie:str  = None ,          # Char de arriba el PIE / bajo el BODY
+                    char_marco:str   = None ,    # Char Horizontal del BODY
+                    pie_datapush:str = None ,    # (Opcional)Contenido de PIE(str/list/matriz) ... va a ser impreso Literal.
+                    pie_y:str = None ,           # Char del abajo del PIE.
+                    pad_x:int = None ,           # Espacio entre el último caracter mayor de (HEAD/BODY/PIE) y el char_marco derecho.
+                    x_pad:int = None):           # Espacio entre el char_marco izquierdo y el principio del Tablero.
+
         """ ■■■■■ Cambia el estilo de los caracteres del menu 
         Se pueden cambiar todos los char, la head_datapush y la pie_datapush. """
-        if y_head: self.y_head = y_head
-        if head_datapush: self.head_datapush = head_datapush
-        if head_y: self.head_y = head_y
-
-        if x_pad: self.x_pad = x_pad
-        if char_marco: self.char_marco = char_marco
-        if pad_x: self.pad_x = pad_x
-        
-        if y_pie: self.y_pie = y_pie
-        if pie_datapush: self.pie_datapush = pie_datapush
-        if pie_y: self.pie_y = pie_y
-
-        """ SI CAMBIA PIE_DATAPUSH O HEAD_DATAPUSH HAY QUE HACER PULL_ALL PARA QUE SE RECONOZCA EN TODOS LOS RANGOS """
+        if y_head: 
+            self.y_head = y_head
+        if head_y: 
+            self.head_y = head_y
+        if x_pad: 
+            self.x_pad = x_pad
+        if char_marco: 
+            self.char_marco = char_marco
+        if pad_x: 
+            self.pad_x = pad_x        
+        if y_pie: 
+            self.y_pie = y_pie
+        if pie_y: 
+            self.pie_y = pie_y
+        """ 
+        SI CAMBIA PIE_DATAPUSH O HEAD_DATAPUSH HAY QUE HACER PULL_ALL PARA QUE SE RECONOZCA EN TODOS LOS RANGOS """
+        if head_datapush: 
+            self.head_datapush = head_datapush
+        if pie_datapush: 
+            self.pie_datapush = pie_datapush
 
     """ ■■■■ CUANDO TODO ACABE LE METO  C O L O R  
-    .... VERSION CON DEPENDENCIAS :( """
+    .... VERSION CON DEPENDENCIAS :( 
+    import pyfiglet
+    from colorama import Fore, Style
+    """    
+    def color_last_char(self, text, color=Fore.RED):
+        # ascii_text = pyfiglet.figlet_format(text).strip()                   # Generar texto ASCII y quitar espacios extra
+        return text[:-1] + color + text[-1] + Style.RESET_ALL   # Aplicar color al último carácter
+    
     # def texto_fuente_color(self, texto, fuente="mini", color=Fore.CYAN):
     #     ascii_art = pyfiglet.figlet_format(texto, font=fuente)
     #     return color + ascii_art + Style.RESET_ALL
-
     
     # ENTRA UNA CADENA DE FOMATO Y LE DEVOLVEMOS LAS CANTIDADES
     def sumar_numeros_de_formato(self, cadena):
@@ -4026,8 +4057,8 @@ class F_r_a_n_k_y(Tablero):
             return patrones[1::2]  # Elementos en posiciones impares - sp_between
         else:
             return patrones[::2]  # Elementos en posiciones pares  - ancho columna
-    
 
+    # DE UN MONOMIO DE FORMATO OBTIENE EL NUMERO 
     def __get_int_from_item_formato(self, monomio_formato: str):
         """ Devuelve el ancho de columna de una cadena de formato. 
         [monomio_formato](str): cadena de formato.... '{:<x}'
@@ -4040,6 +4071,7 @@ class F_r_a_n_k_y(Tablero):
         # RETORNO ... devuelve el grupo 1 de la expresión regular(el primer parentesis de la expresión regular)        
         return int(match.group(1)) if match else 0  # Devuelve 0 si no hay coincidencias
 
+    # DE LA LISTA DE FORMATO OBTENEMOS UNA LISTA DE INT
     def from_lst_formato_to_lst_int(self, lst_formato:list):
         """ Convierte una lista de formato a una lista de enteros.
         [lst_formato](list): Lista de formato.
