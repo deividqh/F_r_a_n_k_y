@@ -40,7 +40,7 @@ def main():
                     lst_items=[ ("F_RANK_Y" , info_TABLERO) , ('IMPRIMIR', info_IMPRIMIR) , ("GET" , info_GETTING) , ("PUSH" , info_push) , ("DEL" , info_DEL) , ("RANGOS" , info_RANGO) , ('MISCELANEA', None)] 
                     )
     The_X_Men.addX( titulo='SUB_CREAR', padre='MenuPpal' , ipadre="F_RANK_Y"  , lst_items = [("CREAR FRANKY",crear_tablero), ("INICIAR Tablero", iniciar_tablero)] )  
-    The_X_Men.addX( titulo='SUB_IMPR' , padre='MenuPpal' , ipadre="IMPRIMIR" , lst_items = [("IMPRIMIR Modo Max sin/sp",print_max_ssp),("IMPRIMIR Modo Max con/sp",print_max_csp) , ("IMPRIMIR Modo Literal",print_literal) , ('IMPRIMIR Modo Fixed sin/sp', print_fixed_ssp), ("IMPRIMIR Modo Fixed con/sp",print_fixed_csp), ('IMPRIMIR Modo Personal', print_personal), ('IMPRIMIR Ambbigous', print_ambigous), ('IMPRIMIR RANGO', print_rango)] )
+    The_X_Men.addX( titulo='SUB_IMPR' , padre='MenuPpal' , ipadre="IMPRIMIR" , lst_items = [("IMPRIMIR Modo Max sin/sp",print_max_ssp),("IMPRIMIR Modo Max con/sp",print_max_csp) , ("IMPRIMIR Modo Literal FROM-TO",print_literal) , ('IMPRIMIR Modo Fixed sin/sp', print_fixed_ssp), ("IMPRIMIR Modo Fixed con/sp",print_fixed_csp), ('IMPRIMIR Modo Personal', print_personal), ('IMPRIMIR Ambbigous', print_ambigous), ('IMPRIMIR RANGO', print_rango), ('IMPRIMIR FROM-TO', print_from_to)] )
     The_X_Men.addX( titulo='SUB_GET'  , padre='MenuPpal' , ipadre="GET"      , lst_items = [("GETTING Fila",get_fila), ("GETTING Columna",get_columna), ("GETTING Valor By Fila-Columna", get_fila_columna), ("GETTING Valor By Celda(A:0)", get_celda), ("GETTING Matriz Values", get_matriz_values)])
     The_X_Men.addX( titulo='SUB_PUSH' , padre='MenuPpal' , ipadre="PUSH"     , lst_items = [("PUSH MATRIZ",matriz_to_tablero), ("PUSH LISTA", push_lista) ,("PUSH OVER Fila",push_valor_over_fila), ("PUSH OVER Column",push_valor_over_columna), ('PUSH Valor By Celda (C:3)', push_celda), ('PUSH valor by fila / columna', push_fila_columna)] )
     The_X_Men.addX( titulo='SUB_DEL'  , padre='MenuPpal' , ipadre="DEL"      , lst_items = [("DEL Fila Over F_RANK_Y",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
@@ -148,14 +148,19 @@ def print_max_csp():
 # B3
 def print_literal():
     global F_RANK_Y          
-    dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
+    dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS') 
+    dat = Sdata.get_data( dicc= dat, key_dict='F', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA FROM ')
+    Sdata.set_valor_bydef(int,None)
+    dat = Sdata.get_data( dicc= dat, key_dict='T', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA TO ')
+    Sdata.reset_valores_bydef()
+       
     print(f'ANCHO COLUMNAA = 0  ■  ESPACIO ENTRE COLUMNAS = {dat['SP']}')
     if dat['SP'] == 0:
         print('IMPRIMIR LITERAL')
     else:
         print('\nMIPRIMIR MOSAICO')    
 
-    F_RANK_Y.imprimir( sp_between = dat['SP'] , ancho_columna = 0)
+    F_RANK_Y.imprimir( sp_between = dat['SP'] , ancho_columna = 0 , fila_from=dat['F'], fila_to=dat['T'])
 
 # B4
 def print_fixed_ssp():
@@ -201,7 +206,7 @@ def print_ambigous():
     print(f'\nIMPRIMIR AMBIGUOUS:')    
     print(f'lista = {dat['L']}  |  sp_between = {dat['S']}  |  ancho_columna = {None} ')
     
-    F_RANK_Y.imprimir( ancho_columna = None , lista = dat['L'] , sp_between = dat['S'])
+    F_RANK_Y.imprimir( ancho_columna = None , lista = dat['L'] , sp_between = dat['S'], fila_to=5)
 
 # B8
 def print_rango():
@@ -214,6 +219,20 @@ def print_rango():
         print(f'Rango {dat['R']} NOT FOUND :(  ')
         return
     rango.imprimir(sp_between = 2)  # maximo de la columna con espacio entre columnas
+
+def print_from_to():
+    global F_RANK_Y  
+    print('\nIMPRIME FROM FILA TO FILA')    
+    dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA FROM ')
+    dat = Sdata.get_data( dicc= dat, key_dict='T', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA TO ')
+    dat = Sdata.get_data( dicc= dat, key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA DE ANCHOS DE COLUMNA FIXED SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=True)
+    Sdata.set_valor_bydef(int,None)
+    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(0 byDef)')
+    Sdata.reset_valores_bydef()
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
+
+    F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] , fila_from=dat['F'], fila_to=dat['T'] )
+
 
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  GETTING  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -512,7 +531,7 @@ def matriz_to_tablero():
     global F_RANK_Y
     matriz = [
         [1, 2, 3333],
-        [4, 5,6, 7],
+        [4, 5,6, '7'],
         [8, 9, 'A0']
     ]
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
