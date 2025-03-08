@@ -56,22 +56,22 @@ def main():
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  F_RANK_Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def info_TABLERO():
     print(""" 
-        ■■■■■■■■  I N F O R M E   T A B L E R O    ■■■■■■■■
+        ■■■■■■■■  I N F O R M E   F R A N K Y   ■■■■■■■■
 
-        F_RANK_Y CREA UN MARCO DE CELDAS VIRTUALES DONDE SE PUEDEN  IMPRIMIR, OBTENER Y DEVOLVER DATOS EN MÚLTIPLES FORMATOS EN EL SCREEN.
-        BRACKETS, CREA UN F_RANK_Y CON HEAD, BODY Y PIE .... SIRVE PARA XindeX.
-        BADAT, CREA UN F_RANK_Y PARA VISUALIZAR LOS DATOS DE LAS TABLAS DE UNA BASE DE DATOS..... ON PROYECT ;)
+        F_RANK_Y CREA 3 TABLEROS(HEAD, BODY Y PIE) Y LES PONE UN MARCO DE CELDAS VIRTUALES DONDE SE PUEDE: 
+            ■ IMPRIMIR, OBTENER Y DEVOLVER DATOS EN MÚLTIPLES FORMATOS EN EL SCREEN.
 
         Puedes: 
-        ■ [Crear] Tableros: Crea un marco para imprimir datos. Es un Rango, que a su vez es un Conjunto Ordenado y con nombre de Objetos Celdas.
-        ■ [Crear] Brackets: Crea un Marco con Límites y 3 secciones: Head, Body, Pie
-        ■ [Iniciar] un Tablero: con un valor de inicio para todas las celdas del tablero. 
+        ■ [Crear] Franky:   Crea un Tablero Franky con marco para imprimir datos. 
+                            Es un Rango, que a su vez es un Conjunto Ordenado y con nombre de Objetos Celdas.
+        ■ [Iniciar] (Borrar) un Tablero: con un valor de inicio para todas las celdas del tablero. 
         ■ [Imprimir] el Tablero en Multiples Formatos.
-        ■ [getting] (datos , listas o matrices de valores) o (celdas o listas de celdas o matrices de celdas)
+        ■ [getting] Obtiene datos , listas o matrices de valores o celdas o listas de celdas o matrices de celdas
         ■ [push], Pone datos en el tablero. Sobre filas, columnas, celdas y los datos pueden ser datos, listas , matrices.
         ■ CRUD de [Rangos internos].
-        ■ [pull] del tablero hacia un Rango
-        ■ [borrar] filas, columnas, celdas
+        ■ [pull] lleva los valores del tablero hacia un Rango
+        ■ [pull_all] lleva los valores del tablero hacia todos los Rangos que no sean b_ghost == True
+        ■ [delete] filas, columnas, celdas.
 
     """)
 
@@ -112,11 +112,19 @@ def info_IMPRIMIR():
     print(""" 
         ■■■■■■■■  I N F O R M E   I M P R I M I R    ■■■■■■■■
 
-        Imprime el Rango con configuracion. Es la base de impresion sobre todo. 
-        [sp_between] (int): el espacio entre columnas
-        [**kwargs] (dict):  
-            ■ [ancho_columna](int)  = ancho_columna de columna fixed or 
+        ■■■■ Imprime el Rango con configuracion. Es la base de impresion sobre todo. 
+            ■ [sp_between] (int): el espacio entre columnas        
+                ■ ■ 0 ==> sin espacio entre las columnas(en cualquier ancho).
+                ■ ■ n ==> con espacio n entre las columnas
+            ■ [ancho_columna](int)  = ancho_columna de columna fixed. 
+                ■ ■ 0 ==> modo literal y mosaico. sin ancho. se basa en las longitudes de las filas para calcular el marco.
+                ■ ■ n ==> ancho fixed. Las columnas tienen todas ese ancho.
+                ■ ■ None ==> calcula el ancho MAX de cada columna y ajusta la columna a este tamaño.
             ■ [lista](list) = lista de anchos para cada columna. 
+                ■ ■ None ==> No se tiene en cuenta la columna y se trabaja con toda la tabla por su ancho_columna y su sp_between.
+                ■ ■ lista(int) ==>  Las columnas son del tamaño fixed de la lista y el resto que esté fuera de la lista, se rigen por ancho y sp_between.
+                                    Se pueden poner el mismo tamaño de lista que columnas o mas o menos ....iguala las listas
+
         Ejemplos:
         ■ imprimir( ) => ajusta al maximo de cada columna ( MAX-sin/sp )
         ■ imprimir( sp_between = 2 ) => maximo de cada columna ( MAX-con/sp )        
@@ -168,7 +176,7 @@ def print_fixed_ssp():
     print('\nI m p r i m i r   F i x e d  s/sp\n')    
     print('sp_between = 0')
     
-    dat = Sdata.get_data( key_dict='x', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO DE  COLUMNA')
+    dat = Sdata.get_data( key_dict='x' , tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO DE  COLUMNA')
 
     F_RANK_Y.imprimir( ancho_columna = dat['x'] , sp_between = 0 )
 
@@ -220,17 +228,31 @@ def print_rango():
         return
     rango.imprimir(sp_between = 2)  # maximo de la columna con espacio entre columnas
 
+# B9
 def print_from_to():
+    from colorama import Fore      # Colores
     global F_RANK_Y  
     print('\nIMPRIME FROM FILA TO FILA')    
     dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA FROM ')
+    Sdata.set_valor_bydef(int,None)
     dat = Sdata.get_data( dicc= dat, key_dict='T', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA TO ')
     dat = Sdata.get_data( dicc= dat, key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA DE ANCHOS DE COLUMNA FIXED SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=True)
-    Sdata.set_valor_bydef(int,None)
     dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(0 byDef)')
     Sdata.reset_valores_bydef()
     dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
 
+    F_RANK_Y.style(char_head = '▄' , 
+                   char_up_body = '▄', 
+                   char_down_body = '▀',
+                   char_marco = None , 
+                   char_pie = '═' ,
+                   pad_x = 10, 
+                   x_pad=2
+                   )
+
+    # F_RANK_Y.head.push(data_push='En un Lugar de la Mancha', celda_inicio='B:0' , b_lineal=False)    
+    F_RANK_Y.set_head(data_push='En un Lugar de la Mancha')
+    F_RANK_Y.pie = None
     F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] , fila_from=dat['F'], fila_to=dat['T'] )
 
 
@@ -240,7 +262,7 @@ def info_GETTING():
     print(""" 
         ■■■■■■■■  I N F O R M E   G E T T I N G    ■■■■■■■■
 
-        OBTENEMOS DATOS DEL F_RANK_Y.
+        ■■■ OBTENEMOS DATOS DEL TABLERO F_RANK_Y.
 
         ■ getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=True )  => Devuelve el valor de la celda. el Valor va Tipado.
         ■ getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=False ) => Devuelve el Objeto Celda.
@@ -312,7 +334,27 @@ def info_DEL():
     print(""" 
         ■■■■■■■■  I N F O R M E   D E L E T E   ■■■■■■■■
 
-        ELIMINA LOS DATOS DEL F_RANK_Y PONIENDO EL VALOR_INICIAL DE F_RANK_Y.
+        ■■■■ ELIMINA LOS DATOS DEL F_RANK_Y PONIENDO EL VALOR_INICIAL DE F_RANK_Y.
+        SE PUEDEN ELIMINAR:
+            ■ Valores en Objeto Celda
+            ■ Valores en Columna
+            ■ Valores en Fila
+            ■ Valores en Rango, no borra el rango. Para borrar el rango está self.delete_rango()
+
+        AL FINAL HAY QUE HACER UN PULL_ALL PARA QUE SE ACTUALIZEN TODOS LOS RANGOS DEL TABLERO(Se lo dejo al usuario ;)
+        
+        ■■■■ DICCIONARIO DE ENTRADA:
+        fila = kwargs.get('fila', None)           ■■ BORRA una FILA, ... En combinación con COLUMNA, BORRA una CELDA.
+        columna = kwargs.get('columna', None)     ■■ BORRA  EL VALOR de una COLUMNA, En combinación con FILA, BORRA una CELDA.
+        celda = kwargs.get('celda', None)         ■■ BORRA  EL VALOR de UNA CELDA.
+        rango = kwargs.get('rango', None)         ■■ BORRA LOS DATOS DE UN RANGO
+        del_rango = kwargs.get('b_rango', False)  ■■ Sólo para rango y es una opicion que si se pone a True elimina el rango de self.lst_rangos
+        
+        ■■■■ EJEMPLOS:
+        >>> F_RANK_Y.delete(fila=dat['F'], columna=dat['C'])    ■■ BORRA EL VALOR UNA CELDA X FILA/COLUMNA. (x valor_inicial) 
+        >>> F_RANK_Y.delete(fila=dat['F'])              ■■ BORRA EL VALOR de TODA UNA FILA. (x valor_inicial) 
+        >>> F_RANK_Y.delete(columna = celda.columna)    ■■ BORRA EL VALOR de TODA LA COLUMNA. (x valor_inicial) 
+        >>> F_RANK_Y.iniciar(valor = val['val'])        ■■ BORRA  EL VALOR de TODOS LOS DATOS DEL TABLERO FRANKY. (x valor_inicial) 
         
     """)
 # PONE EL VALOR DE F_RANK_Y.valor_inicial EN TODO EL F_RANK_Y.
@@ -344,7 +386,7 @@ def del_fila():
     if dat['IF']==False: 
         print('Crear Anulado... Chaoooo') 
         return 
-    # ■■ OPERO. TB PUEDO HACER UN PUSH DEL VALOR INICIAL SOBRE LA FILA CON REPETIR = TRUE 
+    # ■■ OPERO. TB PUEDO HACER UN PUSH DEL VALOR INICIAL SOBRE LA FILA CON b_repetir = TRUE 
     F_RANK_Y.delete(fila=dat['F'])
     # for fila in matriz:
     #     for celda in fila:
@@ -452,14 +494,14 @@ def info_push():
         [data_push](any, matriz): LOS DATOS PUEDEN SER TIPOS PYTHON, ITERADORES(LIST, TUPLE, SET), MATRICES.
         [celda_inicio](Objeto Celda) Celda de inicio del Rango donde se va a introducir data_push. 
                                      Entra como objeto para tener acceso a filas y columnas para formar las dimensiones para el Rango.
-        ■■  'EJE' = 'X' o 'Y'  ■ solo en caso de que data_push sea list.
-        ■■  'REPETIR': True, False ■ solo en caso de que data_push sea str 
+        ■■  'eje' = 'X' o 'Y'  ■ solo en caso de que data_push sea list.
+        ■■  'b_repetir': True, False ■ solo en caso de que data_push sea str 
         ■■  b_lineal: True, si se hace el cruce lineal (como vengan las celdas en linea)(self.__push_plana)
                     False, Si el cruce Celda a Celda coincidente(self.cross())
                                         
                     En caso de que data_push sea un str, se puede introducir:
-                    'H' para REPETIR data_push horizontalmente celda_inicio hasta fin linea
-                    'V', para REPETIR data_push verticalmente  desde celda_inicio hasta fin columna.
+                    'H' para b_repetir data_push horizontalmente celda_inicio hasta fin linea
+                    'V', para b_repetir data_push verticalmente  desde celda_inicio hasta fin columna.
 
         • LOS ARGUMENTOS ( excepto data_push ) VIENEN VALIDADOS DE self.push().
         • CREO UN OBJETO ■ Rango  CON ■ data_push CON ■ celda_inicio  COMO PRIMERA CELDA DEL RANGO.
@@ -619,6 +661,11 @@ def impresion_masiva():
     matriz_pruebas = [  ['wIP', 12, '14', 16], 
                         [23 , '25', 27], 
                         [37, "WIP" , '34' ]]
+
+    print(f'■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■')
+    print(f'IMPRESION MASIVA SOBRE UN RANGO Y AL FINAL SOBRE UN TABLERO FRANKY. USO UNA MATRIZ PARA VISUALIZAR LOS DATOS\n{matriz_pruebas}')
+    print(f'■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■')
+    
     rango = Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = "-")
     
     print('\nRANGO CREADO: Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = "-")')
@@ -658,6 +705,7 @@ def impresion_masiva():
 
     retorno = tablero.push(data_push = matriz_pruebas , celda_inicio = "C:2")
     # tablero.push(data_push = [1,2,'3',4,[5,6]], celda_inicio = 'B:1' )
+
     if retorno:    
         print(f"\nMATRIZ USADA: {matriz_pruebas}")
         print('\nIMPRIME TABLERO:  ■ CON PUSH ■ TAMAÑO DE COLUMNA NONE = MAX ■ ESPACIO ENTRE COLUMNAS = 3 \n')
