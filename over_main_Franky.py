@@ -40,7 +40,7 @@ def main():
                     lst_items=[ ("F_RANK_Y" , info_TABLERO) , ('IMPRIMIR', info_IMPRIMIR) , ("GET" , info_GETTING) , ("PUSH" , info_push) , ("DEL" , info_DEL) , ("RANGOS" , info_RANGO) , ('MISCELANEA', None)] 
                     )
     The_X_Men.addX( titulo='SUB_CREAR', padre='MenuPpal' , ipadre="F_RANK_Y"  , lst_items = [("CREAR FRANKY",crear_tablero), ("INICIAR Tablero", iniciar_tablero)] )  
-    The_X_Men.addX( titulo='SUB_IMPR' , padre='MenuPpal' , ipadre="IMPRIMIR" , lst_items = [("IMPRIMIR Modo Max sin/sp",print_max_ssp),("IMPRIMIR Modo Max con/sp",print_max_csp) , ("IMPRIMIR Modo Literal FROM-TO",print_literal) , ('IMPRIMIR Modo Fixed sin/sp', print_fixed_ssp), ("IMPRIMIR Modo Fixed con/sp",print_fixed_csp), ('IMPRIMIR Modo Personal', print_personal), ('IMPRIMIR Ambbigous', print_ambigous), ('IMPRIMIR RANGO', print_rango), ('IMPRIMIR FROM-TO', print_from_to)] )
+    The_X_Men.addX( titulo='SUB_IMPR' , padre='MenuPpal' , ipadre="IMPRIMIR" , lst_items = [("IMPRIMIR Modo Max sin/sp",print_max_ssp),("IMPRIMIR Modo Max con/sp",print_max_csp) , ("IMPRIMIR Modo Literal FROM-TO",print_literal) , ('IMPRIMIR Modo Fixed sin/sp', print_fixed_ssp), ("IMPRIMIR Modo Fixed con/sp",print_fixed_csp), ('IMPRIMIR Modo Personal', print_personal), ('IMPRIMIR Ambbigous', print_ambigous), ('IMPRIMIR RANGO', print_rango), ('IMPRIMIR ALL IN ONE (FROM-TO)', print_from_to)] )
     The_X_Men.addX( titulo='SUB_GET'  , padre='MenuPpal' , ipadre="GET"      , lst_items = [("GETTING Fila",get_fila), ("GETTING Columna",get_columna), ("GETTING Valor By Fila-Columna", get_fila_columna), ("GETTING Valor By Celda(A:0)", get_celda), ("GETTING Matriz Values", get_matriz_values)])
     The_X_Men.addX( titulo='SUB_PUSH' , padre='MenuPpal' , ipadre="PUSH"     , lst_items = [("PUSH MATRIZ",matriz_to_tablero), ("PUSH LISTA", push_lista) ,("PUSH OVER Fila",push_valor_over_fila), ("PUSH OVER Column",push_valor_over_columna), ('PUSH Valor By Celda (C:3)', push_celda), ('PUSH valor by fila / columna', push_fila_columna)] )
     The_X_Men.addX( titulo='SUB_DEL'  , padre='MenuPpal' , ipadre="DEL"      , lst_items = [("DEL Fila Over F_RANK_Y",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
@@ -242,17 +242,23 @@ def print_from_to():
     dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
 
     F_RANK_Y.style(char_head = '▄' , 
-                   char_up_body = '▄', 
-                   char_down_body = '▀',
-                   char_marco = None , 
+                   up_body = '▄', 
+                   down_body = '▀',                   
                    char_pie = '═' ,
-                   pad_x = 10, 
+                   pad_x = 7, 
                    x_pad=2
                    )
 
+
+    # F_RANK_Y.style(estilo="ascii")
+    # F_RANK_Y.style(estilo="unicode")
+    # F_RANK_Y.style()
+
     # F_RANK_Y.head.push(data_push='En un Lugar de la Mancha', celda_inicio='B:0' , b_lineal=False)    
-    F_RANK_Y.set_head(data_push='En un Lugar de la Mancha')
-    F_RANK_Y.pie = None
+    F_RANK_Y.set_head(data_push=[['Mensaje del Head Nuevo']])
+    F_RANK_Y.set_pie(data_push=[['New Mensaje Salida'], ['Ahora con Matrices']])
+    F_RANK_Y.pie.push(data_push=' Tb Puedo añadir al PIE/HEAD ya Creado', celda_inicio='E:1')
+
     F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] , fila_from=dat['F'], fila_to=dat['T'] )
 
 

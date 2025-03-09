@@ -706,7 +706,7 @@ class TYPE_IMPR(TYPEIMPR):
     LIST_MOSAICO = 70
     LIST_FIXED_SSP = 80
     LIST_FIXED_CSP = 90
-    LIST_AMBG_SSP = 100
+    LIST_AMBG_SSP = 100    
     LIST_AMBG_CSP = 110
 
 
@@ -803,7 +803,6 @@ class Rango(Celda):
 
         pass
 
-
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     # Info del Rango
     def __str__(self):
@@ -858,12 +857,9 @@ class Rango(Celda):
         except Exception as e:
             print(f'Error iniciar :::: {e}')
             return 
-
     
-    # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-    #                     GETTING
-    # ••••••••••••••••••••••••••••••••••••••••••••••
-
+    # ██ DESDE UN DATO QUE PUEDE SER str, list, matriz, int, bool CREO UN RANGO
+    # ██ ES LA BASE DE PUSH. PUSH CONVIERTE EL DATO EN RANGO Y EL RANGO LO METE EN EL TABLERO CRUZANDO CELDAS con (self.cross().
     def rangutan(self, data_push, celda_inicio, b_lineal:bool=False, eje:str='X', b_repetir:bool=False):
         """
         ■■■■■■■■■ DESDE UN DATO CREO UN RANGO ■■■■■■■■■ 
@@ -896,131 +892,123 @@ class Rango(Celda):
         
         # ■■ EVALUAMOS EL TIPO        
         if not es_matriz: 
-            # NO ES MATRIZ...SEGUIMOS BUSCANDO
+            # NO ES MATRIZ...SEGUIMOS BUSCANDO ... puede ser iterador / str / Rango / int, bool, float...
             if isinstance(data_push, list) or isinstance(data_push, tuple) or isinstance(data_push, set):                
-                # PASO TODOS LOS ITERADORES A LIST
-                # data_push = list(data_push)
-                """ 
-                >>> ITERADOR. ENTRA PLANO SI O SI 
-                """
+                # ITERADOR. Si es Iterador ENTRA PLANO SI O SI... sobre el eje X o el eje Y 
                 if eje == 'X':
-                    """ 
-                    ■■■■ (By Def) PREPARA LA DIMENSION PARA LA ■ LISTA HORIZONTAL   """
+                    """ ■■■■ (By Def) PREPARA LA DIMENSION PARA LA ■ LISTA HORIZONTAL   """
                     dimension = f'1x{len(data_push)}'
-
                 elif eje == 'Y':
-                    """ 
-                    ■■■■ PREPARA LA DIMENSION PARA LA ■ LISTA VERTICAL   """                    
+                    """ ■■■■ PREPARA LA DIMENSION PARA LA ■ LISTA VERTICAL   """                    
                     dimension = f'{len(data_push)}X1'
-                
                 # SE CREA UN RANGO CON LA LISTA COMO VALOR INICIAL
                 rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = data_push )                
-            
+
             elif isinstance(data_push, str):                
-                """ 
-                ■■■■ METE data_push COMO UNA CADENA(O CHAR). 
-                """                    
+                """ ■■■■■ METE data_push COMO UNA CADENA(O CHAR). """                    
+                data_push = str(data_push).strip()
                 if b_lineal == False:           
-                    """ 
-                    ■■■■ ES TRATADO COMO UN STR NORMAL. 
-                    Ahora veo si se debe b_repetir o si sólo se coloca en el tablero una vez.
-                    """
-                    if b_repetir == False:        # byDef
-                        """ 
-                        ■■■■ (By Def) CADENA TO CELDA_INICIO """
+                    # ■■■ ES STR ....Repetir o sólo Insertar?
+                    if b_repetir == False:        # (byDef)
+
+                        # ███ (By Def) CADENA TO CELDA_INICIO
                         rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = f'1X1' , valor_inicial = data_push )                
 
-                    elif b_repetir == True:       
-                        """ 
-                        ■■■■ b_repetir LA CADENA O CARACTER.
-                        Ahora hay que preguntar por eje = ['X','Y'] para saber si Horizontal(Fila) o Vertical(Columna)
-                        """
+                    elif b_repetir == True:       # ■■ repetir el str. preguntar por eje = ['X','Y'] para saber si Horizontal(Fila) o Vertical(Columna)                        
                         if eje != None:                            
                             if str(eje).upper() == 'X':                                
-                                """ ■■■■■ CON eje HORIZONTAL"""
+                                # ■ Repetir en el eje HORIZONTAL
                                 dimension = f'1x{self.total_columnas - celda_inicio.columna}'  # PREPARA LA DIMENSION PARA b_repetir DESDE CELDA_INICIO EN HORIZONTAL.
-                            
                             elif str(eje).upper() == 'Y':
-                                """ ■■■■■ CON eje VERTICAL"""
+                                # ■ Repetir en el eje VERTICAL
                                 dimension = f'{self.total_filas - celda_inicio.fila}X1'        # PREPARA LA DIMENSION PARA b_repetir DESDE CELDA_INICIO EN VERTICAL.
-
+                            pass
                             rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = data_push )                
                         else:   
-                            """ 
-                            ■■■■■ SIN eje ==> Al no meter eje pero si Repetir toma el eje X por defecto """
+                            """ ■■ SIN eje ==> Al no meter eje pero si Repetir toma el eje X por defecto """
                             dimension = f'1x{self.total_columnas - celda_ini.columna}'  # PREPARA LA DIMENSION PARA b_repetir DESDE CELDA_INICIO EN HORIZONTAL.
                             rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = data_push )                
                 
                 elif b_lineal == True:   
-                    """  
-                    ■■■■ METE LA CADENA COMO SI FUERA UNA LISTA A PARTIR DE LA CELDA DE INICIO PALABRA A PALABRA. 
-                    """                    
-                    lst_palabras = ' '.join(data_push)
-                    if not lst_palabras: return None
-                    # POR SI ACASO HA EMPEZADO O TERMINADO CON ' '
-                    lst_palabras = [palabra for palabra in lst_palabras if palabra != ' ']
+                    """  ■■■■ METE LA CADENA COMO SI FUERA UNA LISTA A PARTIR DE LA CELDA DE INICIO CHAR A CHAR. """                    
+                    lst_chars = [c for c in data_push]
+                    if not lst_chars: return None
                     
                     # PREUNTO POR EL eje PARA COLOCAR LA LISTA HORIZONTAL(eje X) O VERTICAL(eje Y)                    
-                    dimension = f'1x{len(lst_palabras)}'        # PONGO HORIZONTAL POR DEFECTO
+                    dimension = f'1x{len(lst_chars)}'        # PONGO HORIZONTAL POR DEFECTO
                     if eje == 'Y':
-                        dimension = f'{len(lst_palabras)}X1'    # Y SI LO TENGO QUE CAMBIAR A VERTICAL PUES LO CAMBIO.                        
+                        dimension = f'{len(lst_chars)}X1'    # Y SI LO TENGO QUE CAMBIAR A VERTICAL PUES LO CAMBIO.                        
 
-                    rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = data_push )                
+                    rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = lst_chars )                
             
             elif isinstance(data_push, Rango):
-                """ >>> ■■■■ ENTRA UN RANGO!!
-                """                
+                """ ■■■■ ENTRA UN RANGO!! """                
                 dimension       = data_push.get_dimension()
                 valor_inicial   = data_push.get_valores()
 
                 rango = Rango( nombre_rango = "aux_rango" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = valor_inicial )
             else:
-                """ >>> ■■■■ EL RESTO: int, float, bool, objetos, date, time, ....
-                """
+                """ ■■■■ EL RESTO: int, float, bool, objetos, date, time, .... """
+                # ■■ SI HAY ALGUNA CELDA EN LA LISTA DE CELDAS QUE COINCIDA CON LA CELDA DE ENTRADA
                 if any(celda_inicio.nombre_celda in celda_lst.nombre_celda for celda_lst in self.lst_celdas):
                     rango = Rango( nombre_rango = "aux_other" , celda_inicio = celda_inicio.nombre_celda , dimension = '1x1' , valor_inicial = data_push )                                    
         else:
-            """ 
-            ■■■■ ES MATRIZ ■■■■
-            """
-            # QUIERO METER LOS DATOS A CAPÓN UNO DETRAS DE OTRO SIN ESTRUCTURA.
-            # datapush COMO MATRIZ, NI ■ b_repetir NI ■ eje TIENEN EFECTO, solo ■ b_lineal
+            """ ■■■■ ES MATRIZ ■■■■
+                ■■■■ Si datapush == MATRIZ::: NI ■ b_repetir NI ■ eje TIENEN EFECTO, solo ■ b_lineal  """
             if b_lineal == True:    
-                """ ■■■■ METE LOS DATOS EN LA MATRIZ DE FORMA PLANA 
-                """
-                # CREO UNA MATRIZ CUADRADA DEPENDIENDO DEL MAXIMO NUMERO DE COLUMNAS QUE TENGA LA MATRIZ ENTRANTE
-                matriz_cuadrada = SttS.encuadrar_matriz(matriz = data_push)        
-                if not matriz_cuadrada: 
-                    return None
-                # SACO LOS DATOS QUE NECESITO DE LA MATRIZ RE-CREADA PARA CREAR UN RANGO CUADRADO
-                filas = len(matriz_cuadrada)
-                columnas = len(matriz_cuadrada[0])
-                dimension = f'{filas}X{columnas}'
-
-                # AQUÍ SE METE data_push DIRECTAMENTE
-                rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = data_push )
+                # ■■ METE LOS DATOS EN LA MATRIZ DE FORMA PLANA(Uno detras de otro sin tener en cuenta la estrucutra, de izquierda a derecha)
+                # ■ CREO UNA MATRIZ CUADRADA DEPENDIENDO DEL MAXIMO NUMERO DE COLUMNAS QUE TENGA LA MATRIZ ENTRANTE...xa sacar la columna mas grande.
+                matriz_cuadrada = SttS.encuadrar_matriz(matriz = data_push)   
+                if not matriz_cuadrada: return None
                 
-                # VALIDO LIMITES DEL RANGO
+                # APLANO LA MATRIZ PARA OBTENER LA LISTA DE DATOS DE IZQUIERDA A DERECHA
+                lst_plana = SttS.aplanar_matriz(matriz = data_push)   
+                if not lst_plana: return None
+
+                # ■ SACO LAS COLUMNAS COMO BASE PARA CALCULAR LAS FILAS                
+                columnas = len(matriz_cuadrada[0])
+
+                # ■ SACO LOS DATOS QUE NECESITO DE LA MATRIZ RE-CREADA PARA CREAR UN RANGO CUADRADO
+                matriz_resultado = []  # Matriz vacía
+                for seq, data_plana in enumerate(lst_plana):
+                    fila = seq // columnas  # Calcular la fila
+                    columna = seq % columnas  # Calcular la columna
+                    # Si la fila no existe aún, la creamos
+                    if fila >= len(matriz_resultado):
+                        matriz_resultado.append([])
+                    # Insertamos el valor en la fila correspondiente
+                    matriz_resultado[fila].append(data_plana)
+
+                if not matriz_resultado:
+                    print(f'Error ::: rangutan ::: matriz resultado ')
+                    return None
+                
+                # ■ DIMENSION
+                dimension = f'{len(matriz_resultado)}X{len(matriz_resultado[0])}'
+
+                # ■ CREO EL RANGO
+                rango = Rango( nombre_rango = "rango_aux" , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = matriz_resultado )
+                
+                # ■ VALIDO LIMITES DEL RANGO
                 retorno = self.es_rango_in(rango=rango)
                 if not retorno: 
                     print("Error Logico ::: Limites ")
                     return None
             else:            
-                """ >>> ■■■■ QUIERO METER LOS DATOS  CON LA ESTRUCTURA DE MATRIZ CON LA QUE ESTÁ. 
-                """
-                # CREO UNA MATRIZ CUADRADA DEPENDIENDO DEL MAXIMO NUMERO DE COLUMNAS QUE TENGA LA MATRIZ ENTRANTE
+                """ ■■ QUIERO METER LOS DATOS CON LA ESTRUCTURA DE MATRIZ CON LA QUE VIENE. """
+                # ■ CREO UNA MATRIZ CUADRADA DEPENDIENDO DEL MAXIMO NUMERO DE COLUMNAS QUE TENGA LA MATRIZ ENTRANTE
                 matriz_cuadrada = SttS.encuadrar_matriz(matriz = data_push)        
-                # SACO LOS DATOS QUE NECESITO DE LA MATRIZ RE-CREADA PARA CREAR UN RANGO CUADRADO
+                # ■ SACO LOS DATOS QUE NECESITO DE LA MATRIZ RE-CREADA PARA CREAR UN RANGO CUADRADO
                 filas = len(matriz_cuadrada)
                 columnas = len(matriz_cuadrada[0])
                 dimension = f'{filas}X{columnas}'
                 try:
-                    # ▄▄▄▄▄ CREO EL RANGO CUADRADO
+                    # ■ CREO EL RANGO CUADRADO
                     rango = Rango( nombre_rango = 'rango_aux' , celda_inicio = celda_inicio.nombre_celda , dimension = dimension , valor_inicial = matriz_cuadrada )            
                     if not rango: 
                         return None
 
-                    # VALIDO LIMITES DEL RANGO
+                    # ■ VALIDO LIMITES DEL RANGO
                     retorno = self.es_rango_in(rango=rango)
                     if not retorno: 
                         print("Error Logico ::: Limites ")
@@ -1032,6 +1020,8 @@ class Rango(Celda):
         # ■■ RETORNO ■■ 
         return rango if rango else None
 
+    # ██ OBTIENE LA DIMENSION DE UN DATO DE ENTRADA QUE PUEDE SER STR, LIST, SET, TUPLE, MATRIZ, INT, BOOL...
+    # ██ CUANDO OBTIENES LA DIMENSION, PUEDES CREAR EL TABLERO, UN RANGO, UN FRANKY.HEAD....
     def get_dimension_data_push(self, data_push, b_lineal:bool=False, eje:str='X', b_repetir:bool=False):
         """ Entra un dato en los tipos de dato: (str, int, boolean, list, set, tuple, matriz) y devuelve la DIMENSION  
         """
@@ -1054,7 +1044,7 @@ class Rango(Celda):
                 if b_lineal == False:           
 
                     # ■■ ES TRATADO COMO UN STR NORMAL. Ahora veo si se debe b_repetir o si sólo se coloca en el tablero una vez.
-                    if b_repetir == False:        # ■■■ (By Def) CADENA TO CELDA_INICIO                        
+                    if b_repetir == False:        # ■■ (By Def) CADENA TO CELDA_INICIO                        
                         dimension = f'1X1'
 
                     elif b_repetir == True:     # ■■ b_repetir LA CADENA O CARACTER. Ahora hay que preguntar por eje = ['X','Y'] para saber si Horizontal(Fila) o Vertical(Columna)
@@ -1075,7 +1065,7 @@ class Rango(Celda):
                 # 
                 matriz_cuadrada = SttS.encuadrar_matriz(matriz = data_push)   
                 if not matriz_cuadrada: return None
-                lst_plana = SttS.aplanar_matriz(matriz=matriz)   
+                lst_plana = SttS.aplanar_matriz(matriz = data_push)   
                 if not lst_plana: return None
                                 
                 # SACO LOS DATOS QUE NECESITO DE LA MATRIZ RE-CREADA PARA CREAR UN RANGO CUADRADO
@@ -1108,6 +1098,10 @@ class Rango(Celda):
         # ■■ RETORNO ■■ 
         return dimension if dimension else None
 
+    
+    # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+    #                                       GETTING
+    # •••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
 
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     # CREA Y DEVUELVE LA MATRIZ DE self.lst_celdas. FUNDAMENTAL PARA LA CREACION DE self.matriz
@@ -1242,7 +1236,6 @@ class Rango(Celda):
             return matriz_valores if matriz_valores else None
             pass
 
-    
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     # OBTIENE LAS COLUMNAS FROM - TO DE self.matriz.
     def get_columnas(self, columna_from:int, columna_to:int, b_valor:bool=False):    
@@ -1266,7 +1259,6 @@ class Rango(Celda):
 
         except Exception as e:
             return None
-
 
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     # DEVUELVE UNA LISTA DE LOS VALORES EN FORMATO MATRIZ O IMPRIME VALORES BASIC
@@ -1483,7 +1475,7 @@ class Rango(Celda):
     #  PUSH - DATOS HACIA SELF.
     # •••••••••••••••••••••••••••••••••••••••••••••••••••••
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-    def __push_plana(self, data_push, relleno:str = Celda.VALOR_INICIAL):
+    def __push_plana(self, data_push, relleno:str = ''):
         """ >>> establece un dato en el rango .
         Aplana la lista dada, ajusta su longitud para que coincida con la lista interna `self.lst_celdas` rellenando con un valor predeterminado,
         y establece los valores de las celdas en `self.lst_celdas` a los valores correspondientes en la lista ajustada o no dependiendo de b_relleno.
@@ -1499,7 +1491,7 @@ class Rango(Celda):
             
             # EVALUO SI TENGO QUE RELLENAR EL RESTO DEL RANGO CON DATOS DE INICIO O LO DEJO COMO ESTÁ
             if relleno == '':
-                lista_plana = SttS.igualar_listas( lista_keys = self.lst_celdas , lista_to_relong = lista_plana , valor_relleno = Celda.VALOR_INICIAL )        
+                lista_plana = SttS.igualar_listas( lista_keys = self.lst_celdas , lista_to_relong = lista_plana , valor_relleno = self.valor_inicial )        
                 """ >>> lst len(self.lst_celdas) == len(lista_plana). lista_plana se rellena con Celda.VALOR_INICIAL ( '' ) 
                 """
             else:
@@ -1572,6 +1564,7 @@ class Rango(Celda):
             celda_ini = celda_inicio
         else:
             print(f'FORMATO DE celda_inicio ERRORNEO: {celda_inicio}')
+            return None
         
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
         # ■■■■■■ OBTENGO UN RANGO SOBRE EL DATO PASADO ■■■■■■ 
@@ -2675,17 +2668,71 @@ class F_r_a_n_k_y(Tablero):
     >>> DATA:          Datos del cuerpo del menu. Puede ser un str o una lista de str o matriz de str
     >>> DATA_SALIDA:   Datos de salida(PIE) del menu. Puede ser un str o una lista de str o matriz de str
     """
-    FRANKY_STYLE = {'char_head' : '▄',          # Char de arriba del HEAD ■ 
-                    'char_up_body'  : '▄' ,         # Char bajo el HEAD / sobre el BODY
-                    'char_down_body': '▀' ,         # Char de arriba el PIE / bajo el BODY
-                    'char_pie'   : '▀'  ,        # Char del abajo del PIE.
+    FRANKY_STYLE = {'char_head' : '▄',        # Char de arriba del HEAD ■ 
+                    'char_up_body'  : '▄' ,   # Char bajo el HEAD / sobre el BODY
+                    'char_down_body': '▀' ,   # Char de arriba el PIE / bajo el BODY
+                    'char_pie'   : '▀'  ,     # Char del abajo del PIE.
                     'char_marco' : '█'  ,     # Char Horizontal del BODY
                     'x_pad' : 0   ,           # Espacio entre el char_marco izquierdo y el Tablero.
-                    'pad_x' : 5   ,           # Espacio entre el último caracter mayor de (HEAD/BODY/PIE) y el char_marco derecho.
-                    'head_datapush': None ,   # (Opcional)Contenido de HEAD(str/list/matriz) ... va a ser impreso Literal.
-                    'pie_datapush' : None     # (Opcional)Contenido de PIE(str/list/matriz) ... va a ser impreso Literal.
+                    'pad_x' : 5               # Espacio entre el último caracter mayor de (HEAD/BODY/PIE) y el char_marco derecho.
                     }            
-
+    
+    ESTILOS_FRANKY = {
+        "ascii": {              # clasic
+            "char_head":    "+" , 
+            "up_body":      "-" ,
+            "down_body":    "-" ,
+            "char_pie":      "+" ,
+            'char_marco' :   '|' ,
+            'x_pad' :       0  ,
+            'pad_x' :       5
+        },
+        "unicode": {            # algo mas moderno que el clasic
+            "char_head":    "═" ,
+            "up_body":      "─" ,
+            "down_body":    "─" ,
+            "char_pie":     "═" ,         
+            'char_marco' :  '│' ,
+            'x_pad' :       0  ,
+            'pad_x' :       5
+        },
+        "doble": {              # doble
+            "char_head":    "═" ,
+            "up_body":      "═" ,
+            "down_body":    "═" ,
+            "char_pie":     "═" ,                      
+            'char_marco' :  '║' ,
+            'x_pad' :       0  ,
+            'pad_x' :       7
+        },
+        "vacio": {               # sin nada, compacto
+            "char_head":    '' ,
+            "up_body":      '' ,
+            "down_body":    '' ,
+            "char_pie":     '' ,
+            'char_marco' :  '' ,
+            'x_pad' :       0 ,
+            'pad_x' :       3
+        }, 
+        "elegant": {
+            "char_head":   "▀"  ,
+            "up_body":     "▄"  ,
+            "down_body":   "▀"  ,
+            "char_pie":   "▄"   ,
+            'char_marco':   '▓' ,
+            'x_pad' :      2    ,
+            'pad_x' :      10
+        },
+        "franky": {                 # (byDef)
+            "char_head":    "▄" ,       
+            "up_body":      "▄" ,       
+            "down_body":    "▀" ,       
+            "char_pie":     "▀" ,        
+            'char_marco' :  '█' ,        
+            'x_pad' :       0   ,       
+            'pad_x' :       10
+        }
+    }
     def __init__( self, dimension:str= "20x30" , head_datapush = None , pie_datapush = None , margen:int = 0 ,  pad_x:int = 20 , x_pad:int = 2 ):        
         """ ■■■■ Inicializa el Menu con los valores de la cabecera y el pie.
         [dimension](str): Dimension del Menu
@@ -2715,6 +2762,7 @@ class F_r_a_n_k_y(Tablero):
          
         # ■■■■■ DEFINICION DE LOS ESPACIOS HORIZONTALES
         self.margen:int = margen    # ESPACIO entre el inicio y el char_marco izq
+        # self.margen:int = 10    # ESPACIO entre el inicio y el char_marco izq
         self.x_pad:int  = x_pad     # ESPACIO entre el char_marco y la columna 'A' (inicio de contenido)
         self.pad_x:int  = pad_x     # ESPACIO entre el final del contenido y el char_marco derecho
 
@@ -2768,9 +2816,12 @@ class F_r_a_n_k_y(Tablero):
                     # VALIDAR SI LEN(LISTA) > NUM_COLUMNAS                    
                     self.pie  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = 1 )
 
-
             # data_push = self.magen*self.ESPACIO + self.char_marco + self.x_pad + self.pie_datapush + diferencia + self.pad_x + self.char_marco
             self.pie.push( data_push=self.pie_datapush, celda_inicio = 'A:0' )
+
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # ■■■■ ESTILO ■■■■■■■■■■■■■■■■■■■■■
+        self.estilo = "franky"      # pongo el estilo por defecto. self.style() tiene que recogerlo ahora y asignarlo.
 
         """ 
         •••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
@@ -2789,16 +2840,11 @@ class F_r_a_n_k_y(Tablero):
         """ GETTER HEAD:  Devuelve El Tablero HEAD or None ....Puede servir para validar en caso de que devuelva None """
         return self.head if self.head else None
     
-    # SETTER HEAD:
-    def set_head(self, data_push, color=None ):
-        """ ■■■ ESTABLECE EL HEAD or EL VALOR EN EL HEAD ....Hay Que Tener En Cuenta Que Head Puede Existir or Not.
+    # SETTER HEAD: CREA UN NUEVO HEAD Y DESTRUYE EL ANTERIOR... SI QUIERO MODIFICAR EL HEAD ANTERIOR: self.head.push()
+    def set_head(self, data_push ):
+        """ ■■■ ESTABLECE EL HEAD A Través de su Valor ....Hay Que Tener En Cuenta Que Head Puede Existir or Not.
         [data_push](str, list, matriz): Dato que se quiere poner en el Head. Es un Tablero, así que se usa push para poner datos.
-        [b_init](bool): False, Añade o machaca datos del Tablero Head.
-                        True, calculamos la dimension del datapush. si es la misma que el tablero hago init del tablero y luego push.
-                        Si no tiene la misma dimensión(mas grande que el Tablero), creamos un nuevo tablero con la dimension del data_push.
-        [color](Fore) : None(byDef), No pone color al texto del Head. 
-                        Fore.BLUE , pone en azul el color del texto, Fore.RED (rojo)
-
+        Pone a None el Head anterior y crea uno nuevo, no añade al head anterior ...Si quiero añadir al head anterior tengo self.head.push()
         """
         # ANALIZO EL DATO DATA_PUSH: b_lineal = False, meto los datos de forma matricial, eje = 'X', siempre sobre el eje X, estamos en head!! b_repetir = False, en head no se repite nada. solo info.
         dimension_data_push = self.get_dimension_data_push(data_push=data_push, b_lineal=False, eje='X', b_repetir=False)
@@ -2808,70 +2854,99 @@ class F_r_a_n_k_y(Tablero):
         if not filas or not columnas: 
             print(f"Error::: de dimension{dimension_data_push}")
             return None
-        # ███ Creo el tablero Head
+        # ███ Creo el tablero Head::: No varío las columnas del Head, sólo las filas.
         self.head  = Tablero( total_columnas_tablero = self.total_columnas, total_filas_tablero = filas )
         if not self.head: 
             print(f'Error::: Creacion del Head')
             return None
-        # ANALIZO SI LO METO EN COLOR DIFERENTE
-        if color != None:
-            data_push = data_push + color
-
-        self.head.push( data_push = data_push , celda_inicio = 'A:0' )
-
+        
+        # METO LOS DATOS EN EL TABLERO CREADO
+        self.head.push( data_push = data_push , celda_inicio = 'A:0' )        
+        
+        # RETORNO EL HEAD 
         return self.head
-
     
-    # GETTER PIE:  Devuelve una matriz de valores del Pie.... Puede servir para validar en caso de que devuelva None
+    # GETTER PIE:  Devuelve el Tablero Pie .... Puede servir para validar en caso de que devuelva None
     def get_pie(self):
-        return self.pie.get_values() if self.pie else None
+        return self.pie if self.pie else None
     
-    # SETTER PIE:
-    def set_pie(self, data_push, b_init:bool=False , color=None):
-        """  """
-        pass
-
+    # SETTER PIE: CREA UN NUEVO PIE Y DESTRUYE EL ANTERIOR... SI QUIERO MODIFICAR EL PIE EXISTENTE: self.pie.push()
+    def set_pie(self, data_push):
+        """ ■■■ ESTABLECE EL PIE or EL VALOR EN EL PIE ....Hay Que Tener En Cuenta Que PIE Puede Existir or Not.
+        [data_push](str, list, matriz): Dato que se quiere poner en el Head. Es un Tablero, así que se usa push para poner datos.
+        """
+        # ANALIZO EL DATO DATA_PUSH: b_lineal = False, meto los datos de forma matricial, eje = 'X', siempre sobre el eje X, estamos en head!! b_repetir = False, en head no se repite nada. solo info.
+        dimension_data_push = self.get_dimension_data_push(data_push=data_push, b_lineal=False, eje='X', b_repetir=False)
+        if self.pie: self.pie = None
+        
+        filas, columnas =  SttS.filas_columnas_from_dimension(dimension=dimension_data_push)
+        if not filas or not columnas: 
+            print(f"Error::: de dimension{dimension_data_push}")
+            return None
+        # ███ Creo el tablero Head::: No varío las columnas del Head, sólo las filas.
+        self.pie  = Tablero( total_columnas_tablero = self.total_columnas, total_filas_tablero = filas )
+        if not self.pie: 
+            print(f'Error::: Creacion del Pie')
+            return None
+        
+        # METO LOS DATOS EN EL TABLERO CREADO
+        self.pie.push( data_push = data_push , celda_inicio = 'A:0' )        
+        
+        # RETORNO EL HEAD 
+        return self.pie
 
     # ████████████████████████████████████████████████████████████████████
     # CAMBIA EL ESTILO(CARACTERES DE CABECERA, PIE, PRE-NUM , POST-NUM )
-    """ ■254  ▄220  ▀223  █219  ••••• LE PONEMOS LOS BRACKETS A FRANKY •••••• """
-    def style(self, char_head:str = None,           # Char de arriba del HEAD
-                    char_up_body:str = None ,          # Char bajo el HEAD / sobre el BODY
-                    char_down_body:str  = None ,          # Char de arriba el PIE / bajo el BODY
-                    char_marco:str   = None ,    # Char Horizontal del BODY
-                    char_pie:str = None ,           # Char del abajo del PIE.
-                    pad_x:int = None ,           # Espacio entre el último caracter mayor de (HEAD/BODY/PIE) y el char_marco derecho.
-                    x_pad:int = None):           # Espacio entre el char_marco izquierdo y el principio del Tablero.
+    """ ■254  ▄220  ▀223  █219  ••••• LE PONEMOS LOS BRACKETS A FRANKY •••••• """    
+    def style(self, estilo:str = None, **kwargs):
+        """ 
+        Modifica el estilo del Tablero  Franky.
+        
+        ■ Si `estilo` es un string válido en `ESTILOS_FRANKY`, se aplican esos valores primero.
+        ■ Luego, cualquier `kwargs` proporcionado sobrescribe los valores del estilo.
+        ■ Si no se proporciona `estilo` ni `kwargs`, se usa el estilo `"franky"` por defecto.
+        
+        Argumentos en `kwargs` (todos opcionales):
+            ■ [char_head](str): Caracter de arriba del HEAD.
+            ■ [up_body](str): Caracter bajo el HEAD / sobre el BODY.
+            ■ [down_body](str): Caracter de arriba del PIE / bajo el BODY.
+            ■ [char_marco](str): Caracter de los bordes verticales.
+            ■ [char_pie](str): Caracter de la parte inferior.
+            ■ [pad_x](int): Espacio entre el último caracter y el borde derecho.
+            ■ [x_pad](int): Espacio entre el borde izquierdo y el inicio del contenido.
+        Ejemplos:
+            ■ obj.style(estilo="ascii") ■► Carga el estilo "ascii" y lo aplica a self
+            ■ obj.style(estilo="doble", char_pie="*", pad_x=15) ■► Carga "doble" y cambia char_pie a "*" y pad_x a 15
+            ■ obj.style(char_head="@", char_pie="#") ■► Solo se aplican los valores de kwargs, sin cargar un estilo.
+            ■ obj.style() ■► Carga el estilo "franky" automáticamente.
+        """
 
-        """ ■■■■■ Cambia el estilo de los caracteres del menu 
-        Se pueden cambiar todos los char, la head_datapush y la pie_datapush. """
-        if char_head != None: 
-            self.char_head = char_head
-        if char_up_body != None: 
-            self.char_up_body = char_up_body
-        if x_pad != None: 
-            self.x_pad = x_pad
-        if char_marco != None: 
-            self.char_marco = char_marco
-        if pad_x != None: 
-            self.pad_x = pad_x        
-        if char_down_body != None: 
-            self.char_down_body = char_down_body
-        if char_pie != None: 
-            self.char_pie = char_pie
+        # Si el estilo es válido en ESTILOS_FRANKY, se usa como base
+        estilo_base = self.ESTILOS_FRANKY.get(estilo) if estilo in self.ESTILOS_FRANKY else None
+
+        # Si no se proporciona estilo ni kwargs, usamos el estilo por defecto "franky"
+        if not estilo_base and not any(v is not None for v in kwargs.values()):
+            estilo_base = self.ESTILOS_FRANKY["franky"]
+
+        # Aplicar valores del estilo si existe
+        if estilo_base:
+            self.char_head      = estilo_base["char_head"]
+            self.char_up_body   = estilo_base["up_body"]
+            self.char_down_body = estilo_base["down_body"]
+            self.char_pie       = estilo_base["char_pie"]
+            self.char_marco     = estilo_base["char_marco"]
+            self.x_pad          = int(estilo_base["x_pad"])
+            self.pad_x          = int(estilo_base["pad_x"])
+
+        # Aplicar valores de kwargs si fueron proporcionados
+        self.char_head      = kwargs.get("char_head", self.char_head)
+        self.char_up_body   = kwargs.get("up_body", self.char_up_body)
+        self.char_down_body = kwargs.get("down_body", self.char_down_body)
+        self.char_marco     = kwargs.get("char_marco", self.char_marco)
+        self.char_pie       = kwargs.get("char_pie", self.char_pie)
+        self.x_pad          = kwargs.get("x_pad", self.x_pad)
+        self.pad_x          = kwargs.get("pad_x", self.pad_x)
     
-    # RESETEA A LOS VALORES DE INICIO EL ESTILO 
-    def reset_style(self):
-        """ Pone los valores de inicio a los estilos: caracteres del marco , espacios pad , margen, Mensaje HEAD , Mensaje PIE """
-        self.char_head = self.FRANKY_STYLE.get('char_head', '▀')
-        self.head_datapush = self.FRANKY_STYLE.get('head_datapush', None)
-        self.char_up_body = self.FRANKY_STYLE.get('char_up_body', '▄')
-        self.char_down_body = self.FRANKY_STYLE.get('char_down_body', '▀')
-        self.char_marco = self.FRANKY_STYLE.get('char_marco', '█')
-        self.pie_datapush = self.FRANKY_STYLE.get('pie_datapush', None)
-        self.char_pie = self.FRANKY_STYLE.get('char_pie', '▄')
-        self.pad_x = self.FRANKY_STYLE.get('pad_x', 5)
-        self.x_pad = self.FRANKY_STYLE.get('x_pad', 0)
 
     # ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
     # IMPRIMIR █████████████████████████████████████████████████████████████████████████████████████████████████████████████
@@ -3130,7 +3205,7 @@ class F_r_a_n_k_y(Tablero):
                     lst_valores_formato_print_x_fila=[]
 
                     # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
-                    lst_formato_between = self.desempaqueta_str_formato(str_formato=lst_formato_ultima_columna_organico[i], b_between=True)
+                    lst_formato_between = self.__desempaqueta_str_formato(str_formato=lst_formato_ultima_columna_organico[i], b_between=True)
                     
                     # ■■■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                     
@@ -3187,7 +3262,7 @@ class F_r_a_n_k_y(Tablero):
         lst_str_formato_fixed = self.__get_lst_formato_max_columna(str_formato = str_formato, sp_between = sp_between)
 
         # LONGITUD TOTAL X FILA (LO QUE SUMAN TODOS LOS ANCHOS DE COLUMNA Y BETWEEN DE UNA FILA)        
-        sumatorio_x_fila = self.sumar_numeros_de_formato(cadena=lst_str_formato_fixed[0])
+        sumatorio_x_fila = self.__sumar_numeros_de_formato(cadena=lst_str_formato_fixed[0])
 
         # ████ MAXIMO_FRANKY ( MAXIMO ENTRE HEAD/BODY/PIE )
         maximo_head:int = self.head.get_max_filas() if self.head else 0                     
@@ -3231,8 +3306,8 @@ class F_r_a_n_k_y(Tablero):
                     lst_valores_formato_print_x_fila=[]
 
                     # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
-                    lst_formato_between         = self.desempaqueta_str_formato(str_formato=lst_str_formato_fixed[i], b_between=True)
-                    lst_formato_ancho_columna   = self.desempaqueta_str_formato(str_formato=lst_str_formato_fixed[i], b_between=False)
+                    lst_formato_between         = self.__desempaqueta_str_formato(str_formato=lst_str_formato_fixed[i], b_between=True)
+                    lst_formato_ancho_columna   = self.__desempaqueta_str_formato(str_formato=lst_str_formato_fixed[i], b_between=False)
 
                     # █████ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                     lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)
@@ -3297,7 +3372,7 @@ class F_r_a_n_k_y(Tablero):
         lst_str_formato_basic = self.__get_lst_formato_max_columna(str_formato = str_formato, sp_between = sp_between)
         
         # LONGITUD TOTAL X FILA (LO QUE SUMAN TODAS LAS COLUMNAS DE UNA FILA CON BETWEEN)        
-        sumatorio_x_fila = self.sumar_numeros_de_formato(cadena=lst_str_formato_basic[0])
+        sumatorio_x_fila = self.__sumar_numeros_de_formato(cadena=lst_str_formato_basic[0])
         
         # LISTA DE LONGITUD TOTAL X FILA
         lst_longitud_total_x_fila = [sumatorio_x_fila for i in range (len(self.matriz)) ]
@@ -3344,8 +3419,8 @@ class F_r_a_n_k_y(Tablero):
                     lst_valores_formato_print_x_fila=[]     # CADA ITEM REPRESENTA UN ELEMENTO DE LA FILA.
 
                     # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
-                    lst_formato_between         = self.desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=True)
-                    lst_formato_ancho_columna   = self.desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=False)
+                    lst_formato_between         = self.__desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=True)
+                    lst_formato_ancho_columna   = self.__desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=False)
 
                     # █████ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                     lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)
@@ -3405,11 +3480,11 @@ class F_r_a_n_k_y(Tablero):
         lst_str_formato_adaptado = self.__get_lst_formato_max_columna(str_formato = str_formato, sp_between = sp_between)
         
         # ■■ LISTA DE LONGITUDES X COLUMNA .... para el corte de los valores en lst_valores_formato_print_x_fila
-        lst_formato_ancho_columna   = self.desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[0], b_between=False)
+        lst_formato_ancho_columna   = self.__desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[0], b_between=False)
         lst_ancho_columna = [self.__get_int_from_item_formato(monomio_formato = monomio_ancho) for monomio_ancho in lst_formato_ancho_columna]
 
         # LONGITUD TOTAL X FILA (LO QUE SUMAN TODAS LAS COLUMNAS DE UNA FILA CON BETWEEN) ....para sacar lst_resto_to_add       
-        sumatorio_x_fila = self.sumar_numeros_de_formato(cadena = lst_str_formato_adaptado[0])
+        sumatorio_x_fila = self.__sumar_numeros_de_formato(cadena = lst_str_formato_adaptado[0])
         
         # LISTA DE LONGITUD TOTAL X FILA....para sacar lst_resto_to_add 
         lst_longitud_total_x_fila = [sumatorio_x_fila for i in range (len(self.matriz)) ]
@@ -3454,8 +3529,8 @@ class F_r_a_n_k_y(Tablero):
                         lst_ancho_columna = SttS.igualar_listas(lista_keys=fila, lista_to_relong=lst_ancho_columna, valor_relleno=0)
 
                     # ■■■■ DESEMPAQUETA CADA LOS ANCHOS_COLUMNA Y LOS ESPACIOS BETWEEN DE CADA FILA.
-                    lst_formato_between         = self.desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=True)
-                    lst_formato_ancho_columna   = self.desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=False)
+                    lst_formato_between         = self.__desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=True)
+                    lst_formato_ancho_columna   = self.__desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=False)
 
                     # ■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                     lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)
@@ -3467,14 +3542,12 @@ class F_r_a_n_k_y(Tablero):
                     for j, celda in enumerate(fila):
                         """ 
                         ■■■ PREPARA VALOR: ■■■ """
-                        # EN CASO DE QUE SEA MAYOR QUE EL ANCHO DE LA COLUMNA FIJA, ■CORTA■ EL VALOR HASTA EL ANCHO FIXED.
                         if lst_formato_ancho_columna[j] == '{:>0}':
                             lst_valores_formato_print_x_fila.append('')                
                         else:
+                            # EN CASO DE QUE SEA MAYOR QUE EL ANCHO DE LA COLUMNA FIJA, ■ CORTA EL VALOR HASTA EL ANCHO FIXED.
                             if len(str(celda.valor)) > lst_ancho_columna[j]:                             
-                                # lst_valores_formato_print_x_fila.append( str(celda.valor)[:lst_ancho_columna[j]] )     
-                                
-                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:ancho_columna], color=Fore.RED)
+                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:lst_ancho_columna[j]], color=Fore.RED)
                                 lst_valores_formato_print_x_fila.append( valor_cortado_y_color )                       
                             else:
                                 lst_valores_formato_print_x_fila.append( celda.valor )
@@ -3523,11 +3596,11 @@ class F_r_a_n_k_y(Tablero):
         lst_str_formato_adaptado = self.__get_lst_formato_max_columna(str_formato = str_formato, sp_between = sp_between)
         
         # ■■ LISTA DE LONGITUDES X COLUMNA
-        lst_formato_ancho_columna   = self.desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[0], b_between=False)
+        lst_formato_ancho_columna   = self.__desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[0], b_between=False)
         lst_ancho_columna = [self.__get_int_from_item_formato(monomio_formato = ancho_columna) for ancho_columna in lst_formato_ancho_columna]
 
         # LONGITUD TOTAL X FILA (LO QUE SUMAN TODAS LAS COLUMNAS DE UNA FILA CON BETWEEN) ....(para sacar lst_resto_to_add)       
-        sumatorio_x_fila = self.sumar_numeros_de_formato(cadena=lst_str_formato_adaptado[0])
+        sumatorio_x_fila = self.__sumar_numeros_de_formato(cadena=lst_str_formato_adaptado[0])
         
         # LISTA DE LONGITUD TOTAL X FILA....(para sacar lst_resto_to_add) 
         lst_longitud_total_x_fila = [sumatorio_x_fila for i in range (len(self.matriz)) ]
@@ -3572,8 +3645,8 @@ class F_r_a_n_k_y(Tablero):
                         lst_ancho_columna = SttS.igualar_listas(lista_keys=fila, lista_to_relong=lst_ancho_columna, valor_relleno=0)
 
                     # ■■■■ DESEMPAQUETA CADA LOS ANCHOS_COLUMNA Y LOS ESPACIOS BETWEEN DE CADA FILA.
-                    lst_formato_between         = self.desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=True)
-                    lst_formato_ancho_columna   = self.desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=False)
+                    lst_formato_between         = self.__desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=True)
+                    lst_formato_ancho_columna   = self.__desempaqueta_str_formato(str_formato=lst_str_formato_adaptado[i], b_between=False)
 
                     # ■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                     lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)
@@ -3588,13 +3661,14 @@ class F_r_a_n_k_y(Tablero):
                         # EN CASO DE QUE SEA MAYOR QUE EL ANCHO DE LA COLUMNA FIJA, ■CORTA■ EL VALOR HASTA EL ANCHO FIXED.
                         if lst_formato_ancho_columna[j] == '{:>0}':
                             lst_valores_formato_print_x_fila.append('')                
-                        else:
+                        else:                        
                             if len(str(celda.valor)) > lst_ancho_columna[j]:                             
                                 # lst_valores_formato_print_x_fila.append( str(celda.valor)[:lst_ancho_columna[j]] )     
-                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:ancho_columna], color=Fore.RED)
+                                valor_cortado_y_color = self.color_last_char(text=str(celda.valor)[:lst_ancho_columna[j]], color=Fore.RED)
                                 lst_valores_formato_print_x_fila.append( valor_cortado_y_color )                       
                             else:
                                 lst_valores_formato_print_x_fila.append( celda.valor )
+                            pass
                         """ 
                         ■■■ PREPARA: BETWEEN ■■■ """
                         if lst_formato_between[j] == '{:>0}':
@@ -3642,8 +3716,8 @@ class F_r_a_n_k_y(Tablero):
         lst_last_columna_used_x_fila:list = self.get_lst_last_columna_used_x_fila() 
 
         # ■■ DESHAGO EL FORMATO CREADO ( MAXIMO ENTRE HEAD/BODY/PIE )
-        lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
-        lst_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
+        lst_formato_ancho_columna = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=False)
+        lst_formato_between = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=True)
         
         lst_formato_ultima_columna = []    
         for i, last_columna_used_x_fila in enumerate(lst_last_columna_used_x_fila):
@@ -3665,8 +3739,8 @@ class F_r_a_n_k_y(Tablero):
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■ VALORES Y SPBETWEEN ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■[[[
         long_fixed = len(lista)
         # LISTA DE ENTEROS DE LOS VALORES DEL FORMATO
-        lst_int_formato_ancho_columna = self.from_lst_formato_to_lst_int(lst_formato = lst_formato_ancho_columna)
-        lst_int_formato_between = self.from_lst_formato_to_lst_int(lst_formato = lst_formato_between)        
+        lst_int_formato_ancho_columna = self.__from_lst_formato_to_lst_int(lst_formato = lst_formato_ancho_columna)
+        lst_int_formato_between = self.__from_lst_formato_to_lst_int(lst_formato = lst_formato_between)        
         """ fixed """
         lst_ancho_fixed     = lst_int_formato_ancho_columna[:long_fixed]
         lst_between_fixed   = lst_int_formato_between[:long_fixed]
@@ -3745,7 +3819,7 @@ class F_r_a_n_k_y(Tablero):
                     lst_valores_formato_print_x_fila=[]
 
                     # # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
-                    lst_formato_between = self.desempaqueta_str_formato(str_formato=lst_formato_ultima_columna[i], b_between=True)
+                    lst_formato_between = self.__desempaqueta_str_formato(str_formato=lst_formato_ultima_columna[i], b_between=True)
                     
                     # ■■■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                     
@@ -3912,8 +3986,8 @@ class F_r_a_n_k_y(Tablero):
         lst_last_columna_used_x_fila = self.get_lst_last_columna_used_x_fila() 
 
         """ ███████ DESHAGO EL FORMATO CREADO ( MAXIMO ENTRE HEAD/BODY/PIE ) """
-        lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
-        lst_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
+        lst_formato_ancho_columna = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=False)
+        lst_formato_between = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=True)
 
         lista_formato_final = []
     
@@ -3953,8 +4027,8 @@ class F_r_a_n_k_y(Tablero):
 
 
         """ ███████ DESHAGO EL FORMATO CREADO ( MAXIMO ENTRE HEAD/BODY/PIE ) """
-        lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
-        lst_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
+        lst_formato_ancho_columna = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=False)
+        lst_formato_between = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=True)
 
         """  """
         lista_formato_final = []    
@@ -3999,8 +4073,8 @@ class F_r_a_n_k_y(Tablero):
         lst_len_organico_xfila = self.__get_lst_len_organico_xfila(sp_between = sp_between)  
 
         """ ███████ DESHAGO EL FORMATO CREADO ( MAXIMO ENTRE HEAD/BODY/PIE ) """
-        lst_formato_ancho_columna = self.desempaqueta_str_formato(str_formato=str_formato, b_between=False)
-        lst_formato_between = self.desempaqueta_str_formato(str_formato=str_formato, b_between=True)
+        lst_formato_ancho_columna = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=False)
+        lst_formato_between = self.__desempaqueta_str_formato(str_formato=str_formato, b_between=True)
 
         """  """
         lista_formato_final = []    
@@ -4031,7 +4105,12 @@ class F_r_a_n_k_y(Tablero):
         
         # ULTIMA COLUMNA USADA
         ultima_columna_used = self.last_columna_used()
-
+        if ultima_columna_used == None:
+            if  not self.matriz:
+                print('Error::: __get_lst_formato_max_columna() ::: last_columna_used()')
+                return None
+            else:
+                ultima_columna_used = 0
         ANCHO = 0
         BETWEEN = 1
         new_lst_formato = []
@@ -4116,7 +4195,7 @@ class F_r_a_n_k_y(Tablero):
                 lst_valores_formato_print_x_fila=[]
 
                 # DESEMPAQUETA CADA FORMATO_BETWEEN DE CADA FILA. lst_formato_between[i] CORRESPONDE CON EL SP_BETWEEN DE LA FILA i.
-                lst_formato_between = self.desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=True)
+                lst_formato_between = self.__desempaqueta_str_formato(str_formato=lst_str_formato_basic[i], b_between=True)
                 
                 # ■■■■■■ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                 
@@ -4153,10 +4232,10 @@ class F_r_a_n_k_y(Tablero):
 
     # APLICA COLOR A UN TEXTO
     def color_texto(self, texto, color=Fore.BLUE):
-        return texto + color + Style.RESET_ALL    
+        return color +  texto +  Style.RESET_ALL    
     
     # ENTRA UNA CADENA DE FOMATO Y LE DEVUELVO LAS CANTIDADES
-    def sumar_numeros_de_formato(self, cadena):
+    def __sumar_numeros_de_formato(self, cadena):
         """ IA :) para sumar los numeros de las cadenas de formato.
          "{:>" + str(3) + "}" + "{:<" + str(5)  + "}"   ==>  3 + 5 ==>  8
         """
@@ -4164,7 +4243,7 @@ class F_r_a_n_k_y(Tablero):
         return sum(numeros)
 
     # DESEMPAQUETA LA CADENA DE FORMATO EN POSICIONES PARES(ANCHO_COLUMNAS) O IMPARES(SP_BETWEEN)
-    def desempaqueta_str_formato(self, str_formato:str, b_between:bool=False):
+    def __desempaqueta_str_formato(self, str_formato:str, b_between:bool=False):
         """ DEVUELVE UNA LISTA CON EL MONOMIO( {:<x} ) DE LA CADENA DE FORMATO COMPLETO, LAS POSICIONES PARES O IMPARES.
         [str_formato](str): cadena de formato.{:<ANCHO}{:<BETWEEN} .... hay dos monomios que forman un binomio. que representa donde se 
         situará una celda en la tabla. 
@@ -4193,7 +4272,7 @@ class F_r_a_n_k_y(Tablero):
         return int(match.group(1)) if match else 0  # Devuelve 0 si no hay coincidencias
 
     # DE LA LISTA DE FORMATO OBTENEMOS UNA LISTA DE INT
-    def from_lst_formato_to_lst_int(self, lst_formato:list):
+    def __from_lst_formato_to_lst_int(self, lst_formato:list):
         """ Convierte una lista de formato a una lista de enteros.
         [lst_formato](list): Lista de formato.
         RETORNO:
