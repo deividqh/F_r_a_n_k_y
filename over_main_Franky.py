@@ -45,7 +45,7 @@ def main():
     The_X_Men.addX( titulo='SUB_PUSH' , padre='MenuPpal' , ipadre="PUSH"     , lst_items = [("PUSH MATRIZ",matriz_to_tablero), ("PUSH LISTA", push_lista) ,("PUSH OVER Fila",push_valor_over_fila), ("PUSH OVER Column",push_valor_over_columna), ('PUSH Valor By Celda (C:3)', push_celda), ('PUSH valor by fila / columna', push_fila_columna)] )
     The_X_Men.addX( titulo='SUB_DEL'  , padre='MenuPpal' , ipadre="DEL"      , lst_items = [("DEL Fila Over F_RANK_Y",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
     The_X_Men.addX( titulo='SUB_RANGOS', padre='MenuPpal', ipadre="RANGOS"   , lst_items = [("CREAR Rango",crear_rango), ("BUSCAR Rango",buscar_rango), ("ELIMINAR Rango",delete_rango) , ('VER INFO Rangos Tablero', ver_info_rangos), ('PULL TO RANGO', pull)] )  
-    The_X_Men.addX( titulo='SUB_MISC'  , padre='MenuPpal', ipadre="MISCELANEA" , lst_items=[("Prueba Impresion Masiva" , impresion_masiva), ('ULTIMA FILA USADA', last_fila_used)] )    
+    The_X_Men.addX( titulo='SUB_MISC'  , padre='MenuPpal', ipadre="MISCELANEA" , lst_items=[("Prueba Impresion Masiva" , impresion_masiva), ('ULTIMA FILA USADA', last_fila_used), ('SET ESTYLE IMPRESION', estilos)] )    
 
     # 3 ■■■■■■■■■■ LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
     retorno = The_X_Men.Mystyca(titulo='MenuPpal', configurado=True, execFunc=True, tipo_marcador='a', execAll=True, Loop=True , padX=50)
@@ -241,17 +241,16 @@ def print_from_to():
     Sdata.reset_valores_bydef()
     dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
 
-    F_RANK_Y.style(char_head = '▄' , 
-                   up_body = '▄', 
-                   down_body = '▀',                   
-                   char_pie = '═' ,
-                   pad_x = 7, 
-                   x_pad=2
-                   )
-
-
+    # F_RANK_Y.style(char_head = '▄' , 
+    #                up_body = '▄', 
+    #                down_body = '▀',                   
+    #                char_pie = '═' ,
+    #                pad_x = 7, 
+    #                x_pad=2
+    #                )
+    
     # F_RANK_Y.style(estilo="ascii")
-    # F_RANK_Y.style(estilo="unicode")
+    # F_RANK_Y.style(estilo="elegant", char_head='═')
     # F_RANK_Y.style()
 
     # F_RANK_Y.head.push(data_push='En un Lugar de la Mancha', celda_inicio='B:0' , b_lineal=False)    
@@ -719,6 +718,15 @@ def impresion_masiva():
     else:
         print('NO SE HA HECHO EL PUSH :(')
         return
+
+def estilos():
+    global F_RANK_Y
+    dat = Sdata.get_data( key_dict='S', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE ESTILO A ESTABLECER')    
+    if dat['S'] == '':
+        dat['S'] = 'franky'
+    
+    F_RANK_Y.style(dat['S'])
+
 # ==============================================================================================
 # ==============================================================================================
 # ==============================================================================================

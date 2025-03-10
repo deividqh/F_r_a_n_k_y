@@ -726,7 +726,7 @@ class Rango(Celda):
             celda_inicio (str): Celda inicial en formato 'Letra:Fila' (e.g., 'A:0').
             dimension (str): Dimensiones en formato 'FilasxColumnas' o celda final (e.g., '1x1', 'C:3').
         Retorno:
-            None: Configura las propiedades del rango, como `data`, `dicc` y valores derivados.
+            None: Configura las propiedades del rango, como 'data', 'dicc' y valores derivados.
         Ejemplo:
             >>> rango = Rango(nombre_rango="Ejemplo_1", celda_inicio="B:2", dimension="3x4")
             >>> rango = Rango(nombre_rango="Ejemplo_2", celda_inicio="B:2", dimension="D:5")
@@ -1452,7 +1452,7 @@ class Rango(Celda):
     def __get_list_celdas(self):
         """ >>> Genera una lista de celdas iterando a través del número total de filas y columnas.
         Retorno:
-            list: Una lista de celdas obtenidas llamando al método `sumar_fc` con los índices actuales de fila y columna.
+            list: Una lista de celdas obtenidas llamando al método 'sumar_fc' con los índices actuales de fila y columna.
                   Si ocurre una excepción, imprime un mensaje de error y retorna None.
         >>> lst_celdas=[]
         >>> for i in range(self.total_filas)):            
@@ -1477,8 +1477,8 @@ class Rango(Celda):
     # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
     def __push_plana(self, data_push, relleno:str = ''):
         """ >>> establece un dato en el rango .
-        Aplana la lista dada, ajusta su longitud para que coincida con la lista interna `self.lst_celdas` rellenando con un valor predeterminado,
-        y establece los valores de las celdas en `self.lst_celdas` a los valores correspondientes en la lista ajustada o no dependiendo de b_relleno.
+        Aplana la lista dada, ajusta su longitud para que coincida con la lista interna 'self.lst_celdas' rellenando con un valor predeterminado,
+        y establece los valores de las celdas en 'self.lst_celdas' a los valores correspondientes en la lista ajustada o no dependiendo de b_relleno.
         [data_push] : el dato a procesar. Puede ser matriz, lista, int, bool, str, o cualquier objeto.
         Returns:
             None
@@ -2682,9 +2682,9 @@ class F_r_a_n_k_y(Tablero):
             "char_head":    "+" , 
             "up_body":      "-" ,
             "down_body":    "-" ,
-            "char_pie":      "+" ,
-            'char_marco' :   '|' ,
-            'x_pad' :       0  ,
+            "char_pie":     "+" ,
+            'char_marco' :  '|' ,
+            'x_pad' :       2  ,
             'pad_x' :       5
         },
         "unicode": {            # algo mas moderno que el clasic
@@ -2692,8 +2692,8 @@ class F_r_a_n_k_y(Tablero):
             "up_body":      "─" ,
             "down_body":    "─" ,
             "char_pie":     "═" ,         
-            'char_marco' :  '│' ,
-            'x_pad' :       0  ,
+            'char_marco' :  '░' ,
+            'x_pad' :       2  ,
             'pad_x' :       5
         },
         "doble": {              # doble
@@ -2702,7 +2702,7 @@ class F_r_a_n_k_y(Tablero):
             "down_body":    "═" ,
             "char_pie":     "═" ,                      
             'char_marco' :  '║' ,
-            'x_pad' :       0  ,
+            'x_pad' :       2  ,
             'pad_x' :       7
         },
         "vacio": {               # sin nada, compacto
@@ -2711,7 +2711,7 @@ class F_r_a_n_k_y(Tablero):
             "down_body":    '' ,
             "char_pie":     '' ,
             'char_marco' :  '' ,
-            'x_pad' :       0 ,
+            'x_pad' :       1 ,
             'pad_x' :       3
         }, 
         "elegant": {
@@ -2720,7 +2720,7 @@ class F_r_a_n_k_y(Tablero):
             "down_body":   "▀"  ,
             "char_pie":   "▄"   ,
             'char_marco':   '▓' ,
-            'x_pad' :      2    ,
+            'x_pad' :      3    ,
             'pad_x' :      10
         },
         "franky": {                 # (byDef)
@@ -2729,7 +2729,7 @@ class F_r_a_n_k_y(Tablero):
             "down_body":    "▀" ,       
             "char_pie":     "▀" ,        
             'char_marco' :  '█' ,        
-            'x_pad' :       0   ,       
+            'x_pad' :       3   ,       
             'pad_x' :       10
         }
     }
@@ -2898,15 +2898,15 @@ class F_r_a_n_k_y(Tablero):
     # ████████████████████████████████████████████████████████████████████
     # CAMBIA EL ESTILO(CARACTERES DE CABECERA, PIE, PRE-NUM , POST-NUM )
     """ ■254  ▄220  ▀223  █219  ••••• LE PONEMOS LOS BRACKETS A FRANKY •••••• """    
-    def style(self, estilo:str = None, **kwargs):
+    def style(self, estilo:str=None, **kwargs):
         """ 
         Modifica el estilo del Tablero  Franky.
         
-        ■ Si `estilo` es un string válido en `ESTILOS_FRANKY`, se aplican esos valores primero.
-        ■ Luego, cualquier `kwargs` proporcionado sobrescribe los valores del estilo.
-        ■ Si no se proporciona `estilo` ni `kwargs`, se usa el estilo `"franky"` por defecto.
+        ■ Si 'estilo' es un string válido en 'ESTILOS_FRANKY', se aplican esos valores primero.
+        ■ Luego, cualquier 'kwargs' proporcionado sobrescribe los valores del estilo.
+        ■ Si no se proporciona 'estilo' ni 'kwargs', se usa el estilo '"franky"' por defecto.
         
-        Argumentos en `kwargs` (todos opcionales):
+        Argumentos en 'kwargs' (todos opcionales):
             ■ [char_head](str): Caracter de arriba del HEAD.
             ■ [up_body](str): Caracter bajo el HEAD / sobre el BODY.
             ■ [down_body](str): Caracter de arriba del PIE / bajo el BODY.
@@ -2920,32 +2920,33 @@ class F_r_a_n_k_y(Tablero):
             ■ obj.style(char_head="@", char_pie="#") ■► Solo se aplican los valores de kwargs, sin cargar un estilo.
             ■ obj.style() ■► Carga el estilo "franky" automáticamente.
         """
-
-        # Si el estilo es válido en ESTILOS_FRANKY, se usa como base
-        estilo_base = self.ESTILOS_FRANKY.get(estilo) if estilo in self.ESTILOS_FRANKY else None
-
-        # Si no se proporciona estilo ni kwargs, usamos el estilo por defecto "franky"
-        if not estilo_base and not any(v is not None for v in kwargs.values()):
-            estilo_base = self.ESTILOS_FRANKY["franky"]
-
-        # Aplicar valores del estilo si existe
-        if estilo_base:
-            self.char_head      = estilo_base["char_head"]
-            self.char_up_body   = estilo_base["up_body"]
-            self.char_down_body = estilo_base["down_body"]
-            self.char_pie       = estilo_base["char_pie"]
-            self.char_marco     = estilo_base["char_marco"]
-            self.x_pad          = int(estilo_base["x_pad"])
-            self.pad_x          = int(estilo_base["pad_x"])
-
-        # Aplicar valores de kwargs si fueron proporcionados
+        if estilo != None:
+            if estilo in self.ESTILOS_FRANKY.keys():            # entra estilo AND está en keys.... se asigna
+                self.char_head      = self.ESTILOS_FRANKY[estilo]["char_head"]
+                self.char_up_body   = self.ESTILOS_FRANKY[estilo]["up_body"]
+                self.char_down_body = self.ESTILOS_FRANKY[estilo]["down_body"]
+                self.char_pie       = self.ESTILOS_FRANKY[estilo]["char_pie"]
+                self.char_marco     = self.ESTILOS_FRANKY[estilo]["char_marco"]
+                self.x_pad          = int(self.ESTILOS_FRANKY[estilo]["x_pad"])
+                self.pad_x          = int(self.ESTILOS_FRANKY[estilo]["pad_x"])       
+        elif estilo == None and len(kwargs) == 0:
+                self.char_head      = self.ESTILOS_FRANKY['franky']["char_head"]
+                self.char_up_body   = self.ESTILOS_FRANKY['franky']["up_body"]
+                self.char_down_body = self.ESTILOS_FRANKY['franky']["down_body"]
+                self.char_pie       = self.ESTILOS_FRANKY['franky']["char_pie"]
+                self.char_marco     = self.ESTILOS_FRANKY['franky']["char_marco"]
+                self.x_pad          = self.ESTILOS_FRANKY['franky']["x_pad"]
+                self.pad_x          = self.ESTILOS_FRANKY['franky']["pad_x"]
+                return True
+        # elif estilo == None and len(kwargs) != 0:           # Aplicar valores de kwargs si fueron proporcionados        ç                        
+        
         self.char_head      = kwargs.get("char_head", self.char_head)
         self.char_up_body   = kwargs.get("up_body", self.char_up_body)
         self.char_down_body = kwargs.get("down_body", self.char_down_body)
-        self.char_marco     = kwargs.get("char_marco", self.char_marco)
         self.char_pie       = kwargs.get("char_pie", self.char_pie)
-        self.x_pad          = kwargs.get("x_pad", self.x_pad)
-        self.pad_x          = kwargs.get("pad_x", self.pad_x)
+        self.char_marco     = kwargs.get("char_marco", self.char_marco)
+        self.x_pad          = int(kwargs.get("x_pad", self.x_pad))
+        self.pad_x          = int(kwargs.get("pad_x", self.pad_x))
     
 
     # ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
@@ -3424,7 +3425,7 @@ class F_r_a_n_k_y(Tablero):
 
                     # █████ PREPARA LOS VALORES CREANDO LA LISTA X FILA ■■■■■■
                     lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)
-                    lst_valores_formato_print_x_fila.append(self.char_marco)                
+                    lst_valores_formato_print_x_fila.append(self.char_marco)                                 
                     lst_valores_formato_print_x_fila.append(self.ESPACIO * self.x_pad)                
                     
                     # RECORRE CADA CELDA DE LA FILA COMPARANDO ESTRUCTURA CON CONTENIDO Y CORTA AL ANCHO FIJO.
