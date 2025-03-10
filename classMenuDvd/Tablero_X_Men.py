@@ -2947,6 +2947,8 @@ class F_r_a_n_k_y(Tablero):
         self.char_marco     = kwargs.get("char_marco", self.char_marco)
         self.x_pad          = int(kwargs.get("x_pad", self.x_pad))
         self.pad_x          = int(kwargs.get("pad_x", self.pad_x))
+
+        self.margen = 10
     
 
     # ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
@@ -3087,10 +3089,6 @@ class F_r_a_n_k_y(Tablero):
         
         sp_between=0
         ancho_columna = 0
-
-        # ■ LONGITUDES FIJAS TANTO PARA HEAD COMO PARA PIE COMO PARA BODY
-        len_fija_izquierda:int  = self.margen + len(self.char_marco) + self.x_pad 
-        len_fija_derecha:int    = self.pad_x + len(self.char_marco)   
         
         # ■ EL TAMAÑO DE LA FILA MAS LARGA:
         maximo_head:int = self.head.get_max_filas() if self.head else 0                     
@@ -3117,7 +3115,9 @@ class F_r_a_n_k_y(Tablero):
         ■■■■■■■■■■■■■ HEAD ■■■■■■■■■■■■■ """
         try:
             if self.head:
-                print(f'{self.char_head * (  maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between*self.head.total_columnas + ancho_columna*self.head.total_columnas )}')             #223  # ________________ LINEA HORIZONTAL     self.head      
+                # print(f'{self.char_head * (  maximo_franky  + self.pad_x + len(self.char_marco) + self.margen + len(self.char_marco) + self.x_pad + sp_between*self.head.total_columnas + ancho_columna*self.head.total_columnas )}')             
+                print(f'{self.ESPACIO * self.margen}{self.char_head * (  maximo_franky  + self.pad_x + len(self.char_marco) + len(self.char_marco) + self.x_pad + sp_between*self.head.total_columnas + ancho_columna*self.head.total_columnas )}')             
+                # print(f'{self.ESPACIO * self.margen}{self.char_head * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')        
                 self.__imprimir_tablero_literal(tablero = self.head ,  lst_resto_to_add = lst_resto_to_add_head) 
         except Exception as e:
             print(f'{e}')
@@ -3125,11 +3125,13 @@ class F_r_a_n_k_y(Tablero):
         """
         ■■■■■■■■■■■■■ BODY ■■■■■■■■■■■■■ """
         try:
-            print(f'{self.char_up_body * (  maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between * self.total_columnas + ancho_columna * self.total_columnas  )}')                 #220  # ________________ LINEA HORIZONTAL     HEAD - BODY        
+            # print(f'{self.char_up_body * (  maximo_franky  + self.pad_x + len(self.char_marco) + self.margen + len(self.char_marco) + self.x_pad + sp_between * self.total_columnas + ancho_columna * self.total_columnas  )}')                 
+            print(f'{self.ESPACIO * self.margen}{self.char_up_body * (  maximo_franky  + self.pad_x + len(self.char_marco) + len(self.char_marco) + self.x_pad + sp_between * self.total_columnas + ancho_columna * self.total_columnas  )}')                 
             
             self.__imprimir_tablero_literal(tablero = self ,  lst_resto_to_add = lst_resto_to_add, fila_from = fila_from, fila_to = fila_to) 
 
-            print(f'{self.char_down_body * ( maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between*self.total_columnas + ancho_columna*self.total_columnas  )}')       
+            # print(f'{self.char_down_body * ( maximo_franky  + self.pad_x + len(self.char_marco) + self.margen + len(self.char_marco) + self.x_pad + sp_between*self.total_columnas + ancho_columna*self.total_columnas  )}')       
+            print(f'{self.ESPACIO * self.margen}{self.char_down_body * ( maximo_franky  + self.pad_x + len(self.char_marco) + len(self.char_marco) + self.x_pad + sp_between*self.total_columnas + ancho_columna*self.total_columnas  )}')       
         
         except Exception as e:
             print(f'{e}')
@@ -3139,7 +3141,8 @@ class F_r_a_n_k_y(Tablero):
         try:
             if self.pie:                
                 self.__imprimir_tablero_literal(tablero = self.pie  , lst_resto_to_add = lst_resto_to_add_pie) 
-                print(f'{self.char_pie * ( maximo_franky  + len_fija_derecha + len_fija_izquierda + sp_between*self.pie.total_columnas + ancho_columna*self.pie.total_columnas   )}')             #220  # ________________ LINEA HORIZONTAL     PIE        
+                # print(f'{self.char_pie * ( maximo_franky  + self.pad_x + len(self.char_marco) + self.margen + len(self.char_marco) + self.x_pad + sp_between*self.pie.total_columnas + ancho_columna*self.pie.total_columnas   )}')             
+                print(f'{self.ESPACIO * self.margen}{self.char_pie * ( maximo_franky  + self.pad_x + len(self.char_marco) + len(self.char_marco) + self.x_pad + sp_between*self.pie.total_columnas + ancho_columna*self.pie.total_columnas   )}')             
         except Exception as e:
             print(f'{e}')
             return None
@@ -3186,8 +3189,8 @@ class F_r_a_n_k_y(Tablero):
         
         # BODY ■■■■■■■■■■■■■
         try:
-            print(f'{self.char_up_body * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')          
-            
+            # print(f'{self.char_up_body * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')          
+            print(f'{self.ESPACIO * self.margen}{self.char_up_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')        
             """ ■■■■ CREAR LISTA DE STR_FORMATO.... CADA FILA CON SU RESTO_TO_ADD """
             lst_str_formato = [ "{:>" + str(self.margen)+"}"            +
                                 "{:>" + str(len(self.char_marco)) + "}" +
@@ -3233,8 +3236,8 @@ class F_r_a_n_k_y(Tablero):
                     print(lst_str_formato[i].format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
             
             # ■■■■
-
-            print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')       
+            # print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')       
+            print(f'{self.ESPACIO * self.margen}{self.char_down_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')        
         except Exception as e:
             print(f'{e}')
             return None
@@ -3283,8 +3286,8 @@ class F_r_a_n_k_y(Tablero):
 
         # ■■■■■■ IMPRIME BODY ■■■■■■        
         try:
-            print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
-            
+            # print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
+            print(f'{self.ESPACIO * self.margen}{self.char_up_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')        
             """ ■■■■ CREAR LISTA DE STR_FORMATO.... CON LOS CHARS A AÑADIR AL FORMATO(MARGEN, PAD_X, X_PAD, CHAR_MARCO Y RESTO) """
             lst_str_formato = [ "{:>" + str(self.margen)+"}"            +
                                 "{:>" + str(len(self.char_marco)) + "}" +
@@ -3349,8 +3352,8 @@ class F_r_a_n_k_y(Tablero):
             print(f'{e}')
             return None
 
-        print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')               
-        
+        # print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')               
+        print(f'{self.ESPACIO * self.margen}{self.char_down_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')        
         # ■■■■■■ IMPRIME PIE ■■■■■■        
         self.__imprimir_pie(maximo_franky = maximo_franky )
 
@@ -3396,8 +3399,8 @@ class F_r_a_n_k_y(Tablero):
         ■■■■■■■■■■■■■ BODY ■■■■■■■■■■■■■ 
         """
         try:
-            print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
-            
+            # print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
+            print(f'{self.ESPACIO * self.margen}{self.char_up_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')        
             """ ■■■■ CREAR LISTA DE STR_FORMATO.... CADA FILA CON SU RESTO_TO_ADD """
             lst_str_formato = [ "{:>" + str(self.margen)+"}"            +
                                 "{:>" + str(len(self.char_marco)) + "}" +
@@ -3456,8 +3459,9 @@ class F_r_a_n_k_y(Tablero):
             print(f'{e}')
             return None
 
-        print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')
-        
+        # print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')
+        print(f'{self.ESPACIO * self.margen}{self.char_down_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')    
+                
         """ 
         ■■■■■■■■■■■■■ PIE ■■■■■■■■■■■■■ """        
         self.__imprimir_pie(maximo_franky = maximo_franky )
@@ -3499,15 +3503,14 @@ class F_r_a_n_k_y(Tablero):
 
         # ██ LIST CON LOS INT  QUE HAY QUE AÑADIR EN CADA FILA .... PARA B3 - LITERAL
         lst_resto_to_add = [ maximo_franky - len_fila for len_fila in lst_longitud_total_x_fila ] 
-
         
         # ■■■■■■■■■■■■■ HEAD ■■■■■■■■■■■■■
         self.__imprimir_head(maximo_franky = maximo_franky )        
         
         # ■■■■■■■■■■■■■ BODY ■■■■■■■■■■■■■ 
         try:
-            print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
-            
+            # print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
+            print(f'{self.ESPACIO * self.margen}{self.char_up_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')    
             # ■■ CREAR LISTA DE STR_FORMATO.... CADA FILA CON SU RESTO_TO_ADD
             lst_str_formato = [ "{:>" + str(self.margen)+"}"            +
                                 "{:>" + str(len(self.char_marco)) + "}" +
@@ -3570,8 +3573,8 @@ class F_r_a_n_k_y(Tablero):
             print(f'{e}')
             return None
 
-        print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')
-        
+        # print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')
+        print(f'{self.ESPACIO * self.margen}{self.char_down_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')    
         # ■■■■■■■■■■■■■ PIE ■■■■■■■■■■■■■        
         self.__imprimir_pie(maximo_franky = maximo_franky )
         
@@ -3622,8 +3625,8 @@ class F_r_a_n_k_y(Tablero):
         
         # ■■■■■■■■■■■■■ BODY ■■■■■■■■■■■■■ 
         try:
-            print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
-            
+            # print(f'{self.char_up_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')            
+            print(f'{self.ESPACIO * self.margen}{self.char_up_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')    
             # ■■ CREAR LISTA DE STR_FORMATO.... CADA FILA CON SU RESTO_TO_ADD
             lst_str_formato = [ "{:>" + str(self.margen)+"}"            +
                                 "{:>" + str(len(self.char_marco)) + "}" +
@@ -3688,8 +3691,8 @@ class F_r_a_n_k_y(Tablero):
             print(f'{e}')
             return None
 
-        print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')
-        
+        # print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')
+        print(f'{self.ESPACIO * self.margen}{self.char_down_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
         # ■■■■■■■■■■■■■ PIE ■■■■■■■■■■■■■        
         self.__imprimir_pie(maximo_franky = maximo_franky )
 
@@ -3800,8 +3803,8 @@ class F_r_a_n_k_y(Tablero):
         
         # BODY ■■■■■■■■■■■■■■■■■■■■■■■■■■
         try:
-            print(f'{self.char_up_body * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')          
-            
+            # print(f'{self.char_up_body * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad  + self.pad_x + len(self.char_marco) )}')          
+            print(f'{self.ESPACIO * self.margen}{self.char_up_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
             """ ■■■■ CREAR LISTA DE STR_FORMATO.... CADA FILA CON SU RESTO_TO_ADD """
             lst_str_formato = [ "{:>" + str(self.margen)+"}"            +
                                 "{:>" + str(len(self.char_marco)) + "}" +
@@ -3855,7 +3858,8 @@ class F_r_a_n_k_y(Tablero):
                     # ■■■■■■ IMPRIME LOS VALORES DE LA FILA  ■■■■■■
                     print(lst_str_formato[i].format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
             # ■■■■
-            print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')       
+            # print(f'{self.char_down_body * ( maximo_franky + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')       
+            print(f'{self.ESPACIO * self.margen}{self.char_down_body * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
         except Exception as e:
             print(f'{e}')
             return None
@@ -3948,7 +3952,8 @@ class F_r_a_n_k_y(Tablero):
         try:
             if self.head:
                 # print(f'{'▀' * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')
-                print(f'{self.char_head * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')
+                # print(f'{self.char_head * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')
+                print(f'{self.ESPACIO * self.margen}{self.char_head * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
                 self.__imprimir_tablero_literal(tablero = self.head ,  lst_resto_to_add = lst_resto_to_add_head) 
         except Exception as e:
             print(f'{e}')
@@ -3967,7 +3972,12 @@ class F_r_a_n_k_y(Tablero):
         try:
             if self.pie:                
                 self.__imprimir_tablero_literal(tablero = self.pie  , lst_resto_to_add = lst_resto_to_add_pie) 
-                print(f'{self.char_pie * ( maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco)  )}')             
+                # if self.margen == 0:
+                #     print(f'{self.char_pie * ( maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
+                # else:
+                #     print(f'{self.ESPACIO * self.margen}{self.char_pie * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
+                print(f'{self.ESPACIO * self.margen}{self.char_pie * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
+
         except Exception as e:
             print(f'{e}')
             return None

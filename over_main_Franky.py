@@ -241,14 +241,15 @@ def print_from_to():
     Sdata.reset_valores_bydef()
     dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
 
-    # F_RANK_Y.style(char_head = '▄' , 
-    #                up_body = '▄', 
-    #                down_body = '▀',                   
-    #                char_pie = '═' ,
-    #                pad_x = 7, 
-    #                x_pad=2
-    #                )
-    
+    F_RANK_Y.style(char_head    = '┬' , 
+                   up_body      = '┬' , 
+                   down_body    = '─' ,                   
+                   char_pie     = '─' ,
+                   char_marco   = '┼' , 
+                   pad_x        = 7   , 
+                   x_pad        = 2
+                   )
+
     # F_RANK_Y.style(estilo="ascii")
     # F_RANK_Y.style(estilo="elegant", char_head='═')
     # F_RANK_Y.style()
