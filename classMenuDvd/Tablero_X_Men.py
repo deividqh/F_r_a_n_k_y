@@ -2678,23 +2678,25 @@ class F_r_a_n_k_y(Tablero):
                     }            
     
     ESTILOS_FRANKY = {
-        "ascii": {              # clasic
+        "default": {              # clasic
             "char_head":    "+" , 
             "up_body":      "-" ,
             "down_body":    "-" ,
             "char_pie":     "+" ,
             'char_marco' :  '|' ,
-            'x_pad' :       2  ,
-            'pad_x' :       5
+            'x_pad' :       2   ,
+            'pad_x' :       5   ,
+            'margen':       0
         },
-        "unicode": {            # algo mas moderno que el clasic
+        "unicode": {                    # algo mas moderno que el clasic
             "char_head":    "═" ,
             "up_body":      "─" ,
             "down_body":    "─" ,
             "char_pie":     "═" ,         
-            'char_marco' :  '░' ,
-            'x_pad' :       2  ,
-            'pad_x' :       5
+            'char_marco' :  '┼' ,
+            'x_pad' :       2   ,
+            'pad_x' :       5   ,
+            'margen':       0
         },
         "doble": {              # doble
             "char_head":    "═" ,
@@ -2702,8 +2704,9 @@ class F_r_a_n_k_y(Tablero):
             "down_body":    "═" ,
             "char_pie":     "═" ,                      
             'char_marco' :  '║' ,
-            'x_pad' :       2  ,
-            'pad_x' :       7
+            'x_pad' :       2   ,
+            'pad_x' :       7   ,
+            'margen':       0
         },
         "vacio": {               # sin nada, compacto
             "char_head":    '' ,
@@ -2711,17 +2714,29 @@ class F_r_a_n_k_y(Tablero):
             "down_body":    '' ,
             "char_pie":     '' ,
             'char_marco' :  '' ,
-            'x_pad' :       1 ,
-            'pad_x' :       3
+            'x_pad' :       1  ,
+            'pad_x' :       3  ,
+            'margen':       0
+        },         
+        "moderno": {               # sin nada, compacto
+            "char_head":    '•' ,
+            "up_body":      '•' , 
+            "down_body":    '─' ,
+            "char_pie":     '─' ,
+            'char_marco' :  '█' ,
+            'x_pad' :       1  ,
+            'pad_x' :       3  ,
+            'margen':       10
         }, 
-        "elegant": {
+        "elegante": {
             "char_head":   "▀"  ,
             "up_body":     "▄"  ,
             "down_body":   "▀"  ,
             "char_pie":   "▄"   ,
             'char_marco':   '▓' ,
             'x_pad' :      3    ,
-            'pad_x' :      10
+            'pad_x' :      10   ,
+            'margen':      10
         },
         "franky": {                 # (byDef)
             "char_head":    "▄" ,       
@@ -2730,7 +2745,8 @@ class F_r_a_n_k_y(Tablero):
             "char_pie":     "▀" ,        
             'char_marco' :  '█' ,        
             'x_pad' :       3   ,       
-            'pad_x' :       10
+            'pad_x' :       10  ,
+            'margen':       0
         }
     }
     def __init__( self, dimension:str= "20x30" , head_datapush = None , pie_datapush = None , margen:int = 0 ,  pad_x:int = 20 , x_pad:int = 2 ):        
@@ -2929,6 +2945,7 @@ class F_r_a_n_k_y(Tablero):
                 self.char_marco     = self.ESTILOS_FRANKY[estilo]["char_marco"]
                 self.x_pad          = int(self.ESTILOS_FRANKY[estilo]["x_pad"])
                 self.pad_x          = int(self.ESTILOS_FRANKY[estilo]["pad_x"])       
+                self.margen          = int(self.ESTILOS_FRANKY[estilo]["margen"])       
         elif estilo == None and len(kwargs) == 0:
                 self.char_head      = self.ESTILOS_FRANKY['franky']["char_head"]
                 self.char_up_body   = self.ESTILOS_FRANKY['franky']["up_body"]
@@ -2937,6 +2954,7 @@ class F_r_a_n_k_y(Tablero):
                 self.char_marco     = self.ESTILOS_FRANKY['franky']["char_marco"]
                 self.x_pad          = self.ESTILOS_FRANKY['franky']["x_pad"]
                 self.pad_x          = self.ESTILOS_FRANKY['franky']["pad_x"]
+                self.margen          = int(self.ESTILOS_FRANKY['franky']["margen"])       
                 return True
         # elif estilo == None and len(kwargs) != 0:           # Aplicar valores de kwargs si fueron proporcionados        ç                        
         
@@ -2947,8 +2965,9 @@ class F_r_a_n_k_y(Tablero):
         self.char_marco     = kwargs.get("char_marco", self.char_marco)
         self.x_pad          = int(kwargs.get("x_pad", self.x_pad))
         self.pad_x          = int(kwargs.get("pad_x", self.pad_x))
+        self.margen         = int(kwargs.get("margen", self.margen))
 
-        self.margen = 10
+        
     
 
     # ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
