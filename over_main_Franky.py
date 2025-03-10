@@ -5,9 +5,9 @@ import os
 
 # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 # El objeto de estas pruebas xxxxxxxxxxxxxxxxxxxxxxxxxx
-# from classMenuDvd.Tablero_X_Men import Rangutan as Rangutan
-from classMenuDvd.Tablero_X_Men import Rango as Rango
-from classMenuDvd.Tablero_X_Men import F_r_a_n_k_y
+# from classMenuDvd.Franky import Rangutan as Rangutan
+from classMenuDvd.Franky import Rango as Rango
+from classMenuDvd.Franky import F_r_a_n_k_y
 
 # mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 # El Menu de todo Esto mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm

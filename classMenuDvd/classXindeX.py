@@ -109,16 +109,16 @@ class MenuDvd():
         # __________________________________
         """ GENERACION DEL DICCIONARIO  """        
         # Itrtr_valor_dicc = tuple(zip(self.lst_item, self.lst_func))            
-        """ >>> 1º ==> Creo una tupla con el par lst_item, lst_func xa formar el self.dicc_menu
+        """ ■■ 1º ==> Creo una tupla con el par lst_item, lst_func xa formar el self.dicc_menu
         """
         # val_dicc_menu={self.lst_numeracion_rltv[i]:valor_dicc  for i, valor_dicc in enumerate(Itrtr_valor_dicc)}                                          
-        """ >>> 2º ==> { 2 : ( 'Sales' , compraProd ) } ==> (2) numeracion ('Sales') titulo-menu (compraProd) funcion sin parentesis
+        """ ■■ 2º ==> { 2 : ( 'Sales' , compraProd ) } ==> (2) numeracion ('Sales') titulo-menu (compraProd) funcion sin parentesis
         """        
         # self.dicc_menu={self.titulo:val_dicc_menu}
 
         self.dicc_menu=dict(zip(self.lst_item, self.lst_func))
         """ 3º ==> D I C C I O N A R I O R E S U L T A D O 
-        >>> {'Titulo Menu':  { : ( 'item_1_menu' , func_item_1 ) } }   ==> Se genera 1 por Menu. 
+        ■■ {'Titulo Menu':  { : ( 'item_1_menu' , func_item_1 ) } }   ==> Se genera 1 por Menu. 
         Es de donde tiene que coger self.Terminator la informacion para ejecutar al funcion."""
         
         # print(self.dicc_menu)
@@ -132,11 +132,11 @@ class MenuDvd():
     # VALIDA LA ESTRUCTURA DE ENTRADA (...llamada desde AddX)
     def valid_unpack(self, lst_items):
         """  
-        >>> Opcion 1:
+        ■■ Opcion 1:
         lst_titulos = ["Tit-1", "Tit-2" , "Tit-3" ]
         lst_FNC    = ["func-1", "func-2" , "func-3" ]
 
-        >>> Opcion 2:
+        ■■ Opcion 2:
         lst_titulos    = [ ('Tit-1',func-1), ('Tit-2', func-2) , ('Tit-3', func-3) ]
         """
         lst_ITM = []
@@ -208,7 +208,7 @@ class MenuDvd():
     # ___________________________
     # STRING DEL CUERPO EN LINEA
     def get_str_Body(self, esNumerado=True):
-        """ >>> Def: Devuelve una cadena de impresion con el menu. un menu con cabecera, cuerpo y pie.
+        """ ■■ Def: Devuelve una cadena de impresion con el menu. un menu con cabecera, cuerpo y pie.
         [esNumerado]: Si quieres un menú numerado o no.
         """
         # if bVertical==True:
@@ -231,7 +231,7 @@ class MenuDvd():
     # ___________________________
     # DEVUELVE UNA FILA DEL MENU
     def get_strRow_Body(self, row, esNumerado=True):
-        """ >>> Def: Devuelve una fila del menu. la que le pases. En formato f'' para poder ser impreso o .format()
+        """ ■■ Def: Devuelve una fila del menu. la que le pases. En formato f'' para poder ser impreso o .format()
         No incluye salir, Opt-0. La numeracion empieza en 1, pero la lista en 0 
         Opt-1-  Casa    Def:Loren ipsum
         """
@@ -252,7 +252,7 @@ class MenuDvd():
     # ____________________
     # El item de una fila
     def get_item_row_body(self, row):
-        """ >>> Def: Devuelve el ITEM de una fila  """
+        """ ■■ Def: Devuelve el ITEM de una fila  """
         fila_menu=f''
         if 0 <= row < len(self.lst_item):
             for i , item_menu in enumerate(self.lst_item):            
@@ -261,7 +261,7 @@ class MenuDvd():
         # ____________________
     # El item de una fila
     def get_numRltv_row_body(self, row):
-        """ >>> Def: Devuelve el ITEM de una fila  """
+        """ ■■ Def: Devuelve el ITEM de una fila  """
         fila_menu=f''
         if 0 <= row < len(self.lst_item):
             for i , numRltv in enumerate(self.lst_numeracion_rltv):            
@@ -270,7 +270,7 @@ class MenuDvd():
     # ____________________________________________
     # DEVUELVE UNA FILA DEL MENU En formato lista
     def get_lst_row_body(self, row, esNumerado=True):
-        """ >>> Def: Devuelve una fila del menu. la que le pases. En formato f'' para poder ser impreso o .format()
+        """ ■■ Def: Devuelve una fila del menu. la que le pases. En formato f'' para poder ser impreso o .format()
         No incluye salir, Opt-0. La numeracion empieza en 1, pero la lista en 0 
         Opt-1-  Casa    Def:Loren ImprSkinpsum
         """
@@ -325,7 +325,7 @@ class MenuDvd():
         La que se Re-dimensiona creciendo o decreciendo para igualarse con listaKeys.
         [valorRelleno]: en caso de que listaKeys>listaToRelong, hay que rellenar con un nuevo valor. en caso de funciones, None(by Def)
         [Ejemplo de uso]:
-        >>> listTOdict_byTcld_ToString.igualarListas(listaKeys=listaKeys, listaToReLong=listaTipos)        
+        ■■ listTOdict_byTcld_ToString.igualarListas(listaKeys=listaKeys, listaToReLong=listaTipos)        
         listaKeys y listaTipos son inmutables, se pasan por referencia y no hay que retornar valor. Aun así se retorna
         """
         if len(listaKeys)==len(listaToReLong):
@@ -426,11 +426,11 @@ class MenuDvd():
     # VALIDA LA ESTRUCTURA DE ENTRADA 
     def valida_estructura(listaTitulos, listaFunc):
         """  
-        >>> Opcion 1:
+        ■■ Opcion 1:
         lst_titulos = ["Tit-1", "Tit-2" , "Tit-3" ]
         lst_func    = ["func-1", "func-2" , "func-3" ]
 
-        >>> Opcion 2:
+        ■■ Opcion 2:
         lst_titulos    = [ ('Tit-1',func-1), ('Tit-2', func-2) , ('Tit-3', func-3) ]
         """
         try:
@@ -532,7 +532,7 @@ class PADRE_IND(MASTER_INDEX):
     PADRE=0
     INDEX=1
 """ 
->>> for tit_dicc, master_index in self.dicc_xgenx.items():
+■■ for tit_dicc, master_index in self.dicc_xgenx.items():
         if master_index[PADRE_IND.PADRE]==master_busca: pass
 """
 from enum import Enum as TYPE_XINDEX
@@ -545,7 +545,7 @@ class TYPEX(TYPE_XINDEX):
 
 class XindeX(MenuDvd):
     """ 
-    >>> Def: Gestiona una lista de menus y sub menus y los muestra por Terminal.
+    ■■ Def: Gestiona una lista de menus y sub menus y los muestra por Terminal.
     instancia: ElMenuXX=XindiceX()
     add:    Añade un menu con dos listas, una de Titulos y otra Opcional de funciones a Exec con cada titulo en 1:1
     cofig:  Configura la Escalera del Indice: Menu|Padre|indice_en_el_padre
@@ -553,32 +553,32 @@ class XindeX(MenuDvd):
     """ 
 
     def __init__(self, esLoop=True):
-        """ >>> Crea un menu Principal y gestiona una lista de menus secundarios que dependen del principal.
+        """ ■■ Crea un menu Principal y gestiona una lista de menus secundarios que dependen del principal.
         [esLoop]: True=circular hasta Salida. | False=Sólo una ejecucion FALTA IMPLEMENTAR
         """        
         self.esLoop = esLoop    
-        """ >>> Define si se sale por <<< o nos vale sólo para una ejecución...tb para definir mas adelante una última vuelta. 
+        """ ■■ Define si se sale por <<< o nos vale sólo para una ejecución...tb para definir mas adelante una última vuelta. 
         """
         self.pasos=0
-        """ >>> Para las funciones recursivas Mystyca. Define las veces que se llama a la recursividad."""
+        """ ■■ Para las funciones recursivas Mystyca. Define las veces que se llama a la recursividad."""
 
         self.lst_menuXX=[]
-        """ >>> Lista de objetos MenuDvd que mantiene un lst_item,  dicc_menu(num_n:[strMenu_n, func_n])  """
+        """ ■■ Lista de objetos MenuDvd que mantiene un lst_item,  dicc_menu(num_n:[strMenu_n, func_n])  """
 
         self.lst_titulosXX=[]
-        """ >>> Lista de titulos de menu introducidos. Me permite validar rapido  """
+        """ ■■ Lista de titulos de menu introducidos. Me permite validar rapido  """
 
         self.lst_keys=[]
-        """ >>> Lista de items de menu introducidos. Me permite validar rapido  """
+        """ ■■ Lista de items de menu introducidos. Me permite validar rapido  """
 
         self.dicc_xgenx={}
-        """ >>> diccionario que mantiene la genealogía de los menus. titulo:[master, index_en_master] ,  """
+        """ ■■ diccionario que mantiene la genealogía de los menus. titulo:[master, index_en_master] ,  """
 
         self.lst_item_func=[]
-        """ >>> diccionario que mantiene la genealogía de los menus. titulo:[master, index_en_master] ,  """
+        """ ■■ diccionario que mantiene la genealogía de los menus. titulo:[master, index_en_master] ,  """
 
         self.lst_Lst_Valid_Opt=[]
-        """ >>> Listado de la pareja (item_en_mystica, respuesta valida). Se tiene que pasar a Xavier_get_USUARIO()
+        """ ■■ Listado de la pareja (item_en_mystica, respuesta valida). Se tiene que pasar a Xavier_get_USUARIO()
         Modificada por tipo_xindex(Char o Num)"""
 
         self.lst_skin=[]
@@ -617,66 +617,10 @@ class XindeX(MenuDvd):
         # print(f'Load Menu {titulo} Ok ;)')
         return new_menu
     
-    # xxxxxxxxxxxxxxxxxxxxxxxxx
-    # 1-AÑADE UN MENU AL GESTOR .... en forma (item_menu, funcion) (Crea un MenuDvd) (y si metes padre e ipadre se configura la genetica)
-    def addX(self, titulo, lst_items=None, fraseHead='', padre=False, ipadre=None):             
-        """ 
-        [titulo]: Es el identificador del menu y sirve para la genetica.
-        [lst_items]: (str, func) -> str es una cadena que será el texto en el menu. func puede ser None o el nombre de una funcion sin los parentesis.
-        """
-        # Desempaquetado:
-        lst_itemX, lst_funcX = self.valid_unpack(lst_items=lst_items)
-        if not lst_itemX and not lst_funcX:
-            print(f'Error:: Estructura NO Valida: {lst_items} ')
-            print(f'.... Recuerda: (item) Tiene que ser un String y de momento sin repetidos y (funcion) se escribe sin los parentesis y None es un valor Válido ')                
-            return None
-        """  """
-        if titulo in self.lst_titulosXX: 
-            return False
-        try:
-            new_menu=MenuDvd(titulo=titulo, lst_item=lst_itemX, lst_func=lst_funcX, fraseHead=fraseHead)
-            """ >>> Se crea un objeto MenuDvd """
-            # print(new_menu)
-        except Exception as e:
-            print(e)
-            return None
-        # ____________________________________________________________
-        # Añade a la lista de titulos y a la lista de menus de XindeX
-        self.lst_titulosXX.append(titulo)
-        self.lst_menuXX.append(new_menu)
-        print(f'Load Menu {titulo} Ok ;)', end=' | ')
-
-        # ________________________________________________________________
-        # >>> Code de: [padre] e [i_padre] como OPCIONALES
-        # .... Sirve para llamar a config desde la addX !!!!!! Todo en 1.
-        if padre==False:
-            """ No introduce padre, no hago nada, salgo por donde vine """
-            pass
-        elif padre==None:
-            if ipadre==None:
-                """ es el Master"""
-                self.config(titulo=titulo, suPadre=None, indexInPadre=None)
-        elif isinstance(padre, str): 
-            if padre not in self.lst_titulosXX: 
-                """ No encontrado """
-                pass
-            else:
-                """ Encontrado """
-                if ipadre == None:
-                    """ No Entra indice """
-                    pass
-                else:
-                    """ Entra indice(num / str) """
-                    self.config(titulo=titulo, suPadre=padre, indexInPadre=ipadre)
-        # ______________
-        # Retorno:
-        return new_menu
-
-
     # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     # 2-CONFIGURA LA RELACION PADRE HIJO(INDICE) DEL MENU         (dicc_xgenx)
     def config(self, titulo, suPadre=None, indexInPadre=None): 
-        """ >>> Configura la relacion de los menus. 
+        """ ■■ Configura la relacion de los menus. 
         Maneja el dicc_xgenx que es el que gestiona la genealogía.
         """
         if not titulo in self.lst_titulosXX:   return None
@@ -719,10 +663,68 @@ class XindeX(MenuDvd):
             """ Error No posible, pero lo dejo por legible.....o no ;) """        
         # else:
         #     return None
+
+    # █████████████████████████████████████████████████████████████████████████████████
+    # -AÑADE UN MENU AL GESTOR Y LO CONFIGURA.... ES ADD Y CONFIG EN LA MISMA FUNCION.
+    # en forma (item_menu, funcion) (Crea un MenuDvd) (y si metes padre e ipadre se configura la genetica)
+    def addX(self, titulo, lst_items=None, fraseHead='', padre=False, ipadre=None):             
+        """ 
+        [titulo]: Es el identificador del menu y sirve para la genetica.
+        [lst_items]: (str, func) -> str es una cadena que será el texto en el menu. func puede ser None o el nombre de una funcion sin los parentesis.
+        """
+        # Desempaquetado:
+        lst_itemX, lst_funcX = self.valid_unpack(lst_items=lst_items)
+        if not lst_itemX and not lst_funcX:
+            print(f'Error:: Estructura NO Valida: {lst_items} ')
+            print(f'.... Recuerda: (item) Tiene que ser un String y de momento sin repetidos y (funcion) se escribe sin los parentesis y None es un valor Válido ')                
+            return None
+        """  """
+        if titulo in self.lst_titulosXX: 
+            return False
+        try:
+            new_menu=MenuDvd(titulo=titulo, lst_item=lst_itemX, lst_func=lst_funcX, fraseHead=fraseHead)
+            """ ■■ Se crea un objeto MenuDvd """
+            # print(new_menu)
+        except Exception as e:
+            print(e)
+            return None
+        # ____________________________________________________________
+        # Añade a la lista de titulos y a la lista de menus de XindeX
+        self.lst_titulosXX.append(titulo)
+        self.lst_menuXX.append(new_menu)
+        print(f'Load Menu {titulo} Ok ;)', end=' | ')
+
+        # ________________________________________________________________
+        # ■■ Code de: [padre] e [i_padre] como OPCIONALES
+        # .... Sirve para llamar a config desde la addX !!!!!! Todo en 1.
+        if padre==False:
+            """ No introduce padre, no hago nada, salgo por donde vine """
+            pass
+        elif padre==None:
+            if ipadre==None:
+                """ es el Master"""
+                self.config(titulo=titulo, suPadre=None, indexInPadre=None)
+        elif isinstance(padre, str): 
+            if padre not in self.lst_titulosXX: 
+                """ No encontrado """
+                pass
+            else:
+                """ Encontrado """
+                if ipadre == None:
+                    """ No Entra indice """
+                    pass
+                else:
+                    """ Entra indice(num / str) """
+                    self.config(titulo=titulo, suPadre=padre, indexInPadre=ipadre)
+        # ______________
+        # Retorno:
+        return new_menu
+
+    
     # _______________________________________________       
     # RETORNA UN OBJ MENUDVD POR MEDIO DE SU TITULO             (obtiene el MenuDvd )
     def get_menudvd(self, titulo):
-        """ >>> Retorna un objeto MenuDvd x su str titulo. """
+        """ ■■ Retorna un objeto MenuDvd x su str titulo. """
         if titulo in self.lst_titulosXX:
             for menu in self.lst_menuXX:
                 if str(menu.titulo) == str(titulo):
@@ -730,7 +732,7 @@ class XindeX(MenuDvd):
     # _________________
     # BUSCA INDEX FREE.                                         (Busca un indice libre)
     def busca_index_free(self, titulo_key,  master_buscado ):
-        """ >>> Busca en el diccionario de configuracion << self.dicc_xgenx >> , un index libre(el siguiente). 
+        """ ■■ Busca en el diccionario de configuracion << self.dicc_xgenx >> , un index libre(el siguiente). 
         Retorna: None si Error | indice para insertar si todo OK """
         lst_indexes=[]
 
@@ -752,11 +754,11 @@ class XindeX(MenuDvd):
         else:
             return 1    #Todos los menus empiezan las opciones en 1 y el 0 es Salir.
     
-    # 3-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-    # MUESTRA UN MENU.....................  LLAMADA EXTERNA   (Imprime el menu con subMenus - Toma Control - Ejecuta Funciones)
+    # ███████████████████████████████████████████████████████████████████████████████
+    # MUESTRA UN XINDEX.  (Imprime el menu con subMenus - Toma Control - Ejecuta Funciones)
     def Mystyca(self, titulo, configurado=False, execFunc=True, tipo_marcador=0, execAll=True, Loop=True, padX=30):
         """ 
-        >>> [titulo]      = Id del Menu Añadido/Configurado/Mostrados sus Items.
+        ■■ [titulo]      = Id del Menu Añadido/Configurado/Mostrados sus Items.
         [execFunc]    = True  ::: Cuando sale de aquí ya se ha ejecutado la funcion del menu.....lleve donde lleve, pero tiene que estar  
                         False ::: Se retorna a main la respuesta.
         [configurado]  = True  ::: Con La configuracion previa | False ::: Muestra Menu Simple Numerico.
@@ -782,11 +784,11 @@ class XindeX(MenuDvd):
         # if configurado == True and self.get_lst_dict_hijosX(titulo=menu_dvd.titulo):        #  PRINT SUB-MENUS 
         if configurado == True:        #  PRINT SUB-MENUS 
             self.lst_keys    = self.Mystyca_Keys(menu_dvd = menu_dvd)
-            """ >>> listado de los items que aparecen en el menu. en orden.  """          
+            """ ■■ listado de los items que aparecen en el menu. en orden.  """          
 
             pass            
             lst_skin = self.Mystyca_Skin(menu_dvd=menu_dvd)
-            """ >>> GENERA LA  M A T R I Z   D E   I M P R E S I O N   
+            """ ■■ GENERA LA  M A T R I Z   D E   I M P R E S I O N   
             """
             if not lst_skin: return None               
             if lst_skin != self.lst_skin: self.lst_skin = lst_skin
@@ -794,25 +796,25 @@ class XindeX(MenuDvd):
 
             # """ IIIIIIIIIIIIIIIIIIIIIIII - RCRSV - datos - IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
             self.lst__men_itm_lev_ape_name_padr_ipadr = self.mystyca_ScannerXgenX(menu_dvd=menu_dvd)            
-            """ >>> IIIIIIIIIIIIIIIIIIIIIIIIII - CONFIGURACION DE MySTyCA - IIIIIIIIIIIIIIIIIIIIIIII
+            """ ■■ IIIIIIIIIIIIIIIIIIIIIIIIII - CONFIGURACION DE MySTyCA - IIIIIIIIIIIIIIIIIIIIIIII
             """  
             # _______________________________________________
             self.lst_item_func = self.get_lst_item_funcion()
-            """ >>> lista de diccionarios str_item:func_funcion (la funcion se asigna en el main.)"""
+            """ ■■ lista de diccionarios str_item:func_funcion (la funcion se asigna en el main.)"""
 
             """ ............. Imprime la lista...... solo en pruebas...... Borrar """
             # self.print_lst_List(lst_skin=self.lst__men_itm_lev_ape_name_padr_ipadr, numSP=12 , titulo = '\nMystyca  T r e e - X G e n X', lst_titulos=['TIT-MENU','ITEM','LEVEL','APELL','NOMB-REL', 'Padre', 'ind-Padre'] )
 
             # ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc            
             self.create_INDICEX(lst__men_itm_lev_ape_name_padr_ipadr=self.lst__men_itm_lev_ape_name_padr_ipadr  )
-            """ >>> Crea los diferentes TIPOS DE INDICE: Alfabético, Numérico(by Def), Mixto.... Se pueden crear mas tipos. 
+            """ ■■ Crea los diferentes TIPOS DE INDICE: Alfabético, Numérico(by Def), Mixto.... Se pueden crear mas tipos. 
             Son las listas generales de todos los tipos de indices. Se almacenan en: self.lst_opt_tipo_NUMERIC | 
                                                                                      self.lst_opt_tipo_ALF_MAX | 
                                                                                      self.lst_opt_tipo_ALF_MIN | 
                                                                                      self.lst_opt_tipo_MIXTO   """
 
             self.lst_Lst_Valid_Opt = self.set_tipos_indice_validos(tipo_marcador)
-            """ >>> LISTA DE List de Str(Matriz) de las OPCIONES VALIDAS 
+            """ ■■ LISTA DE List de Str(Matriz) de las OPCIONES VALIDAS 
                 ...Esta lista hay que pasarla a  self.Xavier_get_USUARIO() para las respuestas OK
                 Es Lo que el usuario puede aceptar como entrada: pej ( a.1 , 1.1 , A.1 )
                 -Tb la lista de las opciones validas se la asigno a lst_skin con self.set_lst_columna_skin()  para la IMPR
@@ -820,10 +822,10 @@ class XindeX(MenuDvd):
             """            
             if not self.lst_Lst_Valid_Opt: return None
             lst_Str_Valid_Opt = [('.').join(lst_V) for lst_V in self.lst_Lst_Valid_Opt]
-            """ >>> L I S T A   DE  las  O P C I O N E S   V A L I D A S  en formato Texto para lst_skin """
+            """ ■■ L I S T A   DE  las  O P C I O N E S   V A L I D A S  en formato Texto para lst_skin """
 
             lst_Str_Valid_Opt_REMAT = [cadena+'.' for cadena in lst_Str_Valid_Opt]
-            """ >>> El remate del punto final.... es sólo estética, superficialidad....pero tan necesaria. """
+            """ ■■ El remate del punto final.... es sólo estética, superficialidad....pero tan necesaria. """
 
             """ ???????????????????????????????????????????????????????????????????????????????????????????
             # PRUEBA..... CAMBIO UN SOLO VALOR EN LA MATRIZ.............. BORRAR.......DE AQUI A TABLERO
@@ -832,7 +834,7 @@ class XindeX(MenuDvd):
             
             # AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
             # ASIGNA VALORES A LAS COLUMNAS:....
-            """ >>> La impresion trabaja linea a linea, al trabajar con lista de lista de str, puedo trabajar como matriz y alterar las columnas antes de ser impreso todo como lineas. """
+            """ ■■ La impresion trabaja linea a linea, al trabajar con lista de lista de str, puedo trabajar como matriz y alterar las columnas antes de ser impreso todo como lineas. """
             self.lst_INICIO = [f'{'█'}{' '*1}' for i in range(len(lst_Str_Valid_Opt_REMAT))]
             self.lst_2SP = [f'{' '*1}' for i in range(len(lst_Str_Valid_Opt_REMAT))]
             self.lst_LEVEL = [f'{int(row[2])*'    '}' for row in self.lst__men_itm_lev_ape_name_padr_ipadr]
@@ -873,16 +875,16 @@ class XindeX(MenuDvd):
             
             # Crear una nueva lista formateada para impresión
             self.lst_Impresion = [formato_fila.format(line, '█') for line in lst_Mystyca_Transformacion]
-            """ >>> Aquí es donde se formatea cada LINEA de Mystyca  con un caracter que será el muro final de cada linea 
+            """ ■■ Aquí es donde se formatea cada LINEA de Mystyca  con un caracter que será el muro final de cada linea 
             Esto lo hago así por estética, para crear un marco al menú. la LOGICA de Mystica realmente termina enn lst_Mystica_Swap"""
             if not self.lst_Impresion: 
                 print("Error en Mystyca")
                 return None
-            # DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
             
-            """ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV """
+            
+            """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
             self.ver_mystyca_transformacion(menu_dvd=menu_dvd)
-            # VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
             
             """ 
             1 SOLA RESPUESTA Y VUELVES: lo gestiona el main( .... cualquier llamada ) 
@@ -905,9 +907,9 @@ class XindeX(MenuDvd):
             else:
                 """ SALES POR <<< """
                 while(True):
-                    """ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU """
+                    """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
                     respuesta, pre_respuesta = self.Xavier_get_USUARIO( menu_dvd=menu_dvd, lst_Valid=self.lst_Lst_Valid_Opt, max_length=max_length, execAll=execAll , mystica_skin_str=lst_mystyca_skin_result)   
-                    # UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+                    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
                     if respuesta == None and pre_respuesta==None:       
                         """ SALIR """
                         return                  # Sale por Main(....por donde es llamada)
@@ -915,15 +917,12 @@ class XindeX(MenuDvd):
                         print(f'   [{respuesta}] :) {self.lst__men_itm_lev_ape_name_padr_ipadr[int(respuesta)][1]} ', end='| -> ')
                         titulo_menu = self.lst__men_itm_lev_ape_name_padr_ipadr[int(respuesta)][0]
                         item_menu   = self.lst__men_itm_lev_ape_name_padr_ipadr[int(respuesta)][1]
-                        """ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT """
+                        """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
                         self.Terminator( titulo_menu=titulo_menu, item=item_menu, pre_respuesta=pre_respuesta, respuesta=respuesta, execFunc=execFunc)    
-                        # TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-
-        # elif configurado == True and not self.get_lst_dict_hijosX(titulo=menu_dvd.titulo):
-        #     """ >>> Configurado pero sin hijos.... tambien se muestra """
-        #     self.Mystyca_withOut(menu_dvd=menu_dvd, execFunc=execFunc)
+                        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        
         elif configurado == False:            
-            """ >>> Sin Configurar: ......Muestra el menu del tiron """            
+            """ ■■ Sin Configurar: ......Muestra el menu del tiron """            
             self.Mystyca_withOut(menu_dvd=menu_dvd, execFunc=execFunc)
         pass
     
@@ -1170,7 +1169,7 @@ class XindeX(MenuDvd):
         menu_dvd.fraseHead = aux    # Le devolvemos su valor.
     # _______________________________
     def get_lst_item_funcion(self):
-        """ >>> Devuelve una lista de diccionarios item_menu(str):funcion(func) """
+        """ ■■ Devuelve una lista de diccionarios item_menu(str):funcion(func) """
         if not self.lst__men_itm_lev_ape_name_padr_ipadr: return None  
         lst_dicc_itmfunc=[]      
         for i, fila in enumerate(self.lst__men_itm_lev_ape_name_padr_ipadr):
@@ -1210,7 +1209,7 @@ class XindeX(MenuDvd):
     # SE EJECUTA Mystyca SIN CONFIGURACION.... MENU DE 1 NIVEL.
     # ==============================================================================
     def Mystyca_withOut(self, menu_dvd, execFunc):
-        """ >>> Se ejecuta solo una vez. Puede ejecutar o retornar respuesta.
+        """ ■■ Se ejecuta solo una vez. Puede ejecutar o retornar respuesta.
             es mision del programador recoger respuesta y tratarla. Son menus rápidos. """
 
         print(menu_dvd.F_r_a_n_k_Y(bSombrero=True, bCabeza=True, bCuello=True, esNumerado=True))
@@ -1244,7 +1243,7 @@ class XindeX(MenuDvd):
     # ((((((((((((((((((((((((((((((((((((()))))))))))))))))))))))))))))))))))))
     # El Profesor Xavier lee la mente del Usuario y le saca un Dato por Teclado
     def Xavier_get_USUARIO(self, menu_dvd, lst_Valid, max_length, execAll=None, mystica_skin_str=None):
-        """ >>> Def: Pide Un dato al Usuario y valida que da una respuesta valida con respecto a la geneticaX
+        """ ■■ Def: Pide Un dato al Usuario y valida que da una respuesta valida con respecto a la geneticaX
         [menu_dvd] : el objeto MenuDvd (principal) sobre el que se trabaja. el punto de partida del analisis... Menu1
         [lst_Valid] : lista con las respuestas validas generadas en self.create_INDICEX()
         [max_length] : la longitud maxima de lst_skin en str.
@@ -1255,7 +1254,7 @@ class XindeX(MenuDvd):
         """
         pass
         """ 
-        >>> LISTA DE LOS   P A D R E S   DEL MENU (  R C R S V  ) ....Usado para saber si tiene exec o son directorio."""
+        ■■ LISTA DE LOS   P A D R E S   DEL MENU (  R C R S V  ) ....Usado para saber si tiene exec o son directorio."""
         lst_padres  = self.Mystyca_lst_padres(menu_dvd=menu_dvd)        
         lst_hijos   = [ hijo for hijo in self.lst_keys if hijo not in lst_padres]
         # print(lst_padres)
@@ -1354,7 +1353,7 @@ class XindeX(MenuDvd):
                                 # return i
                                 elect, item_menu = self.separar_cadena(str(mystica_skin_str[i]).strip())
                                  # ╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦╦
-                                """ >>> MODO DE OPCION VALIDA( execAll = True | False =  solo HIJOS exec  """                                 
+                                """ ■■ MODO DE OPCION VALIDA( execAll = True | False =  solo HIJOS exec  """                                 
                                 if execAll == None: 
                                     execAll = True
                                 if isinstance(execAll, bool):
@@ -1425,10 +1424,10 @@ class XindeX(MenuDvd):
         dicc_may =  {idx:letra for idx, letra in enumerate(string.ascii_uppercase)}        
         # ________________
         lst_name = [ ( int(lst_a[NAME]) + 1 ) for lst_a in self.lst__men_itm_lev_ape_name_padr_ipadr ]
-        """ >>> Lista de los nombres relativos de cada Item + 1 """
+        """ ■■ Lista de los nombres relativos de cada Item + 1 """
         # ________________
         lst_split_apellido = [ str(lst_a[3]).split(sep='.')  for lst_a in self.lst__men_itm_lev_ape_name_padr_ipadr ]
-        """ >>> Lista de apellidos en forma de lista. """
+        """ ■■ Lista de apellidos en forma de lista. """
         # ..... del split sale con una dimensión de más(la del '.') y así lo ajusto a su dimension:
         for lst_apellido in lst_split_apellido:
             lst_apellido.pop()
@@ -1578,7 +1577,7 @@ class XindeX(MenuDvd):
         [respuesta]:(int): es el indice en cualquier lista de items(): lst_keys(), lst_item_func.... 1, 0, 12, 5
         [item]: (str): El nombre del Elemento del menu
         [execFunc]: (bool): True = ejecuta funcion | False = Devuelve respuesta
-        [pre_respuesta]: (str): No se usa pero se pasa por parametro. es para que la vida sea mas sencilla. Si quieres usar un prefijo (>> , >>>) en este caso, para registrar las acciones del menu(a1, a, b11)
+        [pre_respuesta]: (str): No se usa pero se pasa por parametro. es para que la vida sea mas sencilla. Si quieres usar un prefijo (>> , ■■) en este caso, para registrar las acciones del menu(a1, a, b11)
         """
         """
         SALIR """
@@ -1613,7 +1612,7 @@ class XindeX(MenuDvd):
     # _____________________________________________________
     # DEVUELVE UN LIST DE HIJOS COMPROBANDO EN DICC_XGENX
     def get_lst_dict_hijosX(self, titulo):
-        """ >>> LISTA CON MIS HIJOS DE PRIMERA GENERACION. Recorre el dicc_xgenx y recoge 
+        """ ■■ LISTA CON MIS HIJOS DE PRIMERA GENERACION. Recorre el dicc_xgenx y recoge 
         [Retorno]: una lista de diccionarios con los datos sobre mis hijos en dicc_xgenx :
         (key):'titulo' (value):'titulo1'
         (key):'menuDvd' (value):(MenuDvd)menudvd_hijo
@@ -1656,15 +1655,15 @@ class XindeX(MenuDvd):
         """ CONFIGURACION APLICADA? """
         if configurado == True and self.get_lst_dict_hijosX(titulo=menu_dvd.titulo):        #  PRINT SUB-MENUS 
             
-            """ >>> GENERA LA  M A T R I Z   D E   I M P R E S I O N   """
+            """ ■■ GENERA LA  M A T R I Z   D E   I M P R E S I O N   """
             lst_skin = self.Mystyca_Skin(menu_dvd=menu_dvd)
             if not lst_skin: return None
             
-            """ >>> IIIIIIIIIIIIIIIIIIIIIIIIII - CONFIGURACION GENETICA DE MySTyCA - IIIIIIIIIIIIIIIIIIIIIIII"""
+            """ ■■ IIIIIIIIIIIIIIIIIIIIIIIIII - CONFIGURACION GENETICA DE MySTyCA - IIIIIIIIIIIIIIIIIIIIIIII"""
             lst__men_itm_lev_ape_name_padr_ipadr = self.mystyca_ScannerXgenX(menu_dvd=menu_dvd)
 
             lst_level = [fila[2] for fila in lst__men_itm_lev_ape_name_padr_ipadr]
-            """ >>> Lista de indentacion """
+            """ ■■ Lista de indentacion """
 
             """ CREACION DE LOS INDICES QUE SE PUEDEN MOSTRAR """
             (self.lst_opt_tipo_NUMERIC, 
@@ -1672,23 +1671,23 @@ class XindeX(MenuDvd):
             self.lst_opt_tipo_ALF_MIN, 
             self.lst_opt_tipo_MIXTO) = self.create_INDICEX(lst__men_itm_lev_ape_name_padr_ipadr=lst__men_itm_lev_ape_name_padr_ipadr  )
             
-            """ >>> L I S T A   DE  las  O P C I O N E S   V A L I D A S  en formato Texto para lst_skin """
+            """ ■■ L I S T A   DE  las  O P C I O N E S   V A L I D A S  en formato Texto para lst_skin """
             lst_Lst_Valid_Opt = self.set_tipos_indice_validos(tipo_marcador)            
             if not lst_Lst_Valid_Opt: return None
             lst_Str_Valid_Opt = [('.').join(lst_V) for lst_V in lst_Lst_Valid_Opt]
             pass          
-            """ >>> El Remate del Punto Final.... es sólo Estética, superficialidad....pero tan necesaria en su justa medida :) """
+            """ ■■ El Remate del Punto Final.... es sólo Estética, superficialidad....pero tan necesaria en su justa medida :) """
             lst_Str_Valid_Opt_REMAT = [cadena+'.' for cadena in lst_Str_Valid_Opt]
             pass          
             self.set_lst_columna_skin(menu_dvd=menu_dvd, lst_skin=lst_skin, columna=2, lst_newValues=lst_Str_Valid_Opt_REMAT)            
             lst_mystyca_skin_result = [''.join(mystyca_fila) for mystyca_fila in lst_skin]
-            """ >>> Lista de str que contiene: ALF + ' ' + Item_menu """
+            """ ■■ Lista de str que contiene: ALF + ' ' + Item_menu """
             pass
             # rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
             return lst_level , lst_mystyca_skin_result
 
         elif configurado == False:            
-            """ >>> MUESTRA UN MENU DEL TIRON """            
+            """ ■■ MUESTRA UN MENU DEL TIRON """            
             self.Mystyca_withOut(menu_dvd=menu_dvd, execFunc=execFunc)
         pass
 
@@ -1757,7 +1756,7 @@ import time
 from functools import partial    
 # ============================================================================================
 class Over_Main(XindeX):
-    """ AMPLIA XindeX Añadiendo la ejecución en hilos separados.... >>> interactivo(tkinter) , 
+    """ AMPLIA XindeX Añadiendo la ejecución en hilos separados.... ■■ interactivo(tkinter) , 
                                                                     >> segundo plano demonio(flask) """
     def __init__(self):        
         super().__init__()
@@ -1781,9 +1780,9 @@ class Over_Main(XindeX):
                     print(f"Error en Terminator Over_Main: titulo_menu: {titulo_menu} -item: {item} -respuesta: {respuesta} -execFunc: {execFunc}, -pre_respuesta: {pre_respuesta} \n{e}")
             
     # ______________________________________
-    """ >>> """
+    """ ■■ """
     def ejecutar_interactivo(self, titulo_menu, item, respuesta, execFunc):
-        """ >>> Logica Interactiva: Tkinter por ejemplo (demon=False)  """
+        """ ■■ Logica Interactiva: Tkinter por ejemplo (demon=False)  """
         print(f"Interacción activa con {respuesta}...")
         """ 
         CONFIGURO EL HILO LO GUARDO Y LO LANZO """
@@ -1796,7 +1795,7 @@ class Over_Main(XindeX):
     # ______________________________________
     """ >> """
     def ejecutar_background(self, titulo_menu, item, respuesta, execFunc):
-        """ >>> servidor Flask por ejemplo (demon=True) 
+        """ ■■ servidor Flask por ejemplo (demon=True) 
         """
         
         print(f"Tarea en segundo plano: item: {item} - index: '{respuesta}' ...... ejecutada.")

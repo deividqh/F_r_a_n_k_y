@@ -2726,17 +2726,17 @@ class F_r_a_n_k_y(Tablero):
             'char_marco' :  '█' ,
             'x_pad' :       1  ,
             'pad_x' :       3  ,
-            'margen':       10
+            'margen':       10          # flotante
         }, 
         "elegante": {
-            "char_head":   "▀"  ,
-            "up_body":     "▄"  ,
-            "down_body":   "▀"  ,
-            "char_pie":   "▄"   ,
-            'char_marco':   '▓' ,
-            'x_pad' :      3    ,
-            'pad_x' :      10   ,
-            'margen':      10
+            "char_head":   "▀"  ,       # primer marco arriba del head.
+            "up_body":     "▄"  ,       # char marco de arriba del body.
+            "down_body":   "▀"  ,       # char marco de abajo del body.
+            "char_pie":   "▄"   ,       # char marco de abajo del pie.
+            'char_marco':   '▓' ,       # char marco de los laterales.
+            'x_pad' :      3    ,       # pad izquierdo.
+            'pad_x' :      10   ,       # pad derecho.
+            'margen':      5            # flotante.
         },
         "franky": {                 # (byDef)
             "char_head":    "▄" ,       
@@ -2967,8 +2967,6 @@ class F_r_a_n_k_y(Tablero):
         self.pad_x          = int(kwargs.get("pad_x", self.pad_x))
         self.margen         = int(kwargs.get("margen", self.margen))
 
-        
-    
 
     # ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
     # IMPRIMIR █████████████████████████████████████████████████████████████████████████████████████████████████████████████
@@ -3102,8 +3100,8 @@ class F_r_a_n_k_y(Tablero):
                                         fila_from=fila_from, 
                                         fila_to=fila_to)    
     
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # LITERAL  ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ancho = 0
+    # LITERAL  ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ sp_between = 0
     def imprimir_literal(self, fila_from:int=0, fila_to:int=None):
         
         sp_between=0
@@ -3166,8 +3164,8 @@ class F_r_a_n_k_y(Tablero):
             print(f'{e}')
             return None
     
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # MOSAICO ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ancho = 0
+    # MOSAICO ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ sp_between = y        
     def imprimir_mosaico(self, sp_between:int=0, ancho_columna:int = 0, lista:list = None, fila_from:int=0, fila_to:int=None):
         """ CALCULOS PARA SACAR EL RESTO TENIENDO EN CUENTA QUE HAY SP_BETWEEN:
         """        
@@ -3264,17 +3262,15 @@ class F_r_a_n_k_y(Tablero):
         # PIE ■■■■■■■■■■■■■        
         self.__imprimir_pie(maximo_franky = maximo_franky )
     
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # FIXED ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ancho = x
+    # FIXED ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ sp_between = 0/y        
     def imprimir_fixed(self, sp_between:int, ancho_columna:int, lista:list = None, fila_from:int=0, fila_to:int=None):
         """ IMPRIME COn UN ANCHO DE COLUMNA FIJO y SP_BETWEEN = 0 ó n (INT):
-        Tiene que ser calculado el ancho de columna y su sp_betw hasta la ultima columna usada... A partir de ahí, Literal==> '{:>0}{:>0} en celda.valor y sp_between'.
-        Corta el contenido en la celda al ancho establecido... es responsabilidad del usuario.
-
+            Tiene que ser calculado el ancho de columna y su sp_betw hasta la ultima columna usada... A partir de ahí, Literal==> '{:>0}{:>0} en celda.valor y sp_between'.
+            Corta el contenido en la celda al ancho establecido... es responsabilidad del usuario.
         [sp_between](int): el espacio entre columnas
         [ancho_columna](int): el ancho de la columna
         """                
-
         str_formato = self.get_str_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
         if not str_formato:
             print("Error Imprimir::: Error al formar str_formato ::: __imprimir_tablero_mosaico() ")
@@ -3298,7 +3294,6 @@ class F_r_a_n_k_y(Tablero):
 
         # ████ LIST CON LOS INT  QUE HAY QUE AÑADIR EN CADA FILA .... PARA B3 - LITERAL
         lst_resto_to_add = [ maximo_franky - len_fila for len_fila in lst_longitud_total_x_fila ] 
-
 
         # ■■■■■■■■■■■■■■■■■■ IMPRIME HEAD ■■■■■■        
         self.__imprimir_head(maximo_franky = maximo_franky )
@@ -3376,8 +3371,8 @@ class F_r_a_n_k_y(Tablero):
         # ■■■■■■ IMPRIME PIE ■■■■■■        
         self.__imprimir_pie(maximo_franky = maximo_franky )
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # MAX ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ancho = max
+    # MAX ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ sp_between = 0/y        
     def imprimir_max_columna(self, sp_between:int=0, ancho_columna:int=0, lista:list=None, fila_from:int=0, fila_to:int=None):
         """ EN MAX-COLUMNAS, ANCHO_COLUMNA Y LISTA NO HARÍAN FALTA. 
         """
@@ -3485,8 +3480,8 @@ class F_r_a_n_k_y(Tablero):
         ■■■■■■■■■■■■■ PIE ■■■■■■■■■■■■■ """        
         self.__imprimir_pie(maximo_franky = maximo_franky )
     
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # LISTA + FIXED ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ancho = x     + LIST
+    # LISTA + FIXED ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ sp_between = 0/y
     def imprimir_lista_fixed(self, sp_between:int, ancho_columna:int, lista:list = None, fila_from:int=0, fila_to:int=None):
         if lista == None or not isinstance (lista, list):
             print("Error Imprimir::: Error en la lista ::: imprimir_list_max() ::: envío a MAX_COLUMNA")
@@ -3597,8 +3592,8 @@ class F_r_a_n_k_y(Tablero):
         # ■■■■■■■■■■■■■ PIE ■■■■■■■■■■■■■        
         self.__imprimir_pie(maximo_franky = maximo_franky )
         
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # LISTA + MAX-COLUMNA ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ancho = max   + LIST
+    # LISTA + MAX-COLUMNA ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ sp_between = 0/y
     def imprimir_lista_max_columna(self, sp_between:int, ancho_columna:int, lista:list = None, fila_from:int=0, fila_to:int=None):
         if lista == None or not isinstance (lista, list):
             print("Error Imprimir::: Error en la lista ::: imprimir_list_max() ::: envío a MAX_COLUMNA")
@@ -3715,8 +3710,8 @@ class F_r_a_n_k_y(Tablero):
         # ■■■■■■■■■■■■■ PIE ■■■■■■■■■■■■■        
         self.__imprimir_pie(maximo_franky = maximo_franky )
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # LISTA + MOSAICO ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ancho = 0     + LIST
+    # LISTA + MOSAICO ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ sp_between = 0/y
     def imprimir_lista_mosaico(self, sp_between:int=0, ancho_columna:int = 0, lista:list = None, fila_from:int=0, fila_to:int=None):
         """ IMPRIME CON UNA LISTA DE VALRES Y EL RESTO(SI LO HAY) MOSAICO.
         PARA SER MOSAICO TIENE QUE SER  ancho_columna == 0 , lista == None
@@ -3960,18 +3955,13 @@ class F_r_a_n_k_y(Tablero):
         [maximo_franky](int):   El valor maximo horizontal de la linea mas larga teniendo en cuenta su configuracion(ancho, sp_between, lista)
                                 Sirve para poner el caracter self.char_head 
         """
-
-        # ■ LISTA DEL LEN DE CADA FILA - get_lst_longitud_valores_x_fila 
+        # ■ LISTA DEL LEN DE CADA FILA 
         lst_len_filas_head = self.head.get_lst_longitud_valores_x_fila()  if self.head else None     
-
         # ■ LIST CON LOS INT  QUE HAY QUE AÑADIR EN CADA FILA 
         lst_resto_to_add_head = [ maximo_franky - len_fila for len_fila in lst_len_filas_head ]  if lst_len_filas_head else None    
-
         # ■■■■■
         try:
             if self.head:
-                # print(f'{'▀' * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')
-                # print(f'{self.char_head * (  maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')
                 print(f'{self.ESPACIO * self.margen}{self.char_head * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
                 self.__imprimir_tablero_literal(tablero = self.head ,  lst_resto_to_add = lst_resto_to_add_head) 
         except Exception as e:
@@ -3983,20 +3973,13 @@ class F_r_a_n_k_y(Tablero):
         """ ■■■■■■■■■■■■■ PIE ■■■■■■■■■■■■■ """        
         # ■ LISTA DEL LEN DE CADA FILA - get_lst_longitud_valores_x_fila 
         lst_len_filas_pie = self.pie.get_lst_longitud_valores_x_fila() if self.pie else None
-
         # ■ LIST CON LOS INT  QUE HAY QUE AÑADIR EN CADA FILA 
         lst_resto_to_add_pie = [ maximo_franky - len_fila for len_fila in lst_len_filas_pie ] if lst_len_filas_pie else None
-        
         # ■■■■       
         try:
             if self.pie:                
                 self.__imprimir_tablero_literal(tablero = self.pie  , lst_resto_to_add = lst_resto_to_add_pie) 
-                # if self.margen == 0:
-                #     print(f'{self.char_pie * ( maximo_franky  + self.margen + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
-                # else:
-                #     print(f'{self.ESPACIO * self.margen}{self.char_pie * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
                 print(f'{self.ESPACIO * self.margen}{self.char_pie * ( maximo_franky + len(self.char_marco) + self.x_pad + self.pad_x + len(self.char_marco) )}')             
-
         except Exception as e:
             print(f'{e}')
             return None
