@@ -710,7 +710,7 @@ def impresion_masiva():
 
 def estilos():
     global F_RANK_Y
-    dat = Sdata.get_data( key_dict='S', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE ESTILO A ESTABLECER(default/unicode/doble/vacio/moderno/elegante/franky)')    
+    dat = Sdata.get_data( key_dict='S', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE ESTILO A ESTABLECER ( default/unicode/doble/vacio/moderno/elegante/franky )')    
     if dat['S'] == '':        
         F_RANK_Y.style()
     else:
