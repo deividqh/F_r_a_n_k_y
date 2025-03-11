@@ -242,21 +242,6 @@ def print_from_to():
     Sdata.reset_valores_bydef()
     dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
 
-
-
-    # F_RANK_Y.style(char_head    = '┬' , 
-    #                up_body      = '┬' , 
-    #                down_body    = '─' ,                   
-    #                char_pie     = '─' ,
-    #                char_marco   = '┼' , 
-    #                pad_x        = 7   , 
-    #                x_pad        = 2
-    #                )
-
-    # F_RANK_Y.style(estilo="ascii")
-    # F_RANK_Y.style(estilo="elegant", char_head='═')
-    # F_RANK_Y.style()
-
     # F_RANK_Y.head.push(data_push='En un Lugar de la Mancha', celda_inicio='B:0' , b_lineal=False)    
     F_RANK_Y.set_head(data_push=[['Mensaje del Head Nuevo']])
     F_RANK_Y.set_pie(data_push=[['New Mensaje Salida'], ['Ahora con Matrices']])
@@ -725,11 +710,23 @@ def impresion_masiva():
 
 def estilos():
     global F_RANK_Y
-    dat = Sdata.get_data( key_dict='S', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE ESTILO A ESTABLECER')    
-    if dat['S'] == '':
-        dat['S'] = 'franky'
+    dat = Sdata.get_data( key_dict='S', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE ESTILO A ESTABLECER(default/unicode/doble/vacio/moderno/elegante/franky)')    
+    if dat['S'] == '':        
+        F_RANK_Y.style()
+    else:
+        F_RANK_Y.style(dat['S'])
     
-    F_RANK_Y.style(dat['S'])
+    # F_RANK_Y.style(char_head    = '┬' , 
+        #                up_body      = '┬' , 
+        #                down_body    = '─' ,                   
+        #                char_pie     = '─' ,
+        #                char_marco   = '┼' , 
+        #                pad_x        = 7   , 
+        #                x_pad        = 2
+        #                )
+
+    # F_RANK_Y.style(estilo="ascii")
+    # F_RANK_Y.style(estilo="elegant", char_head='═')
 
 def cambia_cabecera():
     global F_RANK_Y
@@ -740,7 +737,6 @@ def cambia_cabecera():
     
     F_RANK_Y.set_head(data_push = dat['H'])
     print('CAMBIOS EN EL HEAD :)')
-    
 
 def cambia_pie():
     global F_RANK_Y
