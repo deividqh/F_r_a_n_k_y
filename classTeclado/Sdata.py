@@ -214,7 +214,7 @@ class Sdata():
         # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
         # PIDO DATOS POR TECLADO
         while True:
-            entrada = input(f'\nK[ {key_dict} ] - {str_entrada}  - ( {str_tipo} - {msg_nulo} )..... ')
+            entrada = input(f'K[ {key_dict} ] - {str_entrada}  - ( {str_tipo} - {msg_nulo} )..... ')
 
             entrada = entrada.strip()
             try:

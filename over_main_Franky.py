@@ -11,13 +11,17 @@ from Franky import F_r_a_n_k_y
 
 # mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 # El Menu de todo Esto mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-from classMenuDvd.classXindeX import XindeX 
+# from classMenuDvd.classXindeX import XindeX 
+from classMenuDvd.classXindeX import Over_Main 
 # _____________________________________________________________________________
 # Cachar Datos Seguros por Teclado 
 from classTeclado.Sdata import Sdata
 # ____________________________________________________________
 # Para validar: mail, valores entre, fechas... 
 from classTeclado.Sdata import StringTo as VAL
+
+import pyfiglet
+from colorama import Fore, Back, Style, init  # ■ COLORAMA PARA COLORES EN TERMINAL....por si se quiere usar colores para 'ayudas'
 
 # ====================================================================================
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
@@ -33,22 +37,67 @@ F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada A
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def main():
     # 1 ■■■■■■■■■■ INSTANCIO EL OBJETO XINDEX 
-    The_X_Men = XindeX()
-    # 2 ■■■■■■■■■■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS ╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬
-    The_X_Men.addX(titulo='MenuPpal',  padre=None, ipadre=None ,  
-                    fraseHead="| - M A I N    O V E R   T A B L E R O - "  , 
-                    lst_items=[ ("F_RANK_Y" , info_TABLERO) , ('IMPRIMIR', info_IMPRIMIR) , ("GET" , info_GETTING) , ("PUSH" , info_push) , ("DEL" , info_DEL) , ("RANGOS" , info_RANGO) , ('MISCELANEA', None)] 
-                    )
-    The_X_Men.addX( titulo='SUB_CREAR', padre='MenuPpal' , ipadre="F_RANK_Y"  , lst_items = [("CREAR FRANKY",crear_tablero), ("INICIAR Tablero", iniciar_tablero)] )  
-    The_X_Men.addX( titulo='SUB_IMPR' , padre='MenuPpal' , ipadre="IMPRIMIR" , lst_items = [("IMPRIMIR Modo Max sin/sp",print_max_ssp),("IMPRIMIR Modo Max con/sp",print_max_csp) , ("IMPRIMIR Modo Literal FROM-TO",print_literal) , ('IMPRIMIR Modo Fixed sin/sp', print_fixed_ssp), ("IMPRIMIR Modo Fixed con/sp",print_fixed_csp), ('IMPRIMIR Modo Personal', print_personal), ('IMPRIMIR Ambbigous', print_ambigous), ('IMPRIMIR RANGO', print_rango), ('IMPRIMIR ALL IN ONE (FROM-TO)', print_from_to)] )
-    The_X_Men.addX( titulo='SUB_GET'  , padre='MenuPpal' , ipadre="GET"      , lst_items = [("GETTING Fila",get_fila), ("GETTING Columna",get_columna), ("GETTING Valor By Fila-Columna", get_fila_columna), ("GETTING Valor By Celda(A:0)", get_celda), ("GETTING Matriz Values", get_matriz_values)])
-    The_X_Men.addX( titulo='SUB_PUSH' , padre='MenuPpal' , ipadre="PUSH"     , lst_items = [("PUSH MATRIZ",matriz_to_tablero), ("PUSH LISTA", push_lista) ,("PUSH OVER Fila",push_valor_over_fila), ("PUSH OVER Column",push_valor_over_columna), ('PUSH Valor By Celda (C:3)', push_celda), ('PUSH valor by fila / columna', push_fila_columna)] )
-    The_X_Men.addX( titulo='SUB_DEL'  , padre='MenuPpal' , ipadre="DEL"      , lst_items = [("DEL Fila Over F_RANK_Y",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
-    The_X_Men.addX( titulo='SUB_RANGOS', padre='MenuPpal', ipadre="RANGOS"   , lst_items = [("CREAR Rango",crear_rango), ("BUSCAR Rango",buscar_rango), ("ELIMINAR Rango",delete_rango) , ('VER INFO Rangos Tablero', ver_info_rangos), ('PULL TO RANGO', pull)] )  
-    The_X_Men.addX( titulo='SUB_MISC'  , padre='MenuPpal', ipadre="MISCELANEA" , lst_items=[("Prueba Impresion Masiva" , impresion_masiva), ('ULTIMA FILA USADA', last_fila_used), ('SET ESTYLE IMPRESION', estilos), ('CAMBIA HEAD', cambia_cabecera) , ('CAMBIA PIE', cambia_pie)] )    
+    # The_X_Men = XindeX()
+    The_X_Men = Over_Main(tipo_index='a', b_mode_all=True, b_loop=True )
+
+    # 2 ■■■■■■■■■■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS 
+    The_X_Men.addX( titulo='MenuPpal',  
+                    padre=None, 
+                    ipadre=None ,  
+                    lst_items=[ ("F_RANK_Y" , info_TABLERO) , 
+                                ('IMPRIMIR', info_IMPRIMIR) , 
+                                ("GET", info_GETTING), 
+                                ("PUSH" , info_push), 
+                                ("DEL" , info_DEL), 
+                                ("RANGOS" , info_RANGO) , 
+                                ('MISCELANEA', None)
+                                ])
+    The_X_Men.addX( titulo='SUB_CREAR', 
+                    padre='MenuPpal' , 
+                    ipadre="F_RANK_Y"  , 
+                    # lst_items = [(f"CREAR FRANKY",crear_tablero), 
+                    lst_items = [(f"{Fore.GREEN}CREAR FRANKY{Style.RESET_ALL}",crear_tablero), 
+                                    (f"{Fore.GREEN}INICIAR Tablero{Style.RESET_ALL}", iniciar_tablero)] )  
+    The_X_Men.addX( titulo='SUB_IMPR' , 
+                    padre='MenuPpal' , 
+                    ipadre="IMPRIMIR" , 
+                    lst_items = [("IMPRIMIR Modo Max",print_max),
+                                 (f"IMPRIMIR Modo Literal / {Fore.GREEN}Mosaico{Style.RESET_ALL}",print_literal) , 
+                                 ("IMPRIMIR Modo Fixed",print_fixed), 
+                                 ('IMPRIMIR Modo Lista', print_personal),                #
+                                 ('IMPRIMIR Lista Ambigous ', print_ambigous), 
+                                 ('IMPRIMIR x Nombre Rango', print_rango), 
+                                 ('IMPRIMIR ALL IN ONE (FROM-TO)', print_from_to)] )        # 
+    The_X_Men.addX( titulo='SUB_GET'  , 
+                    padre='MenuPpal' , 
+                    ipadre="GET"      , 
+                    lst_items = [("GETTING Fila",get_fila), ("GETTING Columna",get_columna), (f"GETTING Valor By  {Fore.GREEN}Fila-Columna{Style.RESET_ALL}", get_fila_columna), (f"{Fore.GREEN}GETTING Valor{Style.RESET_ALL} By Celda(A:0)", get_celda), ("GETTING Matriz Values", get_matriz_values)])
+    The_X_Men.addX( titulo='SUB_PUSH' , 
+                    padre='MenuPpal' , 
+                    ipadre="PUSH"     , 
+                    lst_items = [("PUSH MATRIZ",matriz_to_tablero), ("PUSH LISTA", push_lista) ,("PUSH OVER Fila",push_valor_over_fila), ("PUSH OVER Column",push_valor_over_columna), ('PUSH Valor By Celda (C:3)', push_celda), ('PUSH valor by fila / columna', push_fila_columna)] )
+    The_X_Men.addX( titulo='SUB_DEL'  , 
+                    padre='MenuPpal' , 
+                    ipadre="DEL"      , 
+                    lst_items = [("DEL Fila Over F_RANK_Y",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
+    The_X_Men.addX( titulo='SUB_RANGOS', 
+                    padre='MenuPpal', 
+                    ipadre="RANGOS"   , 
+                    lst_items = [("CREAR Rango",crear_rango), ("BUSCAR Rango",buscar_rango), ("ELIMINAR Rango",delete_rango) , ('VER INFO Rangos Tablero', ver_info_rangos), ('PULL TO RANGO', pull)] )  
+    The_X_Men.addX( titulo='SUB_MISC'  , 
+                    padre='MenuPpal', ipadre="MISCELANEA" , 
+                    lst_items=[("Prueba Impresion Masiva" , impresion_masiva), 
+                                (f'Get {Fore.GREEN} Data {Style.RESET_ALL}', get_datos), 
+                                (f'Ejemplo Colorama', ejemplo_colorama), 
+                                ('Cambia HEAD', cambia_cabecera) , 
+                                ('Cambia PIE', cambia_pie) ,
+                                ('Set Color Marco', set_color_marco) ,
+                                ('Set Tipo de Marco', set_estilo_marco)                                 
+                                ] )    
 
     # 3 ■■■■■■■■■■ LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
-    retorno = The_X_Men.Mystyca(titulo='MenuPpal', configurado=True, execFunc=True, tipo_marcador='a', execAll=True, Loop=True , padX=50)
+    retorno = The_X_Men.mystyca( titulo='MenuPpal', head_datapush  = f" XINDEX - {Fore.CYAN}OVER-FRANKY{Style.RESET_ALL}" , pad_x=15 )
+
     # 4 ■■■■■■■■■■ SALE DEL MENU ________________________________________________________________
     print(f"::: THE END en MAIN() ::: {retorno if retorno else 'no retorno'} ")    
     
@@ -79,7 +128,7 @@ def info_TABLERO():
 def crear_tablero(): 
     global F_RANK_Y
     print()
-    dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo=False, msg_entrada='\nINTRUDUCE NUMERO DE FILAS (1/5)')
+    dat = Sdata.get_data( key_dict='F', tipo=int , permite_nulo=False, msg_entrada='\nINTRUDUCE NUMERO DE FILAS (1/5)')
     dat = Sdata.get_data( dicc= dat, key_dict='C', tipo=int, permite_nulo=False, msg_entrada='INTRUDUCE NUMERO DE COLUMNAS (2/5)')
     dat = Sdata.get_data( dicc= dat, key_dict='P', tipo=int, permite_nulo=False, msg_entrada='INTRUDUCE EL PAD DERECHO (3/5)')
 
@@ -137,90 +186,96 @@ def info_IMPRIMIR():
     """)
 
 # B1
-def print_max_ssp():
-    global F_RANK_Y
-    # print() 
-    # val = Sdata.get_data( key_dict='val', tipo=int, permite_nulo = True , msg_entrada='\nTamaño Columna (0 by def)')    
-    print('ANCHO-COLUMNA MAXIMO  |  sp_between = 0')    
+def print_max():
+    global F_RANK_Y  
     
-    F_RANK_Y.imprimir()
+    msg_titulo = pyfiglet.figlet_format(f"Max Columna", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
+    
+    dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='Introduce El Espacio Enntre Las Columnas... si 0 => Impresion Literal')        
+
+    print(f'■ {Fore.YELLOW}MAXIMO-COLUMNAS{Style.RESET_ALL}  ,ESPACIO  ENTRE COLUMNAS  {Fore.YELLOW}sp_between = {dat['SP']}{Style.RESET_ALL}')    
+    
+    if dat['SP'] == 0:
+        F_RANK_Y.imprimir()
+    else:
+        F_RANK_Y.imprimir(sp_between = dat['SP'])    
 
 # B2
-def print_max_csp():
-    global F_RANK_Y  
-    dat = Sdata.get_data( key_dict='P', tipo = int , permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS')        
-    print(f'\nIMPRIMIR MAXIMO-COLUMNA: ESPACIO ENTRE COLUMNAS = {dat['P']}')    
-    
-    F_RANK_Y.imprimir(sp_between = dat['P'])    
-
-# B3
 def print_literal():
     global F_RANK_Y          
+    # print(f'\n■ IMPRIMIR {Fore.YELLOW}LITERAL / MOSAICO ')    
+    
+    msg_titulo = pyfiglet.figlet_format(f"Mosaico / Literal", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
+
     dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS') 
-    dat = Sdata.get_data( dicc= dat, key_dict='F', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA FROM ')
-    Sdata.set_valor_bydef(int,None)
-    dat = Sdata.get_data( dicc= dat, key_dict='T', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA TO ')
-    Sdata.reset_valores_bydef()
-       
+    
     print(f'ANCHO COLUMNAA = 0  ■  ESPACIO ENTRE COLUMNAS = {dat['SP']}')
+    
     if dat['SP'] == 0:
         print('IMPRIMIR LITERAL')
+        F_RANK_Y.imprimir( ancho_columna = 0 )
     else:
-        print('\nMIPRIMIR MOSAICO')    
+        print('IPRIMIR MOSAICO')    
+        F_RANK_Y.imprimir( sp_between = dat['SP'] , ancho_columna = 0 )
 
-    F_RANK_Y.imprimir( sp_between = dat['SP'] , ancho_columna = 0 , fila_from=dat['F'], fila_to=dat['T'])
-
-# B4
-def print_fixed_ssp():
-    global F_RANK_Y  
-    print('\nI m p r i m i r   F i x e d  s/sp\n')    
-    print('sp_between = 0')
+# B3
+def print_fixed():
+    global F_RANK_Y
     
-    dat = Sdata.get_data( key_dict='x' , tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO DE  COLUMNA')
+    msg_titulo = pyfiglet.figlet_format(f"Fixed", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}', end=' ')
 
-    F_RANK_Y.imprimir( ancho_columna = dat['x'] , sp_between = 0 )
-
-# B5
-def print_fixed_csp():
-    global F_RANK_Y  
-    print('\nI m p r i m i r   F i x e d  c/sp\n')    
-    dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO DE  COLUMNA ')
-    dat = Sdata.get_data( dicc= dat, key_dict='B', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS ')
+    print(f'■ si Espacio == Null, Imprime sin Espacio s/sp')    
+    dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE El Ancho de las Columnas (0 byDef)')
+    dat = Sdata.get_data( dicc= dat, key_dict='B', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE el Espacio entre columnas(sp_between)(0 byDef) ')
 
     F_RANK_Y.imprimir( ancho_columna = dat['A'] , sp_between = dat['B'] )
 
-# B6
+# B4
 def print_personal():
     global F_RANK_Y  
     
-    # LLEVA A LIST_MOSAICO O A LIST_FIXED(CON Y SI ESPACIO BETWEEN)    
-    print(f'\nIMPRIME CON UNA LISTA DE ENTEROS PERSONAL ■ SI ANCHO == 0 Y BETWEEN == 0 => LISTA_LITERAL(MOSAICO) ■ SI ANCHO == 0 Y BETWEEN > 0 => LISTA_MOSAICO ■ SI ANCHO > 0 => LISTA_FIXED\n')    
-    dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=False)
-    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(0 byDef)')
-    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS(0 byDef)')
+    msg_titulo = pyfiglet.figlet_format(f"Lista", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
 
-    print(f'lista = {dat['L']}  ■  sp_between = {dat['S']}  ■  ancho_columna = {dat['A']} ')
+    # LLEVA A LIST_MOSAICO O A LIST_FIXED(CON Y SI ESPACIO BETWEEN)        
+    print()
+    dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='Introduce Lista Separando Por Comas (1,2,3,...)', permite_nulo=False)
+    
+    Sdata.set_valor_bydef(int,None)
+    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada=f'Introduce El {Fore.CYAN}Ancho{Style.RESET_ALL} Fijo De Las Columnas Del Resto(0 byDef)')
+    Sdata.reset_valores_bydef()    
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada=f'Introduce El {Fore.CYAN}Espacio {Style.RESET_ALL}Enntre Las Columnas(0 byDef)')
+
+    print(f'■ {Fore.BLUE}lista{Style.RESET_ALL} = {dat['L']}  ■  {Fore.BLUE}sp_between{Style.RESET_ALL} = {dat['S']}  ■  {Fore.BLUE}ancho_columna{Style.RESET_ALL} = {dat['A']} ')
 
     F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] )
 
-# B7
+# B5
 def print_ambigous():
     global F_RANK_Y  
-    lista = [3, 4, 6]
     
-    print('\nIMPRIME LISTA DE ENTEROS PERO CON ANCHO COLUMNA = NONE (AMBIGUOUS) .... EL RESTO DE COLUMNAS SE AJUSTAN AL MAXIMO-COLUMNA')    
-    dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=False)
-    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
-    print(f'\nIMPRIMIR AMBIGUOUS:')    
+    msg_titulo = pyfiglet.figlet_format(f"Lista Ambiguous", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
+
+    print(F'imprime {Fore.BLUE}Lista{Style.RESET_ALL} De Enteros  Con {Fore.BLUE}Ancho Columna{Style.RESET_ALL} = None (Ambiguous)')      
+    print(f'.... El resto de Columnas se Ajusta al MAXIMO-COLUMNA(ancho_columna = None)')      
+    
+    dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada=f'Introduce {Fore.BLUE}Anchos{Style.RESET_ALL} De Columna Separando Por Comas (5,4,7,...)', permite_nulo=False)
+    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada=f'Introduce El {Fore.CYAN}Espacio{Style.RESET_ALL} Entre Las Columnas ')
+    
     print(f'lista = {dat['L']}  |  sp_between = {dat['S']}  |  ancho_columna = {None} ')
     
-    F_RANK_Y.imprimir( ancho_columna = None , lista = dat['L'] , sp_between = dat['S'], fila_to=5)
+    F_RANK_Y.imprimir( ancho_columna = None , lista = dat['L'] , sp_between = dat['S'])
 
-# B8
+# B6
 def print_rango():
     global F_RANK_Y  
-    dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='INTRODUCE EL RANGO A IMPRIMIR')    
-    print(f'IMPRIMIR RANGO {dat['R']} ■ MAX-COLUMNA ■ ESPACIO ENTRE-COLUMNAS = 2 ■ LISTA = None\n')
+    dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='Introduce el Nombre del Rango a IMPRIMIR')    
+
+    print(f'{Fore.YELLOW}IMPRIMIR RANGO{Style.RESET_ALL} {dat['R']} ■ {Fore.YELLOW}MAX-COLUMNA{Style.RESET_ALL} ■ {Fore.YELLOW}ESPACIO ENTRE-COLUMNAS{Style.RESET_ALL} = 2 ■ {Fore.YELLOW}LISTA{Style.RESET_ALL} = None')
 
     rango = F_RANK_Y.buscar_rango(nombre_rango = dat['R'])
     if not rango:
@@ -228,7 +283,7 @@ def print_rango():
         return
     rango.imprimir(sp_between = 2)  # maximo de la columna con espacio entre columnas
 
-# B9
+# B7
 def print_from_to():
     from colorama import Fore      # Colores
     global F_RANK_Y  
@@ -238,47 +293,47 @@ def print_from_to():
     Sdata.set_valor_bydef(int,None)
     dat = Sdata.get_data( dicc= dat, key_dict='T', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA TO ')
     dat = Sdata.get_data( dicc= dat, key_dict='L', tipo=list , msg_entrada='INTRODUCE LISTA DE ANCHOS DE COLUMNA FIXED SEPARANDO POR COMAS (1,2,3,...)', permite_nulo=True)
-    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(0 byDef)')
     Sdata.reset_valores_bydef()
+    dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ANCHO FIJO DE LAS COLUMNAS DEL RESTO(0 byDef)')
     dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENTRE LAS COLUMNAS ')
 
     # F_RANK_Y.head.push(data_push='En un Lugar de la Mancha', celda_inicio='B:0' , b_lineal=False)    
-    F_RANK_Y.set_head(data_push=[['Mensaje del Head Nuevo']])
-    F_RANK_Y.set_pie(data_push=[['New Mensaje Salida'], ['Ahora con Matrices']])
+    F_RANK_Y.set_head(data_push=[['New Head ']])
+    F_RANK_Y.set_pie(data_push=[['New Pie Mensaje Salida'], ['Ahora con PUSH Matrices']])
     F_RANK_Y.pie.push(data_push=' Tb Puedo añadir al PIE/HEAD ya Creado', celda_inicio='E:1')
 
-    F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] , fila_from=dat['F'], fila_to=dat['T'] )
-
+    F_RANK_Y.imprimir(  lista = dat['L'] , 
+                        sp_between = dat['S'], 
+                        ancho_columna = dat['A'] , 
+                        fila_from=dat['F'], fila_to=dat['T'] )
 
 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  GETTING  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def info_GETTING():
-    print(""" 
-        ■■■■■■■■  I N F O R M E   G E T T I N G    ■■■■■■■■
+    msg_titulo = pyfiglet.figlet_format(f"INFORME  GETTING", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
+    print(f""" ■■■ OBTENEMOS DATOS DEL TABLERO F_RANK_Y.
 
-        ■■■ OBTENEMOS DATOS DEL TABLERO F_RANK_Y.
-
-        ■ getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=True )  => Devuelve el valor de la celda. el Valor va Tipado.
-        ■ getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=False ) => Devuelve el Objeto Celda.
+        ■ valor_celda = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=True )  => Devuelve el valor de la celda. el Valor va Tipado.
+        ■ celda = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=False ) => Devuelve el Objeto Celda.
         
-        ■ getting = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=False )     => Devuelve el Objeto Celda.
-        ■ getting = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=True )      => Devuleve el valor de la celda definida por fila y columna.
+        ■ celda = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=False )     => Devuelve el Objeto Celda.
+        ■ valor_celda = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=True )      => Devuleve el valor de la celda definida por fila y columna.
 
-        ■ getting = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=True )    => Devuelve una matriz de filas de valores desde 'fila' hasta 'fila_to'
-        ■ getting = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=False )   => Devuelve una matriz de filas de celdas desde 'fila' hasta 'fila_to' 
+        ■ matriz_filas = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=True )    => Devuelve una matriz de filas de valores desde 'fila' hasta 'fila_to'
+        ■ matriz_filas = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=False )   => Devuelve una matriz de filas de celdas desde 'fila' hasta 'fila_to' 
 
-        ■ getting = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=True ) => Devuelve una matriz de columnas de valores desde 'columna' hasta 'columna_to'
-        ■ getting = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=False ) => Devuelve una matriz de columnas de celdas desde 'columna' hasta 'columna_to'
+        ■ matriz_columnas = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=True ) => Devuelve una matriz de columnas de valores desde 'columna' hasta 'columna_to'
+        ■ matriz_columnass = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=False ) => Devuelve una matriz de columnas de celdas desde 'columna' hasta 'columna_to'
 
         ■ get_values() => Devuelve la matriz de valores de tablero.(list de list)
         ■ get_lst_rangos()  => Devuelve la lista de los rangos usados en tablero (todos los de fila y columna como minimo.)
-
-
     """)
 # RETORNA UN VALOR DEL F_RANK_Y CUANDO INTRODUCES UNA Cimprime_a_caponELDA (A:0, C:3)
 def get_celda():
-    cel_v = Sdata.get_data( key_dict='celda', tipo=str, permite_nulo = True , msg_entrada='INTRODUCE CELDA ')
-    cel_v = Sdata.get_data(dicc=cel_v , key_dict='elige', tipo='BETWEEN', permite_nulo = True , msg_entrada='Elige Entre: VALOR = 1 , CELDA = 2', valores_between=[1,2])
+    cel_v = Sdata.get_data( key_dict='celda', tipo=str, permite_nulo = True , msg_entrada='Introduce Nombre-Celda( B:2 pej.) ')
+    cel_v = Sdata.get_data( dicc=cel_v , key_dict='elige', tipo='BETWEEN', permite_nulo = False , 
+                            msg_entrada='Elige Entre: VALOR = 1 , CELDA = 2', valores_between=[1 , 2])
 
     if cel_v['elige'] == 1:
         getting = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=True )
@@ -460,14 +515,14 @@ def delete_rango():
 
 def ver_info_rangos():
     global F_RANK_Y
-    dat = Sdata.get_data( key_dict='N', tipo=str, msg_entrada='NOMBRE DEL RANGO A BUSCAR', permite_nulo=True)    
+    dat = Sdata.get_data( key_dict='N', tipo=str, msg_entrada='Nombre Del Rango A Buscar', permite_nulo=True)    
     dat = Sdata.get_data( dicc = dat, key_dict='L', tipo=str, msg_entrada='LIKE NAME', permite_nulo=True)    
     dat = Sdata.get_data( dicc = dat, key_dict='F', tipo=str, msg_entrada='FLAG', permite_nulo=True)    
     F_RANK_Y.ver_rangos(nombre_rango = dat['N'] , like_name = dat['L'] , flag = dat['F'])
        
 def pull():    
     global F_RANK_Y
-    dat = Sdata.get_data( key_dict='R', tipo=str, msg_entrada='NOMBRE DEL RANGO A BUSCAR( NULL = ALL )', permite_nulo=True)    
+    dat = Sdata.get_data( key_dict='R', tipo=str, msg_entrada='Nombre Del Rango A Buscar( NULL = ALL )', permite_nulo=True)    
 
     if dat['R'] == '':       # BUSCA TODOS LOS RANGOS
         F_RANK_Y.pull_all()
@@ -566,17 +621,22 @@ def info_push():
 def matriz_to_tablero():
     global F_RANK_Y
     matriz = [
-        [1, 2, 3333],
-        [4, 5,6, '7'],
-        [8, 9, 'A0']
+        [1, None, 3333],
+        [4, 5.5,6, f'{Fore.CYAN}Ey{Style.RESET_ALL} You'],
+        ['True', False, 'A0']
     ]
+    # {Fore.RED}{Back.GREEN}
+    # {Style.RESET_ALL}
+    print(f'{Fore.CYAN}MATRIZ{Style.RESET_ALL} A PUSHAR: {Fore.CYAN}{matriz}{Style.RESET_ALL}')
+    print(f'Hidalgo Caballero in {Fore.CYAN}H:2')
+    print(f'Loren Ipsum       in {Fore.CYAN}A:0')
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
 
     retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )
-    F_RANK_Y.push(data_push = 'Hidalgo Caballero', celda_inicio ='H:2' , b_lineal = False)
-    F_RANK_Y.push(data_push = 'Loren Ipsum', celda_inicio = 'A:0' , b_lineal = False)
+    F_RANK_Y.push(data_push = f'Hidalgo {Fore.CYAN}Caballero', celda_inicio ='H:2' , b_lineal = False)
+    F_RANK_Y.push(data_push = f'{Fore.GREEN}Loren{Style.RESET_ALL} Ipsum', celda_inicio = 'A:0' , b_lineal = False)
     if retorno:    
-        print('\nMATRIZ TO F_RANK_Y\n')
+        print('\nMATRIZ TO F_RANK_Y')
         F_RANK_Y.imprimir(sp_between = 0 , ancho_columna = 0)
 
 # ESTABLECE UN VALOR EN UNA CELDA PIDIENDO FILA Y COLUMNA
@@ -642,11 +702,45 @@ def push_lista():
     #     b_lineal = False
     F_RANK_Y.push(data_push=dat['L'], celda_inicio=dat['i'] , b_lineal=True, eje = dat['VH'])
 
-def last_fila_used():
+def get_datos():
     global F_RANK_Y
     ultima_fila_usada = F_RANK_Y.last_fila_used()
-    print(f'\nULTIMA FILA USADA = {ultima_fila_usada}')
-    print(f'ULTIMA COLUMNA USADA = {F_RANK_Y.last_columna_used()}')
+    print(f'\nÚltima Fila Usada ■ {ultima_fila_usada}')
+    print(f'Última Columna Usada ■ {F_RANK_Y.last_columna_used()}')
+
+    print(f'\nLista de {Fore.CYAN}MAX-Columnas{Style.RESET_ALL} ■ {F_RANK_Y.get_lst_max_columnas()}')    
+    print(f'Lista de {Fore.CYAN}Len Between{Style.RESET_ALL} c/Lista: ■ {F_RANK_Y.get_lst_len_between(len_lista_fixed=2, sp_between=1)}')
+    
+    print(f'Lista de {Fore.CYAN}Len Values{Style.RESET_ALL}  c/Lista: ■ {F_RANK_Y.get_lst_len_values(len_lista_fixed=2)}')
+    print(f'Lista {Fore.CYAN}Len-Filas{Style.RESET_ALL} s/Lista: ■ {F_RANK_Y.get_lstlen_valores_xfila()}')
+
+
+def ejemplo_colorama():
+    print(f" Se introduce un texto y se Pone un {Fore.CYAN}Color{Style.RESET_ALL} y un {Fore.CYAN}Fondo{Style.RESET_ALL}. Se muestran los resultados de la función analizar_longitudes_colorama")
+    dat = Sdata.get_data(key_dict='T', tipo=str , msg_entrada=f'Introduce {Fore.GREEN}Texto{Style.RESET_ALL}', permite_nulo=False)
+
+    texto1 = f"{Fore.RED}{Back.GREEN}{dat['T']}{Style.RESET_ALL}"
+    print(f'\nTexto: {texto1} ,Repr: {repr(texto1)}')
+    pre, txt, post = F_RANK_Y.analizar_longitudes_colorama(texto=texto1)
+    print(f"Pre: {pre}, Texto: {txt}, Post: {post}")
+    
+    print()
+    texto1 = f"{Fore.RED}{dat['T']}{Style.RESET_ALL}"
+    print(f'\nTexto: {texto1} ,Repr: {repr(texto1)}')
+    pre, txt, post = F_RANK_Y.analizar_longitudes_colorama(texto=texto1)
+    print(f"Pre: {pre}, Texto: {txt}, Post: {post}")
+    
+    print()
+    texto1 = f"{Fore.RED}{dat['T']}"
+    print(f'\nTexto: {texto1} ,Repr: {repr(texto1)}')
+    pre, txt, post = F_RANK_Y.analizar_longitudes_colorama(texto=texto1)
+    print(f"Pre: {pre}, Texto: {txt}, Post: {post}")
+    
+    print()
+    texto1 = f"{dat['T']}"
+    print(f'\nTexto: {texto1} ,Repr: {repr(texto1)}')
+    pre, txt, post = F_RANK_Y.analizar_longitudes_colorama(texto=texto1)
+    print(f"Pre: {pre}, Texto: {txt}, Post: {post}")
 
 # ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 
@@ -708,29 +802,9 @@ def impresion_masiva():
         print('NO SE HA HECHO EL PUSH :(')
         return
 
-def estilos():
-    global F_RANK_Y
-    dat = Sdata.get_data( key_dict='S', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE ESTILO A ESTABLECER ( default/unicode/doble/vacio/moderno/elegante/franky )')    
-    if dat['S'] == '':        
-        F_RANK_Y.style()
-    else:
-        F_RANK_Y.style(dat['S'])
-    
-    # F_RANK_Y.style(char_head    = '┬' , 
-        #                up_body      = '┬' , 
-        #                down_body    = '─' ,                   
-        #                char_pie     = '─' ,
-        #                char_marco   = '┼' , 
-        #                pad_x        = 7   , 
-        #                x_pad        = 2
-        #                )
-
-    # F_RANK_Y.style(estilo="ascii")
-    # F_RANK_Y.style(estilo="elegant", char_head='═')
-
 def cambia_cabecera():
     global F_RANK_Y
-    dat = Sdata.get_data( key_dict='H', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CABECERA NUEVA')    
+    dat = Sdata.get_data( key_dict='H', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE Nueva Cabecera')    
     if dat['H'] == '':
         print('SIN CAMBIOS EN LA CABECERA')
         return
@@ -740,7 +814,7 @@ def cambia_cabecera():
 
 def cambia_pie():
     global F_RANK_Y
-    dat = Sdata.get_data( key_dict='P', tipo=list, permite_nulo=True, msg_entrada='INTRODUCE PIE NUEVO')    
+    dat = Sdata.get_data( key_dict='P', tipo=list, permite_nulo=True, msg_entrada='INTRODUCE NUEVO PIE. Separa las filas por comas (1,2,3,...) ')    
     if dat['P'] == '':
         print('SIN CAMBIOS EN EL PIE')
         return
@@ -748,15 +822,58 @@ def cambia_pie():
     F_RANK_Y.set_pie(data_push = dat['P'])
     print('CAMBIOS EN EL PIE :)')
 
+# CAMBIA EL ESTILO DEL MARCO
+def set_estilo_marco():
+    global F_RANK_Y
+    sdata = Sdata.get_data( key_dict='S', tipo=str, 
+                            msg_entrada='Nombre Estilo( franky/default/unicode/doble/vacio/moderno/elegante )', 
+                            permite_nulo=False)
+    F_RANK_Y.style(estilo=sdata['S'])
+    print(f'::: Estilo Marco cambiado a {sdata["S"]} ::: ')
 
+    F_RANK_Y.imprimir()
+    # ■ (Alternativa) (POR EJEMPLO)
+    # F_RANK_Y.style(char_head    = '┬' , 
+        #                up_body      = '┬' , 
+        #                down_body    = '─' ,                   
+        #                char_pie     = '─' ,
+        #                char_marco   = '┼' , 
+        #                pad_x        = 7   , 
+        #                x_pad        = 2
+        #                )
 
-# ==============================================================================================
-# ==============================================================================================
-# ==============================================================================================
+    # ■ (Alternativa) F_RANK_Y.style(estilo="ascii")
+
+    # ■ (Alternativa) F_RANK_Y.style(estilo="elegant", char_head='═')
+
+    # ■ (Alternativa) F_RANK_Y.style() ► estilo por defecto(franky)
+
+def set_color_marco():
+    sdata = Sdata.get_data( key_dict='S', tipo=str, msg_entrada='Introduce color(red, green, blue, yellow, magenta, cyan, white)', permite_nulo=False)
+    F_RANK_Y.color_marco(color=sdata['S'])
+    
+    F_RANK_Y.imprimir()
+    # ■ (Alternativa) Cambiar color usando constante de Colorama
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # mi_marco.color_marco(Fore.GREEN)  # Cambia todo el marco a verde
+
+    # ■ (Alternativa) Cambiar componentes específicos
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # F_RANK_Y.set_color_marco(
+    #     char_head=Fore.YELLOW + "■",  # Solo cambia la cabeza
+    #     char_pie=Fore.BLUE + "═"      # Y el pie
+    # )
+
+# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 if __name__ == "__main__":
     # ---- Limpio la terminal 
-    os.system('cls') 
-    print('\nI N I C I O')   
+    os.system('cls')
+    print('\n') 
+    Bienvenida = pyfiglet.figlet_format(f"F r a n k y - XindeX", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom 
+    print(Bienvenida)
+    
     # ---- Empezamos!!
     main() 
     
