@@ -12,13 +12,13 @@ from Franky import F_r_a_n_k_y
 # mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 # El Menu de todo Esto mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 # from classMenuDvd.classXindeX import XindeX 
-from classMenuDvd.classXindeX import Over_Main 
+from classIndeX.classXindeX import Over_Main 
 # _____________________________________________________________________________
 # Cachar Datos Seguros por Teclado 
-from classTeclado.Sdata import Sdata
+from Sdata import Sdata
 # ____________________________________________________________
 # Para validar: mail, valores entre, fechas... 
-from classTeclado.Sdata import StringTo as VAL
+from Sdata import StringTo as VAL
 
 import pyfiglet
 from colorama import Fore, Back, Style, init  # ■ COLORAMA PARA COLORES EN TERMINAL....por si se quiere usar colores para 'ayudas'

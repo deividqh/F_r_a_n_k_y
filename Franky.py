@@ -3936,18 +3936,17 @@ class F_r_a_n_k_y(Tablero):
         # ■ ■ ■ Ahora hay que transformar esta linea en una matriz de formato que se pueda imprimir.
         baseline_format = self.get_baseline_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
         if not baseline_format: return None        
-        # print(f'baseline_format: {baseline_format}')
         
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         TYPE Xa OBTENER LOS DATOS QUE DEPENDEN DEL TIPO DE IMPRESION
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
         family_impresion = self.get_name_impresion(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
         # oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-        print(f'{Fore.CYAN}Family_Impresion{Style.RESET_ALL}:', end=' ')
-        if lista is None:
-            print(f'{family_impresion} ( {numero_columnas} )')
-        else:
-            print(f'FIX( {len(lista)} ) ■ {family_impresion}( {numero_columnas - len(lista)} )')
+        # print(f'{Fore.CYAN}Family_Impresion{Style.RESET_ALL}:', end=' ')
+        # if lista is None:
+        #     print(f'{family_impresion} ( {numero_columnas} )')
+        # else:
+        #     print(f'FIX( {len(lista)} ) ■ {family_impresion}( {numero_columnas - len(lista)} )')
 
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         MATRIZ BASE TYPE FORMATO IMPRESION ... Para sacar las matriz_(F) Formato
@@ -3967,68 +3966,58 @@ class F_r_a_n_k_y(Tablero):
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         MATRICES VALORES
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
-        
         # ■■ Matriz, con el valor en bruto ■■ ...con chars ansii colorama(si lo hay) ... ( celda.valor )
         matriz_V_bruto = [  [str(celda.valor) for celda in fila ] for fila in self.matriz ]             # matriz que se va a recorrer.
-        # matriz_L_bruto = [  [len(str(celda.valor)) for celda in fila ] for fila in self.matriz ]
 
-        # ■■ Matriz con todos los elementos con RESET_ALL eliminados CELDA a CELDA.
-        # matriz_RESET_ALL = [  [F_r_a_n_k_y.eliminar_ansi_final(texto=str(celda.valor))
-        #                             for j, celda in enumerate(fila) ] for i, fila in enumerate(self.matriz) ]
-        
-        # ■■ Matriz contadoraa de matriz_RESET_ALL
-        # matriz_L_RESET_ALL = [  [len(str(valor)) 
-        #                     for valor in fila_RESET ] for fila_RESET in matriz_RESET_ALL ]
-
-        # ■■ Matriz con los Valores sin los caracteres colorama ■■
-        # matriz_V_limpio = [ [F_r_a_n_k_y.texto_ansii(cadena=str(celda.valor), b_get_txt=True)
-        #                 for celda in fila  ] for fila in self.matriz ]
-
-        # ■■ Matriz de longitud de celda.valor de los caracteres imprimibles ■■ Longitud del texto sin ANSI
+        # ■■ Matriz de longitud de celda.valor de los caracteres imprimibles 
+        # ■■ Longitud del texto sin ANSI
         matriz_L_limpio = [ [ len(F_r_a_n_k_y.texto_ansii(cadena=str(celda.valor), b_get_txt=True))  
-                        for celda in fila ] for fila in self.matriz ]
-        
-        # ■■■■■■■■ 
-        # Suma Ancho + sp_between, celda a celda, en formato natural (hasta la ultima columna)
-        matriz_L_SUM_natural = [[a + b 
-                            for a, b in zip(fila_len_sin_ansi, fila_between_nat)]
-                            for fila_len_sin_ansi , fila_between_nat in zip(matriz_L_limpio, matriz_F_between_natural) ]
-        # ■■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
-        lista_L_SUM_natural  = [sum(fila) for fila in matriz_L_SUM_natural]         # ■mosaico 
+                                for celda in fila ] for fila in self.matriz ]
 
-        # ■■■■■■■■ 
-        # Suma Ancho + sp_between, celda a celda, en formato cuadrado (hasta la ultima columna)
-        matriz_L_SUM_cuadrado = [ [a + b 
-                            for a, b in zip(fila_a, fila_b)]
-                            for fila_a, fila_b in zip(matriz_F_ancho_cuadrado, matriz_F_between_cuadrado) ]
-        # ■■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
-        lista_L_SUM_cuadrado = [sum(fila) for fila in matriz_L_SUM_cuadrado]        # ■fix ■max ■fix-fix ■fix-max
-        
-        # ■■■■■■■■ 
-        # MEZCLA LA LISTA FIX CON NATURAL Por si hace impresión 'FIX-MOSAICO'.
-        if lista is not None:
-            matriz_mezcla_natural =  [ [ fila_A[col] if col < len(lista) 
-                                                     else fila_B[col] 
-                                            for col in range(len(fila_A))]
-                                            for fila_A, fila_B in zip(matriz_F_ancho_natural , matriz_L_limpio) ]                                            
-            matriz_L_SUM_FIX_natural = [ [a + b 
-                                            for a, b in zip(fila_a, fila_b)]
-                                            for fila_a , fila_b in zip(matriz_mezcla_natural, matriz_F_between_natural) ]
+        if family_impresion == 'MOSAICO':
+            # ■■■■■■■■ 
+            # Suma Ancho + sp_between, celda a celda, en formato natural (hasta la ultima columna)
+            matriz_L_SUM_natural = [[a + b 
+                                for a, b in zip(fila_len_sin_ansi, fila_between_nat)]
+                                for fila_len_sin_ansi , fila_between_nat in zip(matriz_L_limpio, matriz_F_between_natural) ]
+            # ■ ■ ■  Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
+            lista_L_SUM_natural  = [sum(fila) for fila in matriz_L_SUM_natural]         # ■mosaico 
+            pass
+            # ■■■■■■■■ 
+            # MEZCLA LA LISTA FIX CON NATURAL Por si hace impresión 'FIX-MOSAICO'.
+            if lista is not None:
+                matriz_mezcla_natural =  [ [ fila_A[col] if col < len(lista) 
+                                                        else fila_B[col] 
+                                                for col in range(len(fila_A))]
+                                                for fila_A, fila_B in zip(matriz_F_ancho_natural , matriz_L_limpio) ]                                            
+                matriz_L_SUM_FIX_natural = [ [a + b 
+                                                for a, b in zip(fila_a, fila_b)]
+                                                for fila_a , fila_b in zip(matriz_mezcla_natural, matriz_F_between_natural) ]
 
-            # ■■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
-            lista_L_SUM_fix_natural  = [sum(fila) for fila in matriz_L_SUM_FIX_natural]
+                # ■ ■ ■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
+                lista_L_SUM_fix_natural  = [sum(fila) for fila in matriz_L_SUM_FIX_natural]
+
+        elif (family_impresion == 'FIX') or (family_impresion == 'MAX'):                   
+            # ■■■■■■■■ 
+            # Suma Ancho + sp_between, celda a celda, en formato cuadrado (hasta la ultima columna)
+            matriz_L_SUM_cuadrado = [ [a + b 
+                                for a, b in zip(fila_a, fila_b)]
+                                for fila_a, fila_b in zip(matriz_F_ancho_cuadrado, matriz_F_between_cuadrado) ]
+            # ■ ■ ■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
+            lista_L_SUM_cuadrado = [sum(fila) for fila in matriz_L_SUM_cuadrado]        # ■fix ■max ■fix-fix ■fix-max
+            pass
 
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         SUMA DE LONGITUDES TOTAL(BIN) DE CADA FILA ... para calcular el ■maximo_franky y el ■resto_to_maxfranky.
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
         if family_impresion == 'MOSAICO':
             if lista is None:
-                lista_L_SUM_xfila = lista_L_SUM_natural         # ■■ 
+                lista_L_SUM_xfila = lista_L_SUM_natural         # ■ sin Lista.
             else:
-                lista_L_SUM_xfila = lista_L_SUM_fix_natural     # ■■ 
+                lista_L_SUM_xfila = lista_L_SUM_fix_natural     # ■ con Lista
 
         elif (family_impresion == 'FIX') or (family_impresion == 'MAX'):                   
-            lista_L_SUM_xfila = lista_L_SUM_cuadrado            # ■■ 
+            lista_L_SUM_xfila = lista_L_SUM_cuadrado            # ■ con Lista ■ sin Lista
         else:
             return None
 
@@ -4069,7 +4058,7 @@ class F_r_a_n_k_y(Tablero):
             lista_print_xfila.append(self.char_marco)                
             lista_print_xfila.append(self.ESPACIO * self.x_pad)
 
-            resto_acumulado_xfila:int = 0                     # Resto acumulado celda a celda... en pruebas
+            # resto_acumulado_xfila:int = 0                     # Resto acumulado celda a celda... en pruebas
         
             """ 
             ███ FILA-ROW APPEND VALORES (Dependiendo del tipo de impresión) ███ 
@@ -4103,7 +4092,7 @@ class F_r_a_n_k_y(Tablero):
                     lista_print_xfila.append(RESET_between)
                     continue
                 pass                  
-                
+
                 # ■ Preparo un booleano(b_lista) para pasarlo a la funcion self.__get_valor_diferencia(). 
                 # ■ Sirve para saber si width_formato será tratado como fixed(si b_lista == True) o como family_impresion (si b_lista == False)
                 b_lista = True if lista and 0 <= j < len(lista) else False
@@ -4115,8 +4104,6 @@ class F_r_a_n_k_y(Tablero):
                                                                      width_formato=matriz_F_ancho_cuadrado[i][j], 
                                                                      family_impresion=family_impresion, 
                                                                      b_lista=b_lista)
-                # valor_celda = new_valor
-
                 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
                 # LISTA-FIX 
                 # ■■ Esta es al opcion de lista personalizada(lista == [7,7,5] xEj), que se trata siempre como fixed
@@ -4151,12 +4138,6 @@ class F_r_a_n_k_y(Tablero):
                         lista_print_xfila.append( f'{valor_OK}{self.ESPACIO * diferencia.abs()}')
                     else:
                         lista_print_xfila.append( f'{valor_OK}')
-                    # ♣♣♣♣♣♣♣♣
-                    resto_acumulado_xfila += diferencia
-
-                else:
-                    print('Error Logico: Tipo de impresión no soportado.')
-                    return None
                 pass
                 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
                 # APPEND SP_BETWEEN
