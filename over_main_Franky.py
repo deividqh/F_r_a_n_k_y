@@ -26,7 +26,10 @@ from colorama import Fore, Back, Style, init  # ■ COLORAMA PARA COLORES EN TER
 # ====================================================================================
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ====================================================================================
-F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo" , pie_datapush = "Mensaje Salida" , pad_x=5 )
+F_RANK_Y = F_r_a_n_k_y( dimension =  "6x12" , 
+                        head_datapush = f"{Fore.YELLOW}Mensaje Head{Style.RESET_ALL}: Opcional: str, list, matriz" , 
+                        pie_datapush = f'{Fore.YELLOW}Mensaje Pie{Style.RESET_ALL}: Salir {Fore.GREEN}<<<{Style.RESET_ALL}  ■ Help-Exec {Fore.CYAN}?{Style.RESET_ALL}  ■ Repeat {Fore.CYAN}<{Style.RESET_ALL} ■ (Info)  {Fore.CYAN}??{Style.RESET_ALL}' , 
+                        pad_x=5 )
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , pie_datapush = "Mensaje Salida" , pad_x=5 )
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo"  , pad_x=5 )
 
@@ -40,11 +43,11 @@ def main():
     # The_X_Men = XindeX()
     The_X_Men = Over_Main(tipo_index='a', b_mode_all=True, b_loop=True )
 
-    # 2 ■■■■■■■■■■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS 
+    # 2 ■■■■■■■■■■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS ?????? aqui no se pueden poner colores!!!!!!!!!!!!
     The_X_Men.addX( titulo='MenuPpal',  
                     padre=None, 
                     ipadre=None ,  
-                    lst_items=[ ("F_RANK_Y" , info_TABLERO) , 
+                    lst_items=[ (f"F_RANK_Y" , info_TABLERO) , 
                                 ('IMPRIMIR', info_IMPRIMIR) , 
                                 ("GET", info_GETTING), 
                                 ("PUSH" , info_push), 
@@ -56,34 +59,43 @@ def main():
                     padre='MenuPpal' , 
                     ipadre="F_RANK_Y"  , 
                     # lst_items = [(f"CREAR FRANKY",crear_tablero), 
-                    lst_items = [(f"{Fore.GREEN}CREAR FRANKY{Style.RESET_ALL}",crear_tablero), 
-                                    (f"{Fore.GREEN}INICIAR Tablero{Style.RESET_ALL}", iniciar_tablero)] )  
+                    lst_items = [(f"{Fore.GREEN}CREAR FRANKY{Style.RESET_ALL}... Crea un Tablero ",crear_tablero), 
+                                    (f"INICIALIZA Tablero {Fore.GREEN}(default)", iniciar_tablero)] )  
     The_X_Men.addX( titulo='SUB_IMPR' , 
                     padre='MenuPpal' , 
                     ipadre="IMPRIMIR" , 
                     lst_items = [("IMPRIMIR Modo Max",print_max),
                                  (f"IMPRIMIR Modo Literal / {Fore.GREEN}Mosaico{Style.RESET_ALL}",print_literal) , 
                                  ("IMPRIMIR Modo Fixed",print_fixed), 
-                                 ('IMPRIMIR Modo Lista', print_personal),                #
-                                 ('IMPRIMIR Lista Ambigous ', print_ambigous), 
+                                 (f'IMPRIMIR Modo {Fore.CYAN}Lista', print_personal),                #
+                                 ('IMPRIMIR Lista Ambigous', print_ambigous), 
                                  ('IMPRIMIR x Nombre Rango', print_rango), 
-                                 ('IMPRIMIR ALL IN ONE (FROM-TO)', print_from_to)] )        # 
+                                 (f'IMPRIMIR {Fore.YELLOW}ALL IN ONE{Style.RESET_ALL} (FROM-TO)', print_from_to)] )        # 
     The_X_Men.addX( titulo='SUB_GET'  , 
                     padre='MenuPpal' , 
                     ipadre="GET"      , 
-                    lst_items = [("GETTING Fila",get_fila), ("GETTING Columna",get_columna), (f"GETTING Valor By  {Fore.GREEN}Fila-Columna{Style.RESET_ALL}", get_fila_columna), (f"{Fore.GREEN}GETTING Valor{Style.RESET_ALL} By Celda(A:0)", get_celda), ("GETTING Matriz Values", get_matriz_values)])
+                    lst_items = [(f"GETTING {Fore.GREEN}{Fore.CYAN}Fila",get_fila), 
+                                 (f"{Fore.CYAN}GETTING Columna",get_columna), 
+                                 (f"GETTING Valor By {Fore.GREEN}Fila-Columna{Style.RESET_ALL}", get_fila_columna), 
+                                 (f"GETTING Valor By {Fore.GREEN}Celda{Style.RESET_ALL}(A:0)", get_celda), 
+                                 ("GETTING Matriz Values", get_matriz_values)])
     The_X_Men.addX( titulo='SUB_PUSH' , 
                     padre='MenuPpal' , 
                     ipadre="PUSH"     , 
-                    lst_items = [("PUSH MATRIZ",matriz_to_tablero), ("PUSH LISTA", push_lista) ,("PUSH OVER Fila",push_valor_over_fila), ("PUSH OVER Column",push_valor_over_columna), ('PUSH Valor By Celda (C:3)', push_celda), ('PUSH valor by fila / columna', push_fila_columna)] )
+                    lst_items = [(f"PUSH {Fore.GREEN}MATRIZ",matriz_to_tablero), 
+                                 (f"PUSH {Fore.GREEN}LISTA", push_lista) ,
+                                 (f"PUSH OVER {Fore.GREEN}Fila",push_valor_over_fila), 
+                                 (f"PUSH OVER {Fore.GREEN}Column",push_valor_over_columna), 
+                                 (f'PUSH Valor {Fore.GREEN}By Celda (C:3)', push_celda), 
+                                 (f'PUSH valor {Fore.GREEN}By fila / columna', push_fila_columna)] )
     The_X_Men.addX( titulo='SUB_DEL'  , 
                     padre='MenuPpal' , 
                     ipadre="DEL"      , 
-                    lst_items = [("DEL Fila Over F_RANK_Y",del_fila), ("Del Column",del_columna), ("Del Celda", del_celda)] )    
+                    lst_items = [(f"DEL {Fore.CYAN}Fila{Style.RESET_ALL} Over F_RANK_Y",del_fila), (f"Del {Fore.CYAN}Column{Style.RESET_ALL}",del_columna), (f"Del {Fore.CYAN}Celda{Style.RESET_ALL}", del_celda)] )    
     The_X_Men.addX( titulo='SUB_RANGOS', 
                     padre='MenuPpal', 
                     ipadre="RANGOS"   , 
-                    lst_items = [("CREAR Rango",crear_rango), ("BUSCAR Rango",buscar_rango), ("ELIMINAR Rango",delete_rango) , ('VER INFO Rangos Tablero', ver_info_rangos), ('PULL TO RANGO', pull)] )  
+                    lst_items = [(f"{Fore.GREEN}CREAR{Style.RESET_ALL} Rango",crear_rango), (f"{Fore.GREEN}BUSCAR{Style.RESET_ALL} Rango",buscar_rango), (f"{Fore.GREEN}ELIMINAR{Style.RESET_ALL} Rango",delete_rango) , (f'{Fore.GREEN}VER{Style.RESET_ALL} INFO Rangos Tablero', ver_info_rangos), (f'{Fore.GREEN}PULL TO{Style.RESET_ALL} RANGO', pull)] )  
     The_X_Men.addX( titulo='SUB_MISC'  , 
                     padre='MenuPpal', ipadre="MISCELANEA" , 
                     lst_items=[("Prueba Impresion Masiva" , impresion_masiva), 
@@ -96,7 +108,7 @@ def main():
                                 ] )    
 
     # 3 ■■■■■■■■■■ LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
-    retorno = The_X_Men.mystyca( titulo='MenuPpal', head_datapush  = f" XINDEX - {Fore.CYAN}OVER-FRANKY{Style.RESET_ALL}" , pad_x=15 )
+    retorno = The_X_Men.mystyca( titulo='MenuPpal', head_datapush  = f" XINDEX - {Fore.CYAN}OVER-FRANKY{Style.RESET_ALL}" , pad_x=5 )
 
     # 4 ■■■■■■■■■■ SALE DEL MENU ________________________________________________________________
     print(f"::: THE END en MAIN() ::: {retorno if retorno else 'no retorno'} ")    
@@ -178,11 +190,26 @@ def info_IMPRIMIR():
         ■ imprimir( ) => ajusta al maximo de cada columna ( MAX-sin/sp )
         ■ imprimir( sp_between = 2 ) => maximo de cada columna ( MAX-con/sp )        
         ■ imprimir( ancho_columna = 0 , sp_between = 0 ) => ( LITERAL PURO ) ....XindeX
-        ■ mprimir( ancho_columna = 0 , sp_between = 2 ) => (LITERAL) (sin espacio para las celdas pero con espacio entre las columnas.)(No muy usado)
+        ■ imprimir( ancho_columna = 0 , sp_between = 2 ) => (LITERAL) (sin espacio para las celdas pero con espacio entre las columnas.)(No muy usado)
         ■ imprimir( ancho_columna = 15 , sp_between = 5 ) => columnas al 15 todas. █ sp_between = 5: espacio entre columnas de 5 char
         ■ imprimir( lista = [0,1,5,4,3,2] , sp_between = 5 ) => cada columna a su ajuste personalizado y si falta de la lista al max █ 5 entre columnas
         ■ imprimir( ancho_columna = 15 , lista = [0,1,5,4,3,2] , sp_between = 3 ) => cada columna a la lista y si falta el resto al ancho_columna=15. █ deja 3 entre columnas.
 
+        ■ baseline_format: ■ lista = None ■ sp_between=1 ■ ancho_columna=0      ■ (mosaico)
+        {:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}  
+        ■ baseline_format: ■ lista = None ■ sp_between=1 ■ ancho_columna=None   ■ (max)
+        {:<11}{:<1}{:<4}{:<1}{:<5}{:<1}{:<4}{:<1}{:<6}{:<1}{:<0}{:<1}{:<0}{:<1}{:<17}{:<1}{:<0}{:<1}{:<0}{:<1}
+        ■ baseline_format: ■ lista = None ■ sp_between=1 ■ ancho_columna=5      ■ (fix)
+        {:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}
+        
+        ■ baseline-format: ■ lista= [7,7] ■ sp_between=1 ■ ancho_columna=0      ■ (mosaico)(list-mosaico)
+        {:<7}{:<1}{:<7}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}{:<0}{:<1}
+        ■ baseline-format: ■ lista= [7,7] ■ sp_between=1 ■ ancho_columna=None   ■ (max)(list-max)
+        {:<7}{:<1}{:<7}{:<1}{:<5}{:<1}{:<4}{:<1}{:<6}{:<1}{:<0}{:<1}{:<0}{:<1}{:<17}{:<1}{:<0}{:<1}{:<0}{:<1}
+        ■ baseline_format: ■ lista= [7,7] ■ sp_between=1 ■ ancho_columna=5      ■ (fix)(list-fix)
+        {:<7}{:<1}{:<7}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1}{:<5}{:<1} 
+
+        
     """)
 
 # B1
@@ -621,20 +648,20 @@ def info_push():
 def matriz_to_tablero():
     global F_RANK_Y
     matriz = [
-        [1, None, 3333],
-        [4, 5.5,6, f'{Fore.CYAN}Ey{Style.RESET_ALL} You'],
-        ['True', False, 'A0']
+        [False, None, 3333],
+        [f'{Fore.MAGENTA}4{Style.RESET_ALL}', 5.5,6, f'{Fore.CYAN}Ey{Style.RESET_ALL} You'],
+        [f'{Fore.BLUE}True', 1, 'A0']
     ]
     # {Fore.RED}{Back.GREEN}
     # {Style.RESET_ALL}
     print(f'{Fore.CYAN}MATRIZ{Style.RESET_ALL} A PUSHAR: {Fore.CYAN}{matriz}{Style.RESET_ALL}')
-    print(f'Hidalgo Caballero in {Fore.CYAN}H:2')
-    print(f'Loren Ipsum       in {Fore.CYAN}A:0')
+    print(f'Hidalgo Caballero in  ► {Fore.BLUE}H:2{Style.RESET_ALL} Loren Ipsum ► {Fore.CYAN}A:0')
     dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
 
     retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )
+    F_RANK_Y.push(data_push = f'{Fore.GREEN}Loren{Style.RESET_ALL} Ipsum que estas en los cielos', celda_inicio = 'A:0' , b_lineal = False)
     F_RANK_Y.push(data_push = f'Hidalgo {Fore.CYAN}Caballero', celda_inicio ='H:2' , b_lineal = False)
-    F_RANK_Y.push(data_push = f'{Fore.GREEN}Loren{Style.RESET_ALL} Ipsum', celda_inicio = 'A:0' , b_lineal = False)
+    F_RANK_Y.push(data_push = f'{Fore.MAGENTA}Globus{Fore.CYAN} Palidus', celda_inicio ='H:4' , b_lineal = False)
     if retorno:    
         print('\nMATRIZ TO F_RANK_Y')
         F_RANK_Y.imprimir(sp_between = 0 , ancho_columna = 0)
