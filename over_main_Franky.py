@@ -1,27 +1,22 @@
-# xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-# OBJETO     T A B L E R O
-# xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
 import os           
-
-# xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-# El objeto de estas pruebas xxxxxxxxxxxxxxxxxxxxxxxxxx
-# from classMenuDvd.Franky import Rangutan as Rangutan
-from Franky import Rango as Rango
-from Franky import F_r_a_n_k_y
-
-# mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-# El Menu de todo Esto mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-# from classMenuDvd.classXindeX import XindeX 
-from classIndeX.classXindeX import Over_Main 
-# _____________________________________________________________________________
-# Cachar Datos Seguros por Teclado 
-from Sdata import Sdata
-# ____________________________________________________________
-# Para validar: mail, valores entre, fechas... 
-from Sdata import StringTo as VAL
-
 import pyfiglet
 from colorama import Fore, Back, Style, init  # ■ COLORAMA PARA COLORES EN TERMINAL....por si se quiere usar colores para 'ayudas'
+
+# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+# El objeto de estas pruebas ■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+from Franky import Rango as Rango     # Clase para crear Rangos de Celdas. Version simplificada de F_r_a_n_k_y. solo para Memoria.
+from Franky import F_r_a_n_k_y        # Clase para crear Tableros con Rangos de Celdas. Head / Body / Pie.
+
+# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+# El Menu de todo Esto ■■■■■■■
+# from classMenuDvd.classXindeX import XindeX     # Versión simplificada de Over_Main.
+from classIndeX.classXindeX import Over_Main      # Versión de Lanzamiento de XindeX como Demonio y Background, Modo Like, Modo Sub-Menu.
+
+# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+# Cachar Datos Seguros por Teclado 
+from Sdata import Sdata     # Clase de complemento de Over_Main para cachar datos (permite NULL, valores por defecto, validacion de tipos...) por teclado.
+
 
 # ====================================================================================
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
@@ -39,11 +34,11 @@ F_RANK_Y = F_r_a_n_k_y( dimension =  "6x12" ,
 # 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def main():
-    # 1 ■■■■■■■■■■ INSTANCIO EL OBJETO XINDEX 
+    # 1 ███████████████  INSTANCIO EL OBJETO XINDEX 
     # The_X_Men = XindeX()
     The_X_Men = Over_Main(tipo_index='a', b_mode_all=True, b_loop=True )
 
-    # 2 ■■■■■■■■■■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS ?????? aqui no se pueden poner colores!!!!!!!!!!!!
+    # 2 ███████████████ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS ?????? aqui no se pueden poner colores!!!!!!!!!!!!
     The_X_Men.addX( titulo='MenuPpal',  
                     padre=None, 
                     ipadre=None ,  
@@ -58,7 +53,6 @@ def main():
     The_X_Men.addX( titulo='SUB_CREAR', 
                     padre='MenuPpal' , 
                     ipadre="F_RANK_Y"  , 
-                    # lst_items = [(f"CREAR FRANKY",crear_tablero), 
                     lst_items = [(f"{Fore.GREEN}CREAR FRANKY{Style.RESET_ALL}... Crea un Tablero ",crear_tablero), 
                                     (f"INICIALIZA Tablero {Fore.GREEN}(default)", iniciar_tablero)] )  
     The_X_Men.addX( titulo='SUB_IMPR' , 
@@ -68,7 +62,6 @@ def main():
                                  (f"IMPRIMIR Modo Literal / {Fore.GREEN}Mosaico{Style.RESET_ALL}",print_literal) , 
                                  ("IMPRIMIR Modo Fixed",print_fixed), 
                                  (f'IMPRIMIR Modo {Fore.CYAN}Lista', print_personal),                #
-                                 ('IMPRIMIR Lista Ambigous', print_ambigous), 
                                  ('IMPRIMIR x Nombre Rango', print_rango), 
                                  (f'IMPRIMIR {Fore.YELLOW}ALL IN ONE{Style.RESET_ALL} (FROM-TO)', print_from_to)] )        # 
     The_X_Men.addX( titulo='SUB_GET'  , 
@@ -99,7 +92,7 @@ def main():
     The_X_Men.addX( titulo='SUB_MISC'  , 
                     padre='MenuPpal', ipadre="MISCELANEA" , 
                     lst_items=[("Prueba Impresion Masiva" , impresion_masiva), 
-                                (f'Get {Fore.GREEN} Data {Style.RESET_ALL}', get_datos), 
+                                (f'Get {Fore.GREEN} General Data {Style.RESET_ALL}', get_datos_generales), 
                                 (f'Ejemplo Colorama', ejemplo_colorama), 
                                 ('Cambia HEAD', cambia_cabecera) , 
                                 ('Cambia PIE', cambia_pie) ,
@@ -107,14 +100,14 @@ def main():
                                 ('Set Tipo de Marco', set_estilo_marco)                                 
                                 ] )    
 
-    # 3 ■■■■■■■■■■ LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
+    # 3 ███████████████ LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
     retorno = The_X_Men.mystyca( titulo='MenuPpal', head_datapush  = f" XINDEX - {Fore.CYAN}OVER-FRANKY{Style.RESET_ALL}" , pad_x=5 )
 
-    # 4 ■■■■■■■■■■ SALE DEL MENU ________________________________________________________________
+    # 4 ███████████████ SALE DEL MENU ________________________________________________________________
     print(f"::: THE END en MAIN() ::: {retorno if retorno else 'no retorno'} ")    
     
 
-# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  F_RANK_Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  FUNCIONES REFERENCIADAS EN EL XINDEX  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def info_TABLERO():
     print(""" 
         ■■■■■■■■  I N F O R M E   F R A N K Y   ■■■■■■■■
@@ -168,7 +161,9 @@ def iniciar_tablero():
     F_RANK_Y.iniciar(valor = val['val'])
 
 
-# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  IMPRIMIR  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+# █████████████████████████████████████████████████████████████████████
+# ███████████████████████████  IMPRIMIR  ██████████████████████████████
+# █████████████████████████████████████████████████████████████████████
 def info_IMPRIMIR():
     print(""" 
         ■■■■■■■■  I N F O R M E   I M P R I M I R    ■■■■■■■■
@@ -281,25 +276,11 @@ def print_personal():
     F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] )
 
 # B5
-def print_ambigous():
-    global F_RANK_Y  
-    
-    msg_titulo = pyfiglet.figlet_format(f"Lista Ambiguous", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
-    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
-
-    print(F'imprime {Fore.BLUE}Lista{Style.RESET_ALL} De Enteros  Con {Fore.BLUE}Ancho Columna{Style.RESET_ALL} = None (Ambiguous)')      
-    print(f'.... El resto de Columnas se Ajusta al MAXIMO-COLUMNA(ancho_columna = None)')      
-    
-    dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada=f'Introduce {Fore.BLUE}Anchos{Style.RESET_ALL} De Columna Separando Por Comas (5,4,7,...)', permite_nulo=False)
-    dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada=f'Introduce El {Fore.CYAN}Espacio{Style.RESET_ALL} Entre Las Columnas ')
-    
-    print(f'lista = {dat['L']}  |  sp_between = {dat['S']}  |  ancho_columna = {None} ')
-    
-    F_RANK_Y.imprimir( ancho_columna = None , lista = dat['L'] , sp_between = dat['S'])
-
-# B6
 def print_rango():
     global F_RANK_Y  
+    msg_titulo = pyfiglet.figlet_format(f"Imprime Rango", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
+
     dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='Introduce el Nombre del Rango a IMPRIMIR')    
 
     print(f'{Fore.YELLOW}IMPRIMIR RANGO{Style.RESET_ALL} {dat['R']} ■ {Fore.YELLOW}MAX-COLUMNA{Style.RESET_ALL} ■ {Fore.YELLOW}ESPACIO ENTRE-COLUMNAS{Style.RESET_ALL} = 2 ■ {Fore.YELLOW}LISTA{Style.RESET_ALL} = None')
@@ -314,7 +295,9 @@ def print_rango():
 def print_from_to():
     from colorama import Fore      # Colores
     global F_RANK_Y  
-    print('\nIMPRIME FROM FILA TO FILA')    
+    msg_titulo = pyfiglet.figlet_format(f"FROM FILA TO FILA", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
+    print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
+    # print('\nIMPRIME FROM FILA TO FILA')    
 
     dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA FROM ')
     Sdata.set_valor_bydef(int,None)
@@ -334,8 +317,10 @@ def print_from_to():
                         ancho_columna = dat['A'] , 
                         fila_from=dat['F'], fila_to=dat['T'] )
 
+# ███████████████████████████████████████████████████████████████████████████████████
+# ██████████████████████████████████  GETTING  ██████████████████████████████████████
+# ███████████████████████████████████████████████████████████████████████████████████
 
-# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  GETTING  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def info_GETTING():
     msg_titulo = pyfiglet.figlet_format(f"INFORME  GETTING", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
     print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
@@ -405,7 +390,9 @@ def get_matriz_values():
     print(lst_values)
 
 
-# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  DEL  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+# ███████████████████████████████████████████████████████████████████████████████████
+# █████████████████████████████████████  DEL ████████████████████████████████████████
+# ███████████████████████████████████████████████████████████████████████████████████
 def info_DEL():
     print(""" 
         ■■■■■■■■  I N F O R M E   D E L E T E   ■■■■■■■■
@@ -487,7 +474,9 @@ def del_columna():
 
 
 
-# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  RANGO  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+# █████████████████████████████████████████████████████████████████████████████
+# ██████████████████████████████████  RANGO  ██████████████████████████████████
+# █████████████████████████████████████████████████████████████████████████████
 def info_RANGO():
     print(""" 
         ■■■■■■■■  I N F O R M E   R A N G O   ■■■■■■■■
@@ -558,7 +547,9 @@ def pull():
 
 
 
-# ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  PUSH  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+# ██████████████████████████████████████████████████████████████████████████████        
+# ██████████████████████████████████  PUSH  ████████████████████████████████████
+# ██████████████████████████████████████████████████████████████████████████████        
 def info_push():
     print(""" 
         ■■■■■■■■  I N F O R M E   P U S H  ■■■■■■■■
@@ -729,7 +720,7 @@ def push_lista():
     #     b_lineal = False
     F_RANK_Y.push(data_push=dat['L'], celda_inicio=dat['i'] , b_lineal=True, eje = dat['VH'])
 
-def get_datos():
+def get_datos_generales():
     global F_RANK_Y
     ultima_fila_usada = F_RANK_Y.last_fila_used()
     print(f'\nÚltima Fila Usada ■ {ultima_fila_usada}')
@@ -775,7 +766,7 @@ def impresion_masiva():
     global F_RANK_Y
     matriz_pruebas = [  ['wIP', 12, '14', 16], 
                         [23 , '25', 27], 
-                        [37, "WIP" , '34' ]]
+                        [True, "WIP" , None ]]
 
     print(f'■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■')
     print(f'IMPRESION MASIVA SOBRE UN RANGO Y AL FINAL SOBRE UN TABLERO FRANKY. USO UNA MATRIZ PARA VISUALIZAR LOS DATOS\n{matriz_pruebas}')
@@ -785,7 +776,7 @@ def impresion_masiva():
     
     print('\nRANGO CREADO: Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = "-")')
     print(rango)
-
+    print(f'matriz_pruebas Usada para la impresión masiva: {matriz_pruebas}')
     rango.push(data_push = matriz_pruebas , celda_inicio = "C:2")
 
     print('\nGET VALUES:')
@@ -891,9 +882,9 @@ def set_color_marco():
     #     char_pie=Fore.BLUE + "═"      # Y el pie
     # )
 
-# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+# ██████████████████████████████████████████████████████████████████████████████████████████████████
+# █████████████████████████████████████████  M A I N  ██████████████████████████████████████████████
+# ██████████████████████████████████████████████████████████████████████████████████████████████████
 if __name__ == "__main__":
     # ---- Limpio la terminal 
     os.system('cls')
