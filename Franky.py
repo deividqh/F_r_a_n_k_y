@@ -1793,7 +1793,7 @@ class Rango(Celda):
                 # INTERCALA EL CARACTER CHAR ENTRE LOS VALORES DE LA LISTA: [1,2,3,4] => [1,'',2,'',3,'',4,''] => PARA CONTEMPLAR  sp_between.
                 lst_valores_formato_print_x_fila = Rango.between_listas( lista = lst_values_fila, char = self.valor_default)
                                 
-                print(str_formato.format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
+                print(str_formato.format(*lst_valores_formato_print_x_fila)) 
 
         except Exception as e:
             print(f'{e}')
@@ -1811,9 +1811,11 @@ class Rango(Celda):
         if ancho_columna == None and lista == None and sp_between == 0:
             """ ■ MAX-COLUMNA SSP (PURO) """
             name_impresion = TYPE_PRINT.MAX_SSP
+        
         elif ancho_columna == None and lista == None and sp_between != 0:
             """ ■ MAX-COLUMNA CSP"""
             name_impresion = TYPE_PRINT.MAX_CSP
+        
         elif ancho_columna != None and lista == None and sp_between == 0:
             if ancho_columna == 0:
                 """ ■ LITERAL SSP (PURO) """
@@ -1821,6 +1823,7 @@ class Rango(Celda):
             else:
                 """ ■ FIXED SSP"""
                 name_impresion = TYPE_PRINT.FIXED_SSP
+        
         elif ancho_columna != None and lista == None and sp_between != 0:
             if ancho_columna == 0:
                 """ ■ LITERAL + CSP + ANCHO-ZERO """
@@ -1828,6 +1831,7 @@ class Rango(Celda):
             else:
                 """ ■ FIXED CSP"""
                 name_impresion = TYPE_PRINT.FIXED_CSP
+        
         elif ancho_columna == None and lista != None and sp_between == 0:
             """ ■ LISTA PERSONAL + SSP + ANCHO-MAX(RESTO) """
             name_impresion = TYPE_PRINT.LIST_MAX_SSP
@@ -1843,6 +1847,7 @@ class Rango(Celda):
             else:
                 """ ■ LISTA + ANCHO FIXED + SSP """
                 name_impresion = TYPE_PRINT.LIST_FIXED_SSP
+        
         elif ancho_columna != None and lista != None and sp_between != 0:
             if ancho_columna == 0:
                 """ ■ LISTA + CSP + ANCHO-ZERO"""
@@ -1850,7 +1855,9 @@ class Rango(Celda):
             else:
                 """ ■ LISTA + ANCHO + CSP """
                 name_impresion = TYPE_PRINT.LIST_FIXED_CSP
-
+        else:
+            # print(f'Error::: No se ha podido determinar el tipo de impresion.')
+            return None
         # Una vez que sabemos el tipo por-menorizado de la impresión, Retornamos su Familia.
         if (name_impresion == TYPE_PRINT.LITERAL      or name_impresion == TYPE_PRINT.MOSAICO or 
             name_impresion == TYPE_PRINT.LIST_LITERAL or name_impresion == TYPE_PRINT.LIST_MOSAICO ):
@@ -1862,7 +1869,7 @@ class Rango(Celda):
               name_impresion == TYPE_PRINT.LIST_MAX_SSP or name_impresion == TYPE_PRINT.LIST_MAX_CSP):                 
             return 'MAX'
         else:
-            print(f'Error::: No se ha podido determinar el tipo de impresion.')
+            # print(f'Error::: No se ha podido determinar el tipo de impresion.')
             return None
     
     # RECOGE TODAS LAS OPCIONES DE IMPRESION CON: ANCHO_COLUMNA Y/O LISTA + ESPACIO_ENTRE_COLUMNAS
@@ -2739,7 +2746,8 @@ class F_r_a_n_k_y(Tablero):
     >>> DATA:          Datos del cuerpo del menu. Puede ser un str o una lista de str o matriz de str
     >>> DATA_SALIDA:   Datos de salida(PIE) del menu. Puede ser un str o una lista de str o matriz de str
     """
-
+    RESET_ALL = f'{Style.RESET_ALL}'                        # cte colorama para quitar todos los formatos ANSI establecidos.
+    lista_family = ['MOSAICO', 'FIX', 'MAX']
     FRANKY_STYLE = {'char_head' : '▄',        # Char de arriba del HEAD ■ 
                     'char_up_body'  : '▄' ,   # Char bajo el HEAD / sobre el BODY
                     'char_down_body': '▀' ,   # Char de arriba el PIE / bajo el BODY
@@ -2821,7 +2829,12 @@ class F_r_a_n_k_y(Tablero):
             'margen':       0
         }
     }
-    def __init__( self, dimension:str= "20x30" , head_datapush = None , pie_datapush = None , margen:int = 0 ,  pad_x:int = 20 , x_pad:int = 2 ):        
+    def __init__( self, dimension:str= "20x30" , 
+                        head_datapush = None , 
+                        pie_datapush = None , 
+                        margen:int = 0 ,  
+                        pad_x:int = 20 , 
+                        x_pad:int = 2 ):        
         """ ■■■■ Inicializa el Menu con los valores de la cabecera y el pie.
         [dimension](str): Dimension del Menu
         [head_datapush](str)(list): Frase del Head
@@ -2847,16 +2860,20 @@ class F_r_a_n_k_y(Tablero):
         if not self.lst_rangos or not self.matriz: 
             print('\n\nNO SE HA PODIDO CREAR EL TABLERO.!!!!!!\n\n')
             return None
+        
+        # ■■■■■■ Diccionario de tipos de impresion byDef de Head Body y Pie. 
+        self.dicc_print = {'head': {'lista': None, 'ancho_columna': None, 'sp_between': 1},    # ■ ■ ■ 'MAX'
+                            'body': {'lista': None, 'ancho_columna': None, 'sp_between': 1},    # ■ ■ ■ 'MAX'
+                            'pie':  {'lista': None, 'ancho_columna': None, 'sp_between': 1}     # ■ ■ ■ 'MAX'
+                        }
          
         # ■■■■■ DEFINICION DE LOS ESPACIOS HORIZONTALES
         self.margen:int = margen    # ESPACIO entre el inicio y el char_marco izq
-        # self.margen:int = 10    # ESPACIO entre el inicio y el char_marco izq
         self.x_pad:int  = x_pad     # ESPACIO entre el char_marco y la columna 'A' (inicio de contenido)
         self.pad_x:int  = pad_x     # ESPACIO entre el final del contenido y el char_marco derecho
 
         # ■■■■■ CARACTERES VERTICALES PARA EL MARCO DEL TABLERO PPAL (CUERPO) 
         self.char_marco:str     = self.FRANKY_STYLE.get('char_marco', '█')          # caracter de la linea de inicio y cierre de: Head / Body / Pie
-        # self.char_marco = f'{Fore.GREEN}█{Style.RESET_ALL}'
         # ■■■■■ CHARS HORIZONTALES PARA EL MARCO DE LA CABECERA Y EL PIE
         self.char_head:str      = self.FRANKY_STYLE.get('char_head', '▄')           # up caracter de la primera linea de cabecera.
         self.char_up_body:str   = self.FRANKY_STYLE.get('char_up_body', '▄')        # down - caracter de la linea de cierre del Head
@@ -2865,7 +2882,7 @@ class F_r_a_n_k_y(Tablero):
         # ■■■■■ DATOS DE HEAD Y PIE
         self.head_datapush = head_datapush      # La Frase Que se pone en el Head del Menu: (frase, rango, matriz, lista)                
         self.pie_datapush = pie_datapush        # informacion del pie(Salida Help Repeat)
-        
+
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■       
         # ■■■■■ CREAR TABLERO:  HEAD ■■■■■■     
         self.head = None          
@@ -2873,7 +2890,6 @@ class F_r_a_n_k_y(Tablero):
             if isinstance(self.head_datapush, str):
                 """ ■■■ CADENA  """
                 self.head  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = 1 )
-                pass
             elif isinstance(self.head_datapush, list):
                 if SttS.es_lista_de_listas(matriz = self.head_datapush):
                     """ ■■■ MATRIZ """
@@ -2882,9 +2898,10 @@ class F_r_a_n_k_y(Tablero):
                 else:
                     """ ■■■ LISTA """
                     self.head  = Tablero( total_columnas_tablero = num_columnas, total_filas_tablero = 1 )
-                    pass
+                pass
 
             self.head.push( data_push = self.head_datapush , celda_inicio = 'A:0' )
+            
         
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         #  ■■■■■ CREAR TABLERO:  PIE ■■■■■
@@ -2914,7 +2931,8 @@ class F_r_a_n_k_y(Tablero):
 
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         # ■■■■ IMPRESION ■■■■■■■■■■■■■■■■■■
-        
+        # self.matriz_V_bruto: list = []   # Matriz de valores brutos del tablero. Se usa para imprimir el tablero.
+        # self.matriz_L_limpio: list = []  # Matriz de valores sin codigos ANSI del tablero. Se usa para datos de Longitud para imprimir el tablero.
         """ 
         •••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••
         UNA VEZ CREADOS LOS TABLEROS, SE PUEDE HACER: PUSH , IMPRIMIR , GETTING, PULL , CREAR RANGOS SOBRE SELF( F_r_a_n_k_y )
@@ -2957,6 +2975,22 @@ class F_r_a_n_k_y(Tablero):
         
         # RETORNO EL HEAD 
         return self.head
+
+    # ■■■■■■■■ SET STYLE PRINT TABLERO: Establece el estilo de impresión para un tablero específico.
+    def set_family(self, name_tablero:str='head', lista:list=None, ancho:int=None, sp_between:int=1):
+        """ ■■ Establece el estilo de impresión para un tablero específico.
+        [tablero] (Tablero): El tablero al que se le aplicará el estilo. self.head ó self.pie, body se imprime por self.imprimir()
+        [lista] (list, opcional): Lista de datos a imprimir en el tablero.
+        [ancho] (int, opcional): Ancho del tablero.
+        [sp_between] (int, opcional): Espacio entre los elementos impresos.
+        """        
+        if name_tablero not in ['head', 'body', 'pie']: return None
+
+
+        self.dicc_print[name_tablero]['lista'] = lista
+        self.dicc_print[name_tablero]['ancho_columna'] = ancho
+        self.dicc_print[name_tablero]['sp_between'] = sp_between
+        return True
     
     # GETTER PIE:  Devuelve el Tablero Pie .... Puede servir para validar en caso de que devuelva None
     def get_pie(self):
@@ -3063,29 +3097,34 @@ class F_r_a_n_k_y(Tablero):
                                     Si lista == None, No se tiene en cuenta la lista y se trabaja con sp_between y ancho_columna.
                                     Si lista != None, se trabaja con la lista como ancho FIXED y el resto(si falta alguna) se tiene en cuenta sp_between y ancho_columna como en los casos anteriores.
         """        
+        # Valida la entrada
+        lista, ancho_columna, sp_between, fila_from, fila_to = self.ok_data(tablero = self, fila_from = fila_from, fila_to = fila_to, 
+                                                                            lista = lista, 
+                                                                            ancho = ancho_columna, 
+                                                                            between = sp_between)        
+        if sp_between == None or fila_from == None or fila_to == None:
+            print(f'Error::: Imprimir Franky ::: No se han pasado los parametros necesarios para imprimir el tablero')
+            return None
+        # ■ Cacha los datos para el body 
+        self.dicc_print['body']['lista']         = lista
+        self.dicc_print['body']['ancho_columna'] = ancho_columna
+        self.dicc_print['body']['sp_between']    = sp_between
+        
+        # ■ Cacha el maximo_franky para imprimir el tablero.
+        maximo_franky = self.__get_maximum()
 
-       
-        """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-        IMPRESION
-        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
-        # if self.head:
-        #     # Marco ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        #     # print(self.linea_horizontal(char=self.char_pie, maximo_franky=maximo_franky))         
-        #     # self.__imprimir_tablero_literal(tablero = self.head  , lst_resto_to_add = lst_resto_to_add) 
-        #     self.imprimir_matricial(tablero = self.head,  sp_between = sp_between , ancho_columna = 0 , lista = None )
+        self.__imprimir_tablero_franky(tablero=self.head, maximo_franky=maximo_franky , up_line = True , down_line = False)                                     # ■■ HEAD
+        self.__imprimir_tablero_franky(tablero=self, maximo_franky=maximo_franky , up_line = True , down_line = True , fila_from=fila_from, fila_to=fila_to)    # ■■ BODY
+        self.__imprimir_tablero_franky(tablero=self.pie, maximo_franky=maximo_franky , up_line = False, down_line = True )                                      # ■■ PIE
+        
         # ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘ 
-        self.imprimir_matricial(tablero = self,  
-                                sp_between = sp_between , 
-                                ancho_columna = ancho_columna , 
-                                lista = lista , 
-                                fila_from = fila_from, 
-                                fila_to = fila_to )
-        # if self.pie:
-            # self.imprimir_matricial(tablero = self.pie,  sp_between = sp_between , ancho_columna = 0 , lista = None )
-            # self.__imprimir_tablero_literal(tablero = self.pie  , lst_resto_to_add = lst_resto_to_add) 
-            # # Marco ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # print(self.linea_horizontal(char=self.char_pie, maximo_franky=maximo_franky))
-            # pass
+        # self.imprimir_matricial(tablero = self,  
+        #                         sp_between = sp_between , 
+        #                         ancho_columna = ancho_columna , 
+        #                         lista = lista , 
+        #                         fila_from = fila_from, 
+        #                         fila_to = fila_to )
+
 
     # ◘◘◘◘◘◘◘ Asigna el envoltorio al body y añade el resto a cada fila.
     def get_lista_formato_envoltorio(self, lista_formato_contenido:list, lista_enteros_resto:list):
@@ -3118,106 +3157,7 @@ class F_r_a_n_k_y(Tablero):
         except Exception as e:
             print(f'{e}')
             return None
-
-    # IMPRIME LITERAL
-    def __imprimir_tablero_literal(self, tablero , lst_resto_to_add, fila_from:int=0, fila_to:int=None):
-
-        sp_between = 0
-        if not isinstance(tablero, Tablero):
-            print('no Tablero.....')
-        
-        # ■■ DESDE FILA
-        if not isinstance(fila_from, int): return None
-        fila_from = abs(fila_from)
-        
-        # ■■ HASTA FILA
-        if fila_to == None:
-            fila_to = tablero.celda_fin.fila        
-        else:
-            try:
-                fila_to=abs(int(fila_to))
-                # VALIDA LOS LIMITES DE LAS FILAS PASADAS
-                if not tablero.celda_inicio.fila <= fila_from <= fila_to <= self.celda_fin.fila:
-                    print('filas fuera de rango')
-                    return None                
-            except Exception as e:
-                print(f'{e}')
-                return None
-
-        """ ■■■■ CREA LA CADENA DE FORMATO. ■■■■ """
-        str_formato = tablero.get_baseline_format(sp_between = 0 , ancho_columna = 0 , lista = None)
-        if not str_formato:
-            print("Error Imprimir::: Error al formar str_formato ::: __imprimir_tablero_literal() ")
-            return None
-        
-        # TAMAÑO DEL CHAR MARCO(SE PUEDEN ELEGIR MAS DE UN CARACTER PARA EL MARCO) 
-        len_marco_limpio = Rango.len_limpio(texto = self.char_marco) if self.char_marco else 0
-
-        """ ■■■■ CREAR LISTA DE STR_FORMATO.... CADA FILA CON SU RESTO_TO_ADD """
-        lst_FINAL_FORMAT = [ "{:>"+str(self.margen)+"}"              +
-                            "{:>" + str(len_marco_limpio) + "}"  +
-                            "{:<" + str(self.x_pad)+"}"             + 
-                            str_formato                             + 
-                            "{:>"+str( resto_to_add )+"}"           +
-                            "{:>"+str(self.pad_x)+"}"               +
-                            "{:>"+str(len_marco_limpio)+"}"
-                        for resto_to_add in lst_resto_to_add
-                        ]
-
-        try:
-            # TRABAJAMOS SOBRE LOS VALORES.
-            for i, fila in enumerate(tablero.matriz):
-                if fila_from <= i <=fila_to:
-                    lst_valores_formato_print_x_fila=[]                    
-                    # Add: Envoltorio Izquierdo
-                    lst_valores_formato_print_x_fila.append(self.ESPACIO * self.margen)                     # ESPACIO ANTES DEL MARCO-IZQ
-                    lst_valores_formato_print_x_fila.append(self.char_marco )    # MARCO-IZQ(█) Y ESPACIO ANTES DE CONTENIDO
-                    lst_valores_formato_print_x_fila.append(self.ESPACIO * self.x_pad)    # MARCO-IZQ(█) Y ESPACIO ANTES DE CONTENIDO
-                    for celda in fila:
-                        # Add: valores
-                        lst_valores_formato_print_x_fila.append(str(celda.valor))                                # CONTENIDO
-                        # Add: sp_between
-                        lst_valores_formato_print_x_fila.append(self.ESPACIO * sp_between )                   # EL ESPACIO ENTRE LAS COLUMNAS  (sp_between)   
-                    pass
-                    # Add: Resto hasta el final. 
-                    lst_valores_formato_print_x_fila.append( self.ESPACIO * lst_resto_to_add[i] )           # AÑADE EL RESTO EN ESPACIOS
-                    lst_valores_formato_print_x_fila.append( self.ESPACIO * self.pad_x )                    # AÑADE PAD_X EN ESPACIOS      
-                    lst_valores_formato_print_x_fila.append( self.char_marco )                              # AÑADE EL MARCO HORIZONTAL █
-
-                    """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-                    ■■■■■■ IMPRIME LOS VALORES ■■■■■■ """
-                    print(lst_FINAL_FORMAT[i].format(*lst_valores_formato_print_x_fila))  # Cuando b_num_filas == False, no imprime los numeros de las Filas
-
-        except Exception as e:
-            print(f'{e}')
-            return None
     
-    # ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘
-    def imprimir_tablero(self, tablero, maximo_franky:int ):
-        """ Imprime el Head o el Pie en formato LITERAL."""        
-        if not tablero: return
-        
-        # ■ LISTA DE LONGITUDES VISIBLES (sin códigos ANSI)
-        lst_len_filas_ANSI = [Rango.len_limpio(texto = str(celda.valor)) for fila in tablero.matriz for celda in fila]  
-        
-        # ■ LIST CON LOS INT  QUE HAY QUE AÑADIR EN CADA FILA 
-        lst_resto_to_add = [ maximo_franky - len_fila for len_fila in lst_len_filas_ANSI ] if lst_len_filas_ANSI else None
-        try:
-            if lst_resto_to_add:                
-                if tablero == self.head:
-                    # Marco ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-                    print(self.linea_horizontal(char=self.char_pie, maximo_franky=maximo_franky))         
-
-                self.__imprimir_tablero_literal(tablero = tablero  , lst_resto_to_add = lst_resto_to_add) 
-                
-                if tablero == self.pie:
-                    # Marco ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-                    print(self.linea_horizontal(char=self.char_pie, maximo_franky=maximo_franky))         
-
-        except Exception as e:
-            print(f'{e}')
-            return None
-
     # ◘◘◘◘◘◘◘ Pone un Formato Cuadrado sobre la última columna usada. entre sp_between y ancho_columna
     def __get_lst_formato_cuadrado(self, baseline_format:str, sp_between:int = 0, tablero = None):
         """ GENERA LA LISTA DE FORMATOS DE LA OPCION MAXIMA LONGITUD X COLUMNA.
@@ -3404,7 +3344,7 @@ class F_r_a_n_k_y(Tablero):
     # ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘
     def get_maximo_franky(self, maximo_body:int = 0):
         pass
-        # Calculo ■■ 'La Fila Mas Larga' ■■ De Head Y De Pie
+        # Calculo ■■ 'La Fila Mas Larga' ■■ De Head Y De Pie .... [Modo Literal]
         maximo_head:int = self.head.max_len_filas() if self.head else 0                     
         maximo_pie:int = self.pie.max_len_filas() if self.pie else 0    
         
@@ -3629,25 +3569,6 @@ class F_r_a_n_k_y(Tablero):
         """
         return [fila[indice_col] for fila in matriz]
 
-    @staticmethod  #oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
-    def mezclar_matrices(matriz_A, matriz_B, n_columnas_de_A):
-        """ ■ Combina dos matrices A y B, tomando las primeras 'n_columnas_de_A' de A
-        y el resto de columnas de B.
-        ■ [matriz_A]: Matriz de la que se toman las primeras 'n_columnas_de_A' columnas.
-        ■ [matriz_B]: Matriz de la que se toman las columnas restantes.
-        ■ [n_columnas_de_A]: Número de columnas a tomar de A (el resto vienen de B).
-        
-            Matriz combinada.
-        """
-        if n_columnas_de_A > len(matriz_A[0]):
-            raise ValueError("n_columnas_de_A no puede ser mayor que el número de columnas de A")
-        
-        return [ [ fila_A[col] if col < n_columnas_de_A else fila_B[col] 
-                        for col in range(len(fila_A))]
-                        for fila_A, fila_B in zip(matriz_A, matriz_B)
-        ]
-    
-
     @staticmethod
     def __get_valor_diferencia(valor_bruto, width_formato:int, family_impresion:str='MAX', b_lista:bool=False):
         """ Por cada valor bruto que entra devuelve el nuevo texto y la diferencia con el original.
@@ -3724,6 +3645,122 @@ class F_r_a_n_k_y(Tablero):
         # ■ Retorno
         return f'{valor_to_append}' , diferencia
 
+    # ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘
+    def __imprimir_tablero_franky(self, tablero, maximo_franky:int , up_line:bool=False, down_line:bool=False, fila_from:int=0, fila_to:int=None):
+        """ Imprime el Head o el Pie en formato LITERAL."""        
+        if not tablero or not isinstance(tablero, Tablero): return
+
+        # █ ALT ????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+        # ■■■ DE MOMENTO FUERZO EL HEAD Y EL PIE DESDE LA FILA 0 HASTA LA ÚLTIMA FILA DEL TABLERO.
+        fila_from = 0
+        fila_to   = tablero.celda_fin.fila
+
+        # ■■■ CACHO LOS DATOS DEL TABLERO QUE TIENEN QUE VER CON EL TIPO DE IMPRESION:
+        if tablero == self.head:
+            lista           = self.dicc_print['head']['lista'] 
+            ancho_columna   = self.dicc_print['head']['ancho_columna'] 
+            sp_between      = self.dicc_print['head']['sp_between']
+        elif tablero == self.pie:
+            lista           = self.dicc_print['pie']['lista']
+            ancho_columna   = self.dicc_print['pie']['ancho_columna']
+            sp_between      = self.dicc_print['pie']['sp_between']
+        elif tablero == self:            
+            lista           = self.dicc_print['body']['lista']
+            ancho_columna   = self.dicc_print['body']['ancho_columna']
+            sp_between      = self.dicc_print['body']['sp_between']
+        else:
+            print(f'Error: El tablero {tablero} no es ni Head ni Pie.')
+            return None            
+        pass
+        
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # DATOS GENERALES     
+        # ► ultima_columna_used, lista_last_columna_used, matriz_V_bruto, matriz_L_limpio, base_line, family_format
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        ultima_columna_used = tablero.get_last_columna_used()                   # Ultima columna usada en self.matriz    - [Rango]
+        lista_ultima_columna_used = tablero.get_lst_last_columna_used_xfila()   # Lista con la última columna usada xfila  - [Rango]
+
+        # ■■ Matriz, con el valor en bruto ■■ ...con chars ansii colorama(si lo hay) ... ( celda.valor )
+        matriz_V_bruto = [  [str(celda.valor) for celda in fila ] for fila in tablero.matriz ]             # matriz que se va a recorrer.
+
+        # ■■ Matriz de longitud de celda.■■ Longitud del texto sin ANSI 
+        matriz_L_limpio = [ [ len(F_r_a_n_k_y.texto_ansii(cadena=str(celda.valor), b_get_txt=True))  
+                                for celda in fila ] for fila in tablero.matriz ]
+                
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # BASELINE FORMATO - [Rango]       
+        baseline_format = tablero.get_baseline_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        if not baseline_format: return None        
+        
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # TIPO DE IMPRESION - [Rango]
+        
+        family_impresion = tablero.get_family_impresion(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        if family_impresion is None or str(family_impresion).upper() not in self.lista_family : return None
+        
+        # ■ GET_MATRICES_FORMATO          ► matriz_LIST_F_natural, matriz_LIST_F_cuadrado 
+        # ■ Base de la construcción de matriz_F
+        matriz_LIST_F_natural  = self.__get_lst_formato_natural( baseline_format = baseline_format, sp_between = sp_between , tablero = tablero)
+        matriz_LIST_F_cuadrado = self.__get_lst_formato_cuadrado(baseline_format = baseline_format, sp_between = sp_between , tablero = tablero )
+        if matriz_LIST_F_natural is None or matriz_LIST_F_cuadrado is None: return None
+
+        # ■ GET_MATRICES_ANCHO_BETWEEN   ► matriz_F_ANCH_N, matriz_F_BTWN_N, matriz_F_ANCH_Q, matriz_F_BTWN_Q
+        matriz_F_ANCH_N , matriz_F_BTWN_N = self.__get_matrices_formato( tablero=tablero, sp_between=sp_between, baseline_format=baseline_format, b_cuadrado=False)
+        matriz_F_ANCH_Q , matriz_F_BTWN_Q = self.__get_matrices_formato( tablero=tablero, sp_between=sp_between, baseline_format=baseline_format, b_cuadrado=True)
+
+        # ■ GET_LISTA_SUM_L               ► maximo_franky ► lst_resto_to_franky
+        if family_impresion == 'MOSAICO':
+            lista_L_SUM = self.__get_lista_L_SUM_natural(lista=lista, matriz_L_limpio=matriz_L_limpio, matriz_F_ancho_natural=matriz_F_ANCH_N, matriz_F_between_natural=matriz_F_BTWN_N)
+        elif family_impresion == 'FIX' or family_impresion == 'MAX':
+            lista_L_SUM = self.__get_lista_L_SUM_cuadrado(matriz_F_ancho_cuadrado=matriz_F_ANCH_Q, matriz_F_between_cuadrado=matriz_F_BTWN_Q)
+        
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # GET_MATRIZ_IMPRESION_FORMATO
+        # ENVOLTORIO DEL BODY / MATRIZ LIST FORMATO_FINAL 
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        lst_resto_to_maxfranky = [ maximo_franky - L for L in lista_L_SUM ]
+        
+        if family_impresion == 'MOSAICO':
+            matriz_F_BTWN = matriz_F_BTWN_N         # ■■ Formato_BTWN
+            matriz_F = self.get_lista_formato_envoltorio( lista_formato_contenido = matriz_LIST_F_natural, 
+                                                          lista_enteros_resto     = lst_resto_to_maxfranky )
+        elif family_impresion == 'FIX' or family_impresion == 'MAX':
+            matriz_F_BTWN = matriz_F_BTWN_Q       # ■ Formato_BTWN
+            matriz_F = self.get_lista_formato_envoltorio(lista_formato_contenido = matriz_LIST_F_cuadrado, 
+                                                         lista_enteros_resto     = lst_resto_to_maxfranky )
+        # ■ Validation
+        if matriz_F is None: 
+            print(f'Error::: No se ha podido determinar el formato de impresión.')
+            return None
+        
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # GET_MATRIZ_IMPRESION_VALORES
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        matriz_V = self.__get_matriz_valores(family_impresion   = family_impresion , 
+                                             matriz_V_bruto     = matriz_V_bruto , 
+                                             matriz_F_BTWN      = matriz_F_BTWN , 
+                                             lista              = lista ,
+                                             ultima_columna_used        = ultima_columna_used , 
+                                             matriz_F_ancho_cuadrado    = matriz_F_ANCH_Q ,
+                                             matriz_L_limpio = matriz_L_limpio ,
+                                             lista_ultima_columna_used  = lista_ultima_columna_used ,
+                                             lst_resto_to_maxfranky     = lst_resto_to_maxfranky
+                                    )
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # IMPRIMIR - [Rango]
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        
+        # LINEA SUPERIOR
+        if up_line == True: print(self.linea_horizontal(char=self.char_head, maximo_franky=maximo_franky))         
+
+        for i, fila_valores in enumerate(matriz_V):                                    
+            if fila_from <= i <= fila_to:
+                print(matriz_F[i].format(*fila_valores)) 
+        pass
+
+        # LINEA INFERIOR
+        if down_line == True: print(self.linea_horizontal(char=self.char_pie, maximo_franky=maximo_franky))
+
     # ████████████████████████████████████████████████████████████████████████████████████████████
     # ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘ FUNCION PARA IMPRIMIR TODAS LAS OPCIONES DE FORMA MATRICIAL        
     # ████████████████████████████████████████████████████████████████████████████████████████████
@@ -3741,7 +3778,7 @@ class F_r_a_n_k_y(Tablero):
         [fila_to] (int): Fila hasta la que imprimir. Si es None, imprime hasta el final.
         [tablero] (Tablero): Instancia de Tablero. Si es None, usa self(body).
         """
-        RESET_ALL = f'{Style.RESET_ALL}'                        # cte colorama para quitar todos los formatos ANSI establecidos.
+        # RESET_ALL = f'{Style.RESET_ALL}'                        # cte colorama para quitar todos los formatos ANSI establecidos.
         
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         VALIDACION Parametros de entrada
@@ -3754,6 +3791,11 @@ class F_r_a_n_k_y(Tablero):
         # ■■ Valida que exista matriz.
         if  not tablero.matriz:
             return None
+
+        if tablero == self.head:
+            pass
+        elif tablero == self.pie:
+            pass
 
         # ■ Valida fila_from
         if not isinstance(fila_from, int): return None
@@ -3796,21 +3838,36 @@ class F_r_a_n_k_y(Tablero):
                 print(f'{e}')
                 return None
 
+        # ■■■■■■ Elimina los caracteres vacios por la derecha antes de nada(para evitar confusiones luego ;) UPDT: CUANDO SE CREA LA MATRIZ. 
+        try:
+            for fila in tablero.matriz:
+                for celda in fila:
+                    if celda.valor != '' and isinstance(celda.valor, str):
+                        celda.valor = str(celda.valor).rstrip()
+                pass
+        except Exception as e:
+            print(f'{e}')
+            return None
+        
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         DATOS GENERALES 
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
-        # numero_de_filas = len(tablero.matriz)                      # Número de Filas de la matriz.
-        # numero_columnas = len(tablero.matriz[0])                   # Numero de columnas de la matriz.
-        ultima_columna_used = tablero.get_last_columna_used()      # Ultima columna usada en self.matriz    - [Rango]
-        # ultima_fila_used = self.last_fila_used()                # Ultima fila usada 
-        lista_ultima_columna_used = tablero.get_lst_last_columna_used_xfila()  # Lista con la última columna usada xfila  - [Rango]
-        
-        # ■■■■■■ Elimina los caracteres vacios por la derecha antes de nada(para evitar confusiones luego ;) UPDT: CUANDO SE CREA LA MATRIZ. 
-        for fila in tablero.matriz:
-            for celda in fila:
-                if celda.valor != '' and isinstance(celda.valor, str):
-                    celda.valor = str(celda.valor).rstrip()
+        # ■■ alt ?????????????????????????????????????????????
+        # ■■ Para cambiar las opciones de impresión de Head y Pie, se pueden usar los siguientes métodos:
+        # self.set_family(name_tablero='head' , lista=None, ancho=None, sp_between=1)
+        # self.set_family(name_tablero='pie'  , lista=None, ancho=None, sp_between=1)
 
+        ultima_columna_used = tablero.get_last_columna_used()      # Ultima columna usada en self.matriz    - [Rango]
+        lista_ultima_columna_used = tablero.get_lst_last_columna_used_xfila()  # Lista con la última columna usada xfila  - [Rango]
+
+        # ■■ Matriz, con el valor en bruto ■■ ...con chars ansii colorama(si lo hay) ... ( celda.valor )
+        matriz_V_bruto = [  [str(celda.valor) for celda in fila ] for fila in tablero.matriz ]             # matriz que se va a recorrer.
+
+        # ■■ Matriz de longitud de celda.valor de los caracteres imprimibles 
+        # ■■ Longitud del texto sin ANSI
+        matriz_L_limpio = [ [ len(F_r_a_n_k_y.texto_ansii(cadena=str(celda.valor), b_get_txt=True))  
+                                for celda in fila ] for fila in tablero.matriz ]
+                                
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         BASELINE FORMATO - [Rango]
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
@@ -3821,36 +3878,30 @@ class F_r_a_n_k_y(Tablero):
         if not baseline_format: return None        
         
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-        TYPE Xa OBTENER LOS DATOS QUE DEPENDEN DEL TIPO DE IMPRESION - [Rango]
+        TIPO DE IMPRESION - [Rango]
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
+        # lista_family = ['MOSAICO', 'FIX', 'MAX']
         family_impresion = tablero.get_family_impresion(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        if family_impresion is None or family_impresion not in self.lista_family : return None
 
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         MATRIZ BASE TYPE FORMATO IMPRESION ... Para sacar las matriz_(F) Formato - [Franky]
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
-        matriz_LIST_F_cuadrado = self.__get_lst_formato_cuadrado(baseline_format = baseline_format, sp_between = sp_between , tablero = tablero )
         matriz_LIST_F_natural  = self.__get_lst_formato_natural( baseline_format = baseline_format, sp_between = sp_between , tablero = tablero)
+        matriz_LIST_F_cuadrado = self.__get_lst_formato_cuadrado(baseline_format = baseline_format, sp_between = sp_between , tablero = tablero )
         
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         MATRICES FORMATO - [Franky]
          ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
-        matriz_F_ancho_cuadrado    = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_cuadrado, b_ancho_columna=True, b_sp_between=False)
-        matriz_F_between_cuadrado  = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_cuadrado, b_ancho_columna=False, b_sp_between=True)
-        
         matriz_F_ancho_natural     = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_natural, b_ancho_columna=True, b_sp_between=False)
         matriz_F_between_natural   = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_natural, b_ancho_columna=False, b_sp_between=True)
+
+        matriz_F_ancho_cuadrado    = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_cuadrado, b_ancho_columna=True, b_sp_between=False)
+        matriz_F_between_cuadrado  = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_cuadrado, b_ancho_columna=False, b_sp_between=True)
             
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
-        MATRICES VALORES
+        MATRICES  - [Franky]
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
-        # ■■ Matriz, con el valor en bruto ■■ ...con chars ansii colorama(si lo hay) ... ( celda.valor )
-        matriz_V_bruto = [  [str(celda.valor) for celda in fila ] for fila in tablero.matriz ]             # matriz que se va a recorrer.
-
-        # ■■ Matriz de longitud de celda.valor de los caracteres imprimibles 
-        # ■■ Longitud del texto sin ANSI
-        matriz_L_limpio = [ [ len(F_r_a_n_k_y.texto_ansii(cadena=str(celda.valor), b_get_txt=True))  
-                                for celda in fila ] for fila in tablero.matriz ]
-
         if family_impresion == 'MOSAICO':
             # ■■■■■■■■ 
             # ■ Suma Ancho + sp_between, celda a celda, en formato natural (hasta la ultima columna)
@@ -3875,7 +3926,7 @@ class F_r_a_n_k_y(Tablero):
                                                 for fila_a , fila_b in zip(matriz_mezcla_natural, matriz_F_between_natural) ]
 
                 # ■ ■ ■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
-                lista_L_SUM_fix_natural  = [sum(fila) for fila in matriz_L_SUM_FIX_natural]
+                lista_L_SUM_FIX_natural  = [sum(fila) for fila in matriz_L_SUM_FIX_natural]
 
         elif (family_impresion == 'FIX') or (family_impresion == 'MAX'):                   
             # ■■■■■■■■ 
@@ -3892,33 +3943,38 @@ class F_r_a_n_k_y(Tablero):
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
         if family_impresion == 'MOSAICO':
             if lista is None:
-                lista_L_SUM_xfila = lista_L_SUM_natural         # ■ sin Lista.
+                lista_L_SUM = lista_L_SUM_natural         # ■ sin Lista.
             else:
-                lista_L_SUM_xfila = lista_L_SUM_fix_natural     # ■ con Lista
+                lista_L_SUM = lista_L_SUM_FIX_natural     # ■ con Lista
 
         elif (family_impresion == 'FIX') or (family_impresion == 'MAX'):                   
-            lista_L_SUM_xfila = lista_L_SUM_cuadrado            # ■ con Lista ■ sin Lista
+            lista_L_SUM = lista_L_SUM_cuadrado            # ■ con Lista ■ sin Lista
         else:
             return None
 
-        # ██████████████████████████████████████████████████████████████████
+        """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        FORMATO SP-BETWEEN - MATRIZ F_BTWN ... Para calcular la matriz_valores_impresion
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
+        if family_impresion == 'MOSAICO':
+            matriz_F_BTWN = matriz_F_between_natural            # ■■ Formato_BTWN
+        elif family_impresion == 'FIX' or family_impresion == 'MAX':
+            matriz_F_BTWN = matriz_F_between_cuadrado           # ■ Formato_BTWN
 
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         MAXIMO FRANKY ( Max entre Head / Body / Pie ) 
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
-        maximo_franky = self.get_maximo_franky(maximo_body = max(lista_L_SUM_xfila) if lista_L_SUM_xfila else 0)
+        # maximo_franky = self.get_maximo_franky(maximo_body = max(lista_L_SUM) if lista_L_SUM else 0)
+        maximo_franky = self.__get_maximum()
+
+        lst_resto_to_maxfranky = [ maximo_franky - L for L in lista_L_SUM ]         # ■ Lista de enteros con el resto a añadir a cada fila para que llegue al maximo_franky.   
 
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         ENVOLTORIO DEL BODY / MATRIZ LIST FORMATO_FINAL 
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """ 
         if family_impresion == 'MOSAICO':
-            matriz_F_BTWN = matriz_F_between_natural         # ■■ Lista de LONGITUD de cada FILA (depende del type)
-            lst_resto_to_maxfranky = [ maximo_franky - L for L in lista_L_SUM_xfila ] 
             matriz_lst_formato_impresion = self.get_lista_formato_envoltorio( lista_formato_contenido = matriz_LIST_F_natural, 
                                                                               lista_enteros_resto     = lst_resto_to_maxfranky )
         elif family_impresion == 'FIX' or family_impresion == 'MAX':
-            matriz_F_BTWN = matriz_F_between_cuadrado    # ■■ Lista de LONGITUD de cada FILA (depende del type)
-            lst_resto_to_maxfranky = [ maximo_franky - L for L in lista_L_SUM_xfila ] 
             matriz_lst_formato_impresion = self.get_lista_formato_envoltorio(lista_formato_contenido = matriz_LIST_F_cuadrado, 
                                                                              lista_enteros_resto     = lst_resto_to_maxfranky )
         # ■ Validation
@@ -3926,11 +3982,188 @@ class F_r_a_n_k_y(Tablero):
             print(f'Error::: No se ha podido determinar el formato de impresión.')
             return None
         
-        # ██████████████████████████████████████████████████████████████████
-
         """ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
         APPEND VALORES TO MATRIZ-IMPRESION 
         ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """        
+        matriz_valores_impresion:list = []              # Matriz REsultante del añadir los valores y between
+        lista_resto_acumulado:list=[]                   # Lista del resto acumulado de cada Fila oooooooooooooooooooooooooo
+        
+        for i, fila in enumerate(matriz_V_bruto):
+
+            lista_print_xfila=[]                        # ...cada append es una columna del formato_final de impresion.
+            """ ■■■ Envoltorio Izquierdo """
+            lista_print_xfila.append(self.ESPACIO * self.margen)
+            lista_print_xfila.append(self.char_marco)                
+            lista_print_xfila.append(self.ESPACIO * self.x_pad)
+
+            """ 
+            ███ FILA-ROW APPEND VALORES (Dependiendo del tipo de impresión) ███ 
+                ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ """
+            for j, valor_celda in enumerate(fila):      
+                
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+                # ■ Preparo el BETWEEN de la CELDA 
+                # ■ Style.RESET_ALL + sp_between ■ Despues de cada celda un RESET_ALL antes del espacio between.
+                if family_impresion == 'MOSAICO':
+                    RESET_between  = f'{self.RESET_ALL}' + ( self.valor_default if (matriz_F_BTWN[i][j] == 0) or (j >= lista_ultima_columna_used[i]) 
+                                                                                else self.ESPACIO * matriz_F_BTWN[i][j] )
+                elif family_impresion == 'FIX' or family_impresion == 'MAX': 
+                    RESET_between  = f'{self.RESET_ALL}' + ( self.valor_default if (matriz_F_BTWN[i][j] == 0) or (j >= ultima_columna_used) 
+                                                                                else self.ESPACIO * matriz_F_BTWN[i][j] )
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+                # ■ Final de la Ultima Columna Usada?
+                # ■ ... no tiene porque ser el final de la matriz.                
+                if j > ultima_columna_used:                                 # ■ FROM la última columna Total es mas general
+                    lista_print_xfila.append( self.valor_default )
+                    lista_print_xfila.append( self.valor_default )
+                    continue
+                pass
+
+                # ■ ■ ■ ■ ■ ■ ■ ■ A partir de Aquí, ESTOY en el RANGO DE USO:
+                
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+                # ■ Celda Viene Vacía? 
+                if(valor_celda == self.valor_default):     
+                    lista_print_xfila.append( self.valor_default )
+                    lista_print_xfila.append(RESET_between)
+                    continue
+                pass                  
+
+                # ■ Preparo un booleano(b_lista) para pasarlo a la funcion self.__get_valor_diferencia(). 
+                # ■ Sirve para saber si width_formato será tratado como fixed(si b_lista == True) o como family_impresion (si b_lista == False)
+                b_lista = True if lista and 0 <= j < len(lista) else False
+                
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+                # VALOR y la DIFERENCIA 
+                # ■ ■ ■ ■ Valor de la celda y diferencia de tamaños por colorama 
+                valor_OK , diferencia = F_r_a_n_k_y.__get_valor_diferencia(valor_bruto=valor_celda, 
+                                                                     width_formato=matriz_F_ancho_cuadrado[i][j], 
+                                                                     family_impresion=family_impresion, 
+                                                                     b_lista=b_lista)
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+                # LISTA-FIX 
+                # ■■ Esta es al opcion de lista personalizada(lista == [7,7,5] xEj) 
+                # ■■ Se trata siempre como Fixed
+                if (lista is not None) and  (0 <= j < len(lista)):  
+                    # ■■■ APPEND VALOR LISTA-FIX ■■■ 
+                    if (matriz_L_limpio[i][j] > lista[j]) and (lista[j] != 0):                          # ■■ IF hay que CORTAR:
+                        valor_RED = f'{valor_OK[:-1]}{Fore.RED}{valor_OK[-1]}{Style.RESET_ALL}'   # ■■ Termina en caracter rojo.
+                        lista_print_xfila.append( valor_RED )    
+                    else:                                                                               # ■■ IF Not hay que CORTAR:
+                        lista_print_xfila.append( valor_OK )                                         # ■■ 
+                    
+                    # ■■■ APPEND SP_BETWEEN LISTA-FIX ■■■ 
+                    diferencia_RESET_between = self.ESPACIO * diferencia + RESET_between
+                    lista_print_xfila.append(diferencia_RESET_between)
+                    continue
+                pass    
+
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+                # APPEND DATOS 
+                if family_impresion == 'MOSAICO':  
+                    lista_print_xfila.append(valor_OK)        # ■ Literal / Mosaico add tal cual 
+                
+                elif family_impresion == 'FIX':    
+                    if (matriz_L_limpio[i][j] > matriz_F_ancho_cuadrado[i][j]) and (matriz_F_ancho_cuadrado[i][j] != 0):       # ■■ SI CORTAR:
+                        valor_RED = f'{valor_OK[:-1]}{Fore.RED}{valor_OK[-1]}{Style.RESET_ALL}'                   # Termina en caracter rojo.
+                        lista_print_xfila.append( valor_RED )    
+                    else:                                          # ■■ NO CORTAR(menor o igual)
+                        lista_print_xfila.append( valor_OK )    
+                
+                elif family_impresion == 'MAX':                    
+                    if diferencia < 0:
+                        lista_print_xfila.append( f'{valor_OK}{self.ESPACIO * diferencia.abs()}')
+                    else:
+                        lista_print_xfila.append( f'{valor_OK}')
+                pass
+                # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+                # APPEND SP_BETWEEN
+                diferencia_RESET_between = self.ESPACIO * diferencia + RESET_between
+                lista_print_xfila.append(diferencia_RESET_between)
+            pass
+            """ ■■■ Envoltorio Derecho """
+            lista_print_xfila.append(self.ESPACIO * lst_resto_to_maxfranky[i] )  # AÑADE EL RESTO EN ESPACIOS
+            lista_print_xfila.append( self.ESPACIO * self.pad_x )           # AÑADE PAD_X EN ESPACIOS      
+            lista_print_xfila.append( self.RESET_ALL + self.char_marco )                     # AÑADE EL MARCO HORIZONTAL █
+
+            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+            # ■■■■■■ Añade la Fila Completa a la Matriz de Impresión ■■■■■■
+            matriz_valores_impresion.append(lista_print_xfila)  
+        pass
+        # ■ ■ ■ ■ de aqui se sale con la matriz de valores de impresión completa.
+
+        """ ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘ 
+        IMPRESION 
+        ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘ """
+        
+        self.__imprimir_tablero_franky(tablero=self.head, maximo_franky=maximo_franky , up_line = True )                 # ■■ HEAD 
+
+        print(self.linea_horizontal(char=self.char_up_body, maximo_franky=maximo_franky))                       # ■■ Marco Superior 
+
+        for i, fila_impresion in enumerate(matriz_valores_impresion):                                           # ■■ BODY         
+            if fila_from <= i <= fila_to:
+                print(matriz_lst_formato_impresion[i].format(*fila_impresion)) 
+        pass        
+
+        print(self.linea_horizontal(char=self.char_down_body, maximo_franky=maximo_franky))                     # ■■ Marco Inferior 
+        
+        self.__imprimir_tablero_franky(tablero = self.pie, maximo_franky = maximo_franky , down_line = True  )           # ■■ PIE  
+        # ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘
+        
+        return      # ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+
+
+    def __get_matrices_formato(self, tablero, sp_between:int=0, baseline_format:str=None, b_cuadrado:bool=True):
+        """ ■■ Obtiene la matriz de formato para el tablero especificado.
+        [tablero] (Tablero): Instancia de Tablero.
+        [sp_between] (int): Espacio entre columnas.
+        [baseline_format] (str): Formato base para la matriz.
+        [b_cuadrado] (bool): Si es True, devuelve la matriz en formato cuadrado. Si es False, devuelve en formato natural.
+        Returns:
+            Matrices de formato ancho y between o bien en formato cuadrado(fix, max) o bien en formato natural(mosaico)
+        """
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # MATRIZ BASE TYPE FORMATO IMPRESION ... Para sacar las matriz_(F) Formato - [Franky]
+        matriz_LIST_F_natural  = self.__get_lst_formato_natural( baseline_format = baseline_format, sp_between = sp_between , tablero = tablero)
+        matriz_LIST_F_cuadrado = self.__get_lst_formato_cuadrado(baseline_format = baseline_format, sp_between = sp_between , tablero = tablero )
+        
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        # MATRICES FORMATO - [Franky]
+        matriz_F_ancho_natural     = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_natural, b_ancho_columna=True, b_sp_between=False)
+        matriz_F_between_natural   = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_natural, b_ancho_columna=False, b_sp_between=True)
+
+        matriz_F_ancho_cuadrado    = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_cuadrado, b_ancho_columna=True, b_sp_between=False)
+        matriz_F_between_cuadrado  = F_r_a_n_k_y.from_formato_to_matriz(lst_formato=matriz_LIST_F_cuadrado, b_ancho_columna=False, b_sp_between=True)
+
+        # ■■ Retorno
+        if b_cuadrado==True:
+            return matriz_F_ancho_cuadrado, matriz_F_between_cuadrado
+        else:
+            return matriz_F_ancho_natural, matriz_F_between_natural
+    # 
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  APPEND VALORES TO MATRIZ-IMPRESION 
+    def __get_matriz_valores(self, family_impresion:str, 
+                                    matriz_V_bruto:list, 
+                                    matriz_F_ancho_cuadrado:list, 
+                                    matriz_F_BTWN:list, 
+                                    matriz_L_limpio:list,
+                                    ultima_columna_used:int, 
+                                    lista_ultima_columna_used:list, 
+                                    lista:list=None, 
+                                    lst_resto_to_maxfranky:list=None):
+        """ ■■ Añade los valores a la matriz de impresión.
+        [family_impresion] (str): Tipo de impresión.
+        [matriz_V_bruto] (list): Matriz de valores en bruto.
+        [matriz_F_BTWN] (list): Matriz de between.
+        Returns:
+            list: Matriz de valores de impresión.
+        """
+        last = max(lista_ultima_columna_used) if lista_ultima_columna_used else 0
+        # ■■ Matriz de longitud de celda.valor de los caracteres imprimibles 
+        # ■■ Longitud del texto sin ANSI.... para imprimir fixed
+        # matriz_L_limpio = [ [ len(F_r_a_n_k_y.texto_ansii(cadena=str(celda), b_get_txt=True))  
+        #                         for celda in fila ] for fila in matriz_V_bruto ]
+
         matriz_valores_impresion:list = []              # Matriz REsultante del añadir los valores y between
         lista_resto_acumulado:list=[]                   # Lista del resto acumulado de cada Fila oooooooooooooooooooooooooo
         
@@ -3953,10 +4186,10 @@ class F_r_a_n_k_y(Tablero):
                 # ■ Preparo el BETWEEN de la CELDA 
                 # ■ Style.RESET_ALL + sp_between ■ Despues de cada celda un RESET_ALL antes del espacio between.
                 if family_impresion == 'MOSAICO':
-                    RESET_between  = f'{RESET_ALL}' + ( self.valor_default  if (matriz_F_BTWN[i][j] == 0) or (j >= lista_ultima_columna_used[i]) 
+                    RESET_between  = f'{self.RESET_ALL}' + ( self.valor_default  if (matriz_F_BTWN[i][j] == 0) or (j >= lista_ultima_columna_used[i]) 
                                                                             else self.ESPACIO * matriz_F_BTWN[i][j] )
                 elif family_impresion == 'FIX' or family_impresion == 'MAX': 
-                    RESET_between  = f'{RESET_ALL}' + ( self.valor_default  if (matriz_F_BTWN[i][j] == 0) or (j >= ultima_columna_used) 
+                    RESET_between  = f'{self.RESET_ALL}' + ( self.valor_default  if (matriz_F_BTWN[i][j] == 0) or (j >= ultima_columna_used) 
                                                                             else self.ESPACIO * matriz_F_BTWN[i][j] )
                 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
                 # ■ Final de la Ultima Columna Usada?
@@ -4032,35 +4265,238 @@ class F_r_a_n_k_y(Tablero):
             """ ■■■ Envoltorio Derecho """
             lista_print_xfila.append(self.ESPACIO * lst_resto_to_maxfranky[i] )  # AÑADE EL RESTO EN ESPACIOS
             lista_print_xfila.append( self.ESPACIO * self.pad_x )           # AÑADE PAD_X EN ESPACIOS      
-            lista_print_xfila.append( RESET_ALL + self.char_marco )                     # AÑADE EL MARCO HORIZONTAL █
+            lista_print_xfila.append( self.RESET_ALL + self.char_marco )                     # AÑADE EL MARCO HORIZONTAL █
 
             # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
             # ■■■■■■ Añade la Fila Completa a la Matriz de Impresión ■■■■■■
             matriz_valores_impresion.append(lista_print_xfila)  
         pass
-        # ■ ■ ■ ■ de aqui se sale con la matriz de valores de impresión completa.
+        return matriz_valores_impresion if matriz_valores_impresion else None
+    
+    def __get_maximum(self):
+        """ ■■ Obtiene el máximo de la matriz del tablero.
+        [tablero] (Tablero): Instancia de Tablero.
+        Returns:
+            int: Máximo de la matriz del tablero.
+        """
+        # HEAD
+        if self.head: 
+            max_lista_L_head = max(self.__get_lista_L_SUM(tablero = self.head))
+            if max_lista_L_head is None:  max_lista_L_head = 0
+        else:
+            max_lista_L_head = 0
+        # PIE
+        if self.pie:
+            max_lista_L_pie = max(self.__get_lista_L_SUM(tablero = self.pie))
+            if max_lista_L_pie is None:  max_lista_L_pie = 0
+        else:
+            max_lista_L_pie = 0
+        # BODY
+        max_lista_L_body = max(self.__get_lista_L_SUM(tablero = self))
+        if max_lista_L_body is None: 
+            max_lista_L_body = 0
 
+        return max(max_lista_L_head, max_lista_L_body, max_lista_L_pie)
 
-        # ██████████████████████████████████████████████████████████████████
-
-
-        """ ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘ 
-        IMPRESION 
-        ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘ """
+    def ok_data(self, tablero, fila_from:int=0, fila_to:int=None , lista:list=None, ancho:int=None, between:int=0):
+        """ ■■ Obtiene los datos de la matriz del tablero.
+        [tablero] (Tablero): Instancia de Tablero.
+        [lista] (list): Lista de columnas a imprimir. Si es None, imprime todas las columnas.
+        [ancho] (int): Ancho de las columnas. Si es None, usa el ancho por defecto.
+        [between] (int): Espacio entre columnas. Por defecto es 0.
+        Returns:
+            list: Datos de la matriz del tablero.
+        """
+        # ■■ Valida el tablero
+        if tablero is None:
+            tablero = self
         
-        self.imprimir_tablero(tablero=self.head, maximo_franky=maximo_franky  )                 # ■■ HEAD 
-        print(self.linea_horizontal(char=self.char_up_body, maximo_franky=maximo_franky))       # ■■ Marco Superior 
+        if not isinstance(tablero, Tablero): return None, None, None, None, None
 
-        for i, fila_impresion in enumerate(matriz_valores_impresion):                           # ■■ BODY         
-            if fila_from <= i <= fila_to:
-                print(matriz_lst_formato_impresion[i].format(*fila_impresion)) 
-        pass        
+        # ■■ Valida que exista matriz.
+        if  not tablero.matriz: return None, None, None, None, None
 
-        print(self.linea_horizontal(char=self.char_down_body, maximo_franky=maximo_franky))     # ■■ Marco Inferior 
-        self.imprimir_tablero(tablero=self.pie, maximo_franky=maximo_franky  )                  # ■■ PIE  
-        # ◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘◘
+        # ■ Se asignan Los valores de impresión según el tablero:
+        if tablero == self.head:
+            lista           = self.dicc_print['head']['lista'] 
+            ancho_columna   = self.dicc_print['head']['ancho_columna'] 
+            sp_between      = self.dicc_print['head']['sp_between']
+        elif tablero == self.pie:
+            lista           = self.dicc_print['pie']['lista']
+            ancho_columna   = self.dicc_print['pie']['ancho_columna']
+            sp_between      = self.dicc_print['pie']['sp_between']
+        elif tablero == self:            
+            lista           = lista
+            ancho_columna   = ancho
+            sp_between      = between
+        else:
+            print(f'Error::: El tablero debe ser  head o body o pie.')
+            return None, None, None, None, None
+
+        # ■ Valida fila_from
+        try:                                   
+            fila_from = int(fila_from)
+            fila_from = abs(fila_from)
+        except Exception as e:
+            print(f'{e}')
+            return None, None, None, None, None
         
-        return      # ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+        # Valida fila_to
+        if fila_to is None:
+            fila_to = tablero.celda_fin.fila        
+        else:
+            try:
+                fila_to=abs(int(fila_to))
+                # VALIDA LOS LIMITES DE LAS FILAS PASADAS
+                if not tablero.celda_inicio.fila <= fila_from <= fila_to <= tablero.celda_fin.fila:
+                    print(f'fila_from( {fila_from} ) ► fila_to( {fila_to} ) fuera de rango')
+                    return None, None, None, None, None
+            except Exception as e:
+                print(f'{e}')
+                return None, None, None, None, None
+
+        # Asegura que fila_from <= fila_to
+        if fila_from > fila_to:
+            fila_from, fila_to = fila_to, fila_from  
+        
+        # Valida lista
+        if lista is not None:
+            if not isinstance(lista, list): return None, None, None, None, None     # Valida que sea typo list.
+            if not lista: return None, None, None, None, None                       # Valida que la lista no esté vacía
+            try:                                    # Valida que sea una lista de enteros positivos
+                lista = [int(i) for i in lista]
+                lista = [abs(i) for i in lista]     # Valida que sean enteros positivos
+            except Exception as e:
+                print(f'{e}')
+                return None, None, None, None, None            
+        
+        # Valida ancho_columna
+        if ancho_columna is not None:    # Si es None, es un valor admitido así que No lo trato.
+            try:                                   
+                ancho_columna = int(ancho_columna)
+                ancho_columna = abs(ancho_columna)
+            except Exception as e:
+                print(f'{e}')
+                return None, None, None, None, None
+        
+        # Valida sp_between
+        try:                                   
+            sp_between = int(sp_between)
+            sp_between = abs(sp_between)
+        except Exception as e:
+            print(f'{e}')
+            return None, None, None, None, None
+        
+        # ■■■■■■ Elimina los caracteres vacios por la derecha antes de nada(para evitar confusiones luego ;) UPDT: CUANDO SE CREA LA MATRIZ. 
+        try:
+            for fila in tablero.matriz:
+                for celda in fila:
+                    if celda.valor != '' and isinstance(celda.valor, str):
+                        celda.valor = str(celda.valor).rstrip()
+                pass
+        except Exception as e:
+            print(f'{e}')
+            return None, None, None, None, None
+        
+        return lista, ancho_columna, sp_between, fila_from, fila_to
+
+    def __get_lista_L_SUM(self, tablero):
+        """ Imprime el Head o el Pie en formato LITERAL."""        
+        if not tablero or not isinstance(tablero, Tablero): return
+
+        if tablero == self.head:
+            lista           = self.dicc_print['head']['lista'] 
+            ancho_columna   = self.dicc_print['head']['ancho_columna'] 
+            sp_between      = self.dicc_print['head']['sp_between']
+        elif tablero == self.pie:
+            lista           = self.dicc_print['pie']['lista']
+            ancho_columna   = self.dicc_print['pie']['ancho_columna']
+            sp_between      = self.dicc_print['pie']['sp_between']
+        elif tablero == self:            
+            lista           = self.dicc_print['body']['lista']
+            ancho_columna   = self.dicc_print['body']['ancho_columna']
+            sp_between      = self.dicc_print['body']['sp_between']
+        else:
+            return None            
+        pass
+
+        # ■■ Matriz de longitud de celda.valor de los caracteres imprimibles 
+        # ■■ Longitud del texto sin ANSI
+        matriz_L_limpio = [ [ len(F_r_a_n_k_y.texto_ansii(cadena=str(celda.valor), b_get_txt=True))  
+                                for celda in fila ] for fila in tablero.matriz ]
+                                
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # BASELINE FORMATO - [Rango]       
+        baseline_format = tablero.get_baseline_format(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        if not baseline_format: return None        
+        
+        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ 
+        # TIPO DE IMPRESION - [Rango]
+        # lista_family = ['MOSAICO', 'FIX', 'MAX']
+        family_impresion = tablero.get_family_impresion(sp_between = sp_between , ancho_columna = ancho_columna , lista = lista)
+        if family_impresion is None or family_impresion not in self.lista_family : return None
+        
+        # GET_MATRICES_FORMATO          ► matriz_F_cuadrado, matriz_F_natural
+        matriz_F_ANCH_Q , matriz_F_BTWN_Q = self.__get_matrices_formato( tablero=tablero, sp_between=sp_between, baseline_format=baseline_format, b_cuadrado=True)
+        matriz_F_ANCH_N , matriz_F_BTWN_N = self.__get_matrices_formato( tablero=tablero, sp_between=sp_between, baseline_format=baseline_format, b_cuadrado=False)
+
+        # GET_LISTA_SUM_L               ► maximo_franky ► lst_resto_to_franky
+        if family_impresion == 'MOSAICO':
+            lista_L_SUM = self.__get_lista_L_SUM_natural(lista=lista, matriz_L_limpio=matriz_L_limpio, matriz_F_ancho_natural=matriz_F_ANCH_N, matriz_F_between_natural=matriz_F_BTWN_N)
+        elif family_impresion == 'FIX' or family_impresion == 'MAX':
+            lista_L_SUM = self.__get_lista_L_SUM_cuadrado(matriz_F_ancho_cuadrado=matriz_F_ANCH_Q, matriz_F_between_cuadrado=matriz_F_BTWN_Q)
+
+        return lista_L_SUM if lista_L_SUM  else None
+
+    def __get_lista_L_SUM_natural(self, lista:list, matriz_L_limpio, matriz_F_ancho_natural , matriz_F_between_natural):
+        """ ■■ Obtiene el máximo de la matriz del tablero.
+        [tablero] (Tablero): Instancia de Tablero.        
+        [len_lista_fix] (int): Longitud de la lista fija.
+        [matriz_L_limpio] (list): Matriz de longitudes limpias.
+        [matriz_F_ancho_natural] (list): Matriz de ancho en formato natural.
+        [matriz_F_between_natural] (list): Matriz de between en formato natural.
+        """        
+        # ■■■■■■■■ 
+        # ■ Suma Ancho + sp_between, celda a celda, en formato natural (hasta la ultima columna)
+        matriz_L_SUM_natural = [[a + b 
+                            for a, b in zip(fila_len_sin_ansi, fila_between_nat)]
+                            for fila_len_sin_ansi , fila_between_nat in zip(matriz_L_limpio, matriz_F_between_natural) ]
+        # ■ ■ ■  Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
+        lista_L_SUM_natural  = [sum(fila) for fila in matriz_L_SUM_natural]         # ■mosaico 
+        pass
+        
+        # ■■■■■■■■ 
+        # IF Lista + Mosaico
+        if lista is not None:
+            # ■ Mezcla dos Matrices a través de la longitud de lista. ■ Por si hace impresión 'FIX-MOSAICO'.
+            matriz_mezcla_natural =  [ [ fila_A[col] if col < len(lista) 
+                                                    else fila_B[col] 
+                                            for col in range(len(fila_A))]
+                                            for fila_A, fila_B in zip(matriz_F_ancho_natural , matriz_L_limpio) ]                                            
+            # ■ Matriz de la Suma de Ancho + sp_between. 
+            matriz_L_SUM_FIX_natural = [ [a + b 
+                                            for a, b in zip(fila_a, fila_b)]
+                                            for fila_a , fila_b in zip(matriz_mezcla_natural, matriz_F_between_natural) ]
+
+            # ■ ■ ■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
+            lista_L_SUM_FIX_natural  = [sum(fila) for fila in matriz_L_SUM_FIX_natural]
+
+        # ■■ Retorno:        
+        if lista is None:
+            return lista_L_SUM_natural         # ■ sin Lista.
+        else:
+            return lista_L_SUM_FIX_natural     # ■ con Lista
+
+    def __get_lista_L_SUM_cuadrado(self, matriz_F_ancho_cuadrado, matriz_F_between_cuadrado):
+        # ■■■■■■■■ 
+        # ■ Suma Ancho + sp_between, celda a celda, en formato cuadrado (hasta la ultima columna)
+        matriz_L_SUM_cuadrado = [ [a + b 
+                            for a, b in zip(fila_a, fila_b)]
+                            for fila_a, fila_b in zip(matriz_F_ancho_cuadrado, matriz_F_between_cuadrado) ]
+        # ■ ■ ■ Listas de longitudes totales de cada fila ... ■ Necesareos para maximo_franky
+        lista_L_SUM_cuadrado = [sum(fila) for fila in matriz_L_SUM_cuadrado]        # ■fix ■max ■fix-fix ■fix-max
+        return lista_L_SUM_cuadrado
+        pass
 
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
