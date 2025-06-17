@@ -23,7 +23,7 @@ from Sdata import Sdata     # Clase de complemento de Over_Main para cachar dato
 # ====================================================================================
 F_RANK_Y = F_r_a_n_k_y( dimension =  "6x12" , 
                         head_datapush = f"{Fore.YELLOW}Mensaje Head{Style.RESET_ALL}: Opcional: str, list, matriz" , 
-                        pie_datapush = f'{Fore.YELLOW}Mensaje Pie{Style.RESET_ALL}: Salir {Fore.GREEN}<<<{Style.RESET_ALL}  ■ Help-Exec {Fore.CYAN}?{Style.RESET_ALL}  ■ Repeat {Fore.CYAN}<{Style.RESET_ALL} ■ (Info)  {Fore.CYAN}??{Style.RESET_ALL}' , 
+                        pie_datapush =  f'{Fore.YELLOW}Mensaje Pie{Style.RESET_ALL}: Salir {Fore.GREEN}<<<{Style.RESET_ALL}  ■ Help-Exec {Fore.CYAN}?{Style.RESET_ALL}  ■ Repeat {Fore.CYAN}<{Style.RESET_ALL} ■ (Info)  {Fore.CYAN}??{Style.RESET_ALL}' , 
                         pad_x=5 )
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , pie_datapush = "Mensaje Salida" , pad_x=5 )
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo"  , pad_x=5 )
@@ -54,7 +54,9 @@ def main():
                     padre='MenuPpal' , 
                     ipadre="F_RANK_Y"  , 
                     lst_items = [(f"{Fore.GREEN}CREAR FRANKY{Style.RESET_ALL}... Crea un Tablero ",crear_tablero), 
-                                    (f"INICIALIZA Tablero {Fore.GREEN}(default)", iniciar_tablero)] )  
+                                    (f"INICIALIZA Tablero {Fore.GREEN}(default)", iniciar_tablero),
+                                    (f"Mode {Fore.GREEN}(Excel)", mode_excel)] 
+                                    )  
     The_X_Men.addX( titulo='SUB_IMPR' , 
                     padre='MenuPpal' , 
                     ipadre="IMPRIMIR" , 
@@ -160,6 +162,14 @@ def iniciar_tablero():
         return
     F_RANK_Y.iniciar(valor = val['val'])
 
+def mode_excel():
+    global F_RANK_Y
+    print(f'\n{Fore.YELLOW} CAMBIO A MODO EXCEL{Style.RESET_ALL} (Pone el ancho de las columnas al maximo de cada columna) ')
+    dat = Sdata.get_data( key_dict='if', tipo=bool, permite_nulo = True , msg_entrada=f'Intro Booleano para Modo Excel (True/False)')    
+    if F_RANK_Y.set_excel(b_head_excel = dat['if'])  == True:
+        print(f'Modo Excel {Fore.GREEN}Activado{Style.RESET_ALL} :)')
+    else:
+        print(f'Modo Excel {Fore.RED}Desactivado{Style.RESET_ALL} :( ')
 
 # █████████████████████████████████████████████████████████████████████
 # ███████████████████████████  IMPRIMIR  ██████████████████████████████
@@ -640,23 +650,25 @@ def info_push():
 def matriz_to_tablero():
     global F_RANK_Y
     matriz = [
-        [False, None, 3333],
-        [f'{Fore.MAGENTA}4{Style.RESET_ALL}', 5.5,6, f'{Fore.CYAN}Ey{Style.RESET_ALL} You'],
-        [f'{Fore.BLUE}True', 1, 'A0']
+        [False, None, 'Kun'],
+        [f'{Fore.MAGENTA}4', 5.5,6, f'{Fore.CYAN}Ey{Style.RESET_ALL} You'],
+        [f'{Fore.BLUE}True', 1, 'Vygostsky']
     ]
     # {Fore.RED}{Back.GREEN}
     # {Style.RESET_ALL}
-    print(f'{Fore.CYAN}MATRIZ{Style.RESET_ALL} A PUSHAR: {Fore.CYAN}{matriz}{Style.RESET_ALL}')
-    print(f'Hidalgo Caballero in  ► {Fore.BLUE}H:2{Style.RESET_ALL} Loren Ipsum ► {Fore.CYAN}A:0')
-    dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA (pejem: M:8 ) Xa Posicionar la MATRIZ')
+    print(f'{Fore.CYAN}MATRIZ{Style.RESET_ALL} A PUSHAR: {Fore.YELLOW}{matriz}{Style.RESET_ALL}')
+    print(f'Hidalgo Caballero in ► {Fore.BLUE}H:2{Style.RESET_ALL} Loren Ipsum ► {Fore.CYAN}A:0')
+    dat = Sdata.get_data( key_dict='C', tipo=str, permite_nulo=True, msg_entrada='INTRODUCE CELDA ( pejem: M:8 ) Xa Posicionar la MATRIZ')
 
-    retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )
     F_RANK_Y.push(data_push = f'{Fore.GREEN}Loren{Style.RESET_ALL} Ipsum que estas en los cielos', celda_inicio = 'A:0' , b_lineal = False)
     F_RANK_Y.push(data_push = f'Hidalgo {Fore.CYAN}Caballero', celda_inicio ='H:2' , b_lineal = False)
     F_RANK_Y.push(data_push = f'{Fore.MAGENTA}Globus{Fore.CYAN} Palidus', celda_inicio ='H:4' , b_lineal = False)
-    if retorno:    
-        print('\nMATRIZ TO F_RANK_Y')
-        F_RANK_Y.imprimir(sp_between = 0 , ancho_columna = 0)
+    retorno = F_RANK_Y.push(data_push = matriz , celda_inicio = dat['C'] )
+    # F_RANK_Y.push(data_push = f'Amigdala', celda_inicio ='I:4')
+
+    # if retorno:    
+    #     print('\nMATRIZ TO F_RANK_Y')
+    F_RANK_Y.imprimir(sp_between = 0 , ancho_columna = 0)
 
 # ESTABLECE UN VALOR EN UNA CELDA PIDIENDO FILA Y COLUMNA
 def push_fila_columna():      
