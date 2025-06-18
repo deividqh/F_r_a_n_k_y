@@ -21,7 +21,7 @@ from Sdata import Sdata     # Clase de complemento de Over_Main para cachar dato
 # ====================================================================================
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ====================================================================================
-F_RANK_Y = F_r_a_n_k_y( dimension =  "6x12" , 
+F_RANK_Y = F_r_a_n_k_y( dimension =  "4x6" , 
                         head_datapush = f"{Fore.YELLOW}Mensaje Head{Style.RESET_ALL}: Opcional: str, list, matriz" , 
                         pie_datapush =  f'{Fore.YELLOW}Mensaje Pie{Style.RESET_ALL}: Salir {Fore.GREEN}<<<{Style.RESET_ALL}  ■ Help-Exec {Fore.CYAN}?{Style.RESET_ALL}  ■ Repeat {Fore.CYAN}<{Style.RESET_ALL} ■ (Info)  {Fore.CYAN}??{Style.RESET_ALL}' , 
                         pad_x=5 )
@@ -226,7 +226,7 @@ def print_max():
     
     dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='Introduce El Espacio Enntre Las Columnas... si 0 => Impresion Literal')        
 
-    print(f'■ {Fore.YELLOW}MAXIMO-COLUMNAS{Style.RESET_ALL}  ,ESPACIO  ENTRE COLUMNAS  {Fore.YELLOW}sp_between = {dat['SP']}{Style.RESET_ALL}')    
+    # print(f'■ {Fore.YELLOW}MAXIMO-COLUMNAS{Style.RESET_ALL}  ,ESPACIO  ENTRE COLUMNAS  {Fore.YELLOW}sp_between = {dat['SP']}{Style.RESET_ALL}')    
     
     if dat['SP'] == 0:
         F_RANK_Y.imprimir()
