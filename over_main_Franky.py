@@ -17,7 +17,6 @@ from classIndeX.classXindeX import Over_Main      # Versión de Lanzamiento de X
 # Cachar Datos Seguros por Teclado 
 from Sdata import Sdata     # Clase de complemento de Over_Main para cachar datos (permite NULL, valores por defecto, validacion de tipos...) por teclado.
 
-
 # ====================================================================================
 # DEF: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ====================================================================================
@@ -28,10 +27,8 @@ F_RANK_Y = F_r_a_n_k_y( dimension =  "4x6" ,
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , pie_datapush = "Mensaje Salida" , pad_x=5 )
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo"  , pad_x=5 )
 
-
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 #                               XINDEX 
-# 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def main():
     # 1 ███████████████  INSTANCIO EL OBJETO XINDEX 
