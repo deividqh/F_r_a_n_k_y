@@ -2,6 +2,8 @@ import os
 import re
 from Franky import F_r_a_n_k_y
 from colorama import Fore, Style, init
+# import pyfiglet                               # ■ LETRAS GRANDES.
+from Sdata import Sdata     # Clase de complemento de Over_Main para cachar datos (permite NULL, valores por defecto, validacion de tipos...) por teclado.
 
 """ 
     VARIABLES GLOBALES Y CONSTANTES 
@@ -1320,37 +1322,7 @@ class XindeX(MenuDvd):
     # ████████████████████████████████████████████████████████
     # █████████████████████ MISCELANEA ███████████████████████
 
-    @staticmethod
-    def obtener_tamaño_terminal():
-        import shutil   # para obtener el tamaño de la terminal
-
-        columnas, filas = shutil.get_terminal_size()
-        return columnas, filas
-    
-    # NO USADA
-    @staticmethod
-    def imprimir_con_pausa(texto, lineas_por_pausa=None):
-        """
-        Imprime texto en la terminal y pausa si el contenido es más grande que la terminal.
-        
-        Args:
-            texto (str): Texto a imprimir.
-            lineas_por_pausa (int, opcional): Número de líneas a imprimir antes de pausar.
-                                              Si es None, se usa el tamaño de la terminal.
-        """
-        columnas, filas_terminal = XindeX.obtener_tamaño_terminal()
-        lineas = texto.split('\n')  # Divide el texto en líneas
-        
-        if lineas_por_pausa is None:
-            lineas_por_pausa = filas_terminal - 1  # Deja espacio para el mensaje "Presiona una tecla..."
-
-        for i, linea in enumerate(lineas, 1):
-            print(linea)
-            
-            # Pausa si se alcanza el límite de líneas o si el texto es más grande que la terminal
-            if i % lineas_por_pausa == 0 or len(lineas) > filas_terminal:
-                input("\n--- Presiona Enter para continuar ---\n")
-    
+       
     # Crea un nombre secuencial. En caso de que haya menus anonimos, los renombra.
     # Se le pasa la lista de los menus y el nombre base. Devuelve el nuevo nombre secuencial.
     @staticmethod
@@ -1888,19 +1860,18 @@ class Over_Main(XindeX):
     
     @staticmethod
     def help_llamadas():
-        texto = f"""
-        {Fore.BLUE}███{Style.RESET_ALL} IMPORTS {Fore.BLUE}███{Style.RESET_ALL}
+        print(print({Sdata.big_text(texto=f'Ayuda XindeX - Acciones', color=Fore.YELLOW)}))
+        texto = f"""        
+        {Fore.BLUE}███{Style.RESET_ALL} Imports Usados{Fore.BLUE}███{Style.RESET_ALL}
 
             from {Fore.YELLOW}classXindeX{Style.RESET_ALL} import {Fore.YELLOW}XindeX{Style.RESET_ALL}          
-                ■ {Fore.GREEN}<<<{Style.RESET_ALL}  ■  {Fore.GREEN}<{Style.RESET_ALL}      ■  {Fore.GREEN}?{Style.RESET_ALL}    ■ {Fore.GREEN}??{Style.RESET_ALL}   ■ {Fore.GREEN}???{Style.RESET_ALL} 
+                Afecta a las Acciones::: ►Salir({Fore.GREEN}<<<{Fore.RESET})  ►Repeat({Fore.GREEN}<{Style.RESET_ALL})  ►Show Actions({Fore.GREEN}?{Style.RESET_ALL}) ►Ayuda Actions({Fore.GREEN}??{Style.RESET_ALL})   ►Ayuda Funciones({Fore.GREEN}'help'{Style.RESET_ALL}) 
             
             from {Fore.YELLOW}classXindeX{Style.RESET_ALL} import {Fore.YELLOW}Over_Main{Style.RESET_ALL}       
-                ■ {Fore.GREEN}HEAD Y PIE{Style.RESET_ALL}  
-                ■ BEGIN {Fore.GREEN}**{Style.RESET_ALL} 
-                ■ LANZAR DEMONIO {Fore.GREEN}<< >>{Style.RESET_ALL} 
-                ■ LANZA BACKGROUND {Fore.GREEN}=>{Style.RESET_ALL}  
-                ■ LIKE {Fore.GREEN}={Style.RESET_ALL}  
-                ■ XINDEX {Fore.GREEN}1-5{Style.RESET_ALL}
+                Afecta a las acciones 
+                ► {Fore.GREEN}HEAD Y PIE{Fore.RESET} ► BEGIN {Fore.GREEN}**{Fore.RESET} 
+                ► LANZAR DEMONIO {Fore.GREEN}<< >>{Fore.RESET} ► LANZA BACKGROUND {Fore.GREEN}=>{Fore.RESET} 
+                ► LIKE {Fore.GREEN}={Fore.RESET}  ► XINDEX {Fore.GREEN}1-5{Fore.RESET}
             
             from {Fore.YELLOW}Sdata{Style.RESET_ALL} import {Fore.YELLOW}Sdata{Style.RESET_ALL}                 
                 ■ AYUDA PARA EL OVER-MAIN PARA PEDIR DATOS SEGUROS AL USUARIO
@@ -1917,7 +1888,7 @@ class Over_Main(XindeX):
 
         ■ {Fore.GREEN}??{Style.RESET_ALL}            Muestra la ayuda de las Acciones sobre el Indice(éste menu)
 
-        ■ {Fore.GREEN}???{Style.RESET_ALL}           Muestra la ayuda sobre las Funciones y Parámetros para usar la clase XindeX/Over_Main.
+        ■ {Fore.GREEN}'help'{Style.RESET_ALL}           Muestra la ayuda sobre las Funciones y Parámetros para usar la clase XindeX/Over_Main.
         
 
         {Fore.BLUE}███{Style.RESET_ALL} OVER MAIN {Fore.BLUE}███{Style.RESET_ALL}
@@ -1947,6 +1918,7 @@ class Over_Main(XindeX):
     # DESCRIPCION DE LOS PARAMETROS
     @staticmethod
     def help_parametros():        
+        print(print({Sdata.big_text(texto=f'Ayuda Funciones XindeX', color=Fore.YELLOW)}))
         texto = f"""{Fore.CYAN}
         ■■■■■■■■■■■■■{Style.RESET_ALL} PARAMETROS {Fore.YELLOW}Over_Main
         {Fore.CYAN}■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■{Style.RESET_ALL} 

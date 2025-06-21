@@ -1,6 +1,11 @@
-import re
-from datetime import date, datetime
-from datetime import time 
+
+import re       # patrones
+from datetime import date, datetime     # fecha
+from datetime import time               # hora
+import shutil   # para obtener el tamaño de la terminal
+import pyfiglet                               # ■ LETRAS GRANDES.
+from colorama import Fore, Back, Style, init  # ■ COLORAMA PARA COLORES EN TERMINAL....por si se quiere usar colores para 'ayudas'
+
 
 class Sdata():
     """ >>> CLASE ESTÁTICA ENTRA UNA KEY STR Y DEVUELVE UN DICCIONARIO CON VALUE LA ENTRADA X TECLADO 
@@ -107,12 +112,10 @@ class Sdata():
             "BETWEEN": None
         }
 
-    
     # *******************************************
     # OBLIGA A INTRODUCIR EL DATO CORRECTO.
     # CON ( permite_nulo = True ) SI INTRODUCE ''(INTRO) SE BUSCA EL VALOR POR DEFECTO.
     # Funcion Que hace Tipado del diccionario JUSTO DESPUÉS DE INTRODUCIR LOS DATOS.
-
     # *******************************************
     @staticmethod
     def get_data(key_dict:str, dicc:dict = None, tipo = str, msg_entrada:str='Intro... ', permite_nulo:bool=False , valores_between:list=None ):
@@ -323,7 +326,7 @@ class Sdata():
                 return None
         return entrada
 
-
+    @staticmethod
     def __tratarBoolano(entrada_bool:str):
         """ 
         >>> ADMITE TODAS ESTAS FORMAS DE BOOLEANO
@@ -349,8 +352,55 @@ class Sdata():
             return False
         else:
             return None
+
+    @staticmethod
+    def big_text(texto: str, color: str = Fore.WHITE):
+        """ Pone un texto en letra grande pyfiglet con un color. siempre con la fuente small... de momento 
+        Ejemplo:
+            print(big_text(texto='Hola', color=Fore.YELLOW))
+        """
+        try:            
+            ancho_terminal = Sdata.obtener_ancho_ajustado()
+            big = pyfiglet.figlet_format(f'{texto}', font="small", width=ancho_terminal)  # Ajusta el font y width aquí.
+            big_color = f'{color}{big}{Fore.RESET}' if color else big
+        except Exception as e:
+            return ''
+        finally:
+            return big_color
+
+    @staticmethod
+    def obtener_tamaño_terminal():
+        columnas, filas = shutil.get_terminal_size()
+        return columnas, filas
     
-   
+    def obtener_ancho_ajustado(margen=10):
+        """Obtiene el ancho de la terminal con un margen de seguridad."""
+        columnas, _ = shutil.get_terminal_size()
+        return max(20, columnas - margen)  # Evita valores muy pequeños
+
+    # NO USADA
+    @staticmethod
+    def imprimir_con_pausa(texto, lineas_por_pausa=None):
+        """
+        Imprime texto en la terminal y pausa si el contenido es más grande que la terminal.
+        
+        Args:
+            texto (str): Texto a imprimir.
+            lineas_por_pausa (int, opcional): Número de líneas a imprimir antes de pausar.
+                                              Si es None, se usa el tamaño de la terminal.
+        """
+        _ , filas_terminal = shutil.get_terminal_size()
+        lineas = texto.split('\n')  # Divide el texto en líneas
+        
+        if lineas_por_pausa is None:
+            lineas_por_pausa = filas_terminal - 1  # Deja espacio para el mensaje "Presiona una tecla..."
+
+        for i, linea in enumerate(lineas, 1):
+            print(linea)
+            
+            # Pausa si se alcanza el límite de líneas o si el texto es más grande que la terminal
+            if i % lineas_por_pausa == 0 or len(lineas) > filas_terminal:
+                input("\n--- Presiona Enter para continuar ---\n")
 
 class StringTo():
     """ 
@@ -467,7 +517,6 @@ class StringTo():
         Returns:
             str | None: La fecha en el formato deseado si es válida, o None si no es válida. 
         """   
-        from datetime import datetime
         try:
             fecha = datetime.strptime(cadena, formato_entrada)
             return fecha.strftime(formato_salida)
@@ -577,7 +626,6 @@ class StringTo():
         num = re.match(patron, cadena)
         return float(cadena) if num else False
     
-    
     # Entra una cadena separada por un caracter (coma) y devuelve una l i s t a   c o n   c a d a   i t e m 
     @staticmethod
     def cadena_to_lista(cadena:str, char:str=','):  
@@ -602,4 +650,6 @@ class StringTo():
             return lst_retorno
         except Exception as e:
             return None
-    
+
+   
+
