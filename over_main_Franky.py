@@ -20,7 +20,7 @@ from Sdata import Sdata     # Clase de complemento de Over_Main para cachar dato
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 # DEFINICION: Desarrollo y memoria de la clase F_r_a_n_k_y 
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-F_RANK_Y = F_r_a_n_k_y( dimension =  "4x6" , 
+F_RANK_Y = F_r_a_n_k_y( dimension =  "8x10" , 
                         head_datapush = f"{Fore.YELLOW}Mensaje Head{Style.RESET_ALL}: Opcional: str, list, matriz" , 
                         pie_datapush  = f'{Fore.YELLOW}Mensaje Pie{Style.RESET_ALL}: Salir {Fore.GREEN}<<<{Style.RESET_ALL}  ■ Help-Exec {Fore.CYAN}?{Style.RESET_ALL}  ■ Repeat {Fore.CYAN}<{Style.RESET_ALL} ■ (Info)  {Fore.CYAN}??{Style.RESET_ALL}' , 
                         pad_x=5 )
@@ -49,9 +49,10 @@ def main():
     The_X_Men.addX( titulo='SUB_CREAR', 
                     padre='MenuPpal' , 
                     ipadre="F_RANK_Y"  , 
-                    lst_items = [(f"{Fore.BLUE}CREAR FRANKY{Style.RESET_ALL}... Crea un Tablero ",crear_tablero), 
-                                    (f"{Fore.BLUE}INICIALIZA{Style.RESET_ALL} Tablero (default)", iniciar_tablero),
-                                    (f"Mode {Fore.BLUE}(Excel)", mode_excel)] 
+                    lst_items = [   (f"{Fore.LIGHTGREEN_EX}COMO{Fore.RESET} {Fore.RED}EMPEZAR{Fore.RESET} / {Fore.LIGHTGREEN_EX}HOW{Fore.RESET} {Fore.RED}BEGIN",info_begin), 
+                                    (f"{Fore.YELLOW}CREAR FRANKY{Style.RESET_ALL}... Crea un Tablero ",crear_tablero), 
+                                    (f"{Fore.YELLOW}INICIALIZA{Style.RESET_ALL} Tablero (default)", iniciar_tablero),
+                                    (f"{Fore.LIGHTGREEN_EX}MODE {Fore.RED}(EXCEL)", mode_excel)] 
                                     )  
     The_X_Men.addX( titulo='SUB_IMPR' , 
                     padre='MenuPpal' , 
@@ -60,7 +61,6 @@ def main():
                                  (f"IMPRIMIR Modo Literal /  {Fore.YELLOW}Mosaico{Style.RESET_ALL}",print_literal) , 
                                  (f"IMPRIMIR Modo  {Fore.YELLOW}Fixed",print_fixed), 
                                  (f'IMPRIMIR Modo  {Fore.YELLOW}Lista', print_personal),                #
-                                 (f'IMPRIMIR x  {Fore.YELLOW}Nombre Rango', print_rango), 
                                  (f'IMPRIMIR {Fore.YELLOW}ALL IN ONE{Style.RESET_ALL} (FROM-TO)', print_from_to)] )        # 
     The_X_Men.addX( titulo='SUB_GET'  , 
                     padre='MenuPpal' , 
@@ -91,18 +91,19 @@ def main():
                     lst_items = [(f"{Fore.GREEN}CREAR{Style.RESET_ALL} Rango",crear_rango), 
                                 (f"{Fore.GREEN}BUSCAR{Style.RESET_ALL} Rango",buscar_rango), 
                                 (f"{Fore.GREEN}ELIMINAR{Style.RESET_ALL} Rango",delete_rango) , 
+                                 (f'{Fore.GREEN}IMPRIMIR x {Fore.YELLOW}Nombre Rango', print_rango), 
                                 (f'{Fore.GREEN}VER{Style.RESET_ALL} INFO Rangos Tablero', ver_info_rangos), 
-                                (f'{Fore.GREEN}PULL TO{Style.RESET_ALL} RANGO', pull)] )  
+                                (f'{Fore.GREEN}PULL TO{Style.RESET_ALL} {Fore.YELLOW}RANGO', pull)] )  
     The_X_Men.addX( titulo='SUB_MISC' , 
                     padre='MenuPpal', ipadre="MISCELANEA" , 
-                    lst_items=[ (f"PUSH {Fore.MAGENTA}Masivo",push_masivo) ,
-                                (F"Prueba {Fore.MAGENTA}Impresion Masiva" , impresion_masiva), 
+                    lst_items=[ (f"{Fore.YELLOW}PUSH {Fore.RED}MASIVO",push_masivo) ,
+                                (F"Prueba {Fore.MAGENTA}IMPRESION MASIVA" , impresion_masiva), 
                                 (f'Get {Fore.GREEN} General Data {Style.RESET_ALL}', get_datos_generales), 
                                 (f'Cambia {Fore.MAGENTA}HEAD', cambia_cabecera) , 
                                 (f'Cambia {Fore.MAGENTA}PIE', cambia_pie) ,
-                                (f'{Fore.GREEN}Set {Fore.MAGENTA}Color{Style.RESET_ALL} Marco', set_color_marco) ,
-                                (f'Set Tipo de Marco', set_estilo_marco) , 
-                                (f'{Fore.GREEN}Cambia {Fore.MAGENTA}Color{Style.RESET_ALL} MODE EXCEL', set_color_excel)                                
+                                (f'{Fore.YELLOW}Set {Fore.MAGENTA}Color{Style.RESET_ALL} Marco', set_color_marco) ,
+                                (f'Set  {Fore.MAGENTA}Tipo de Marco', set_estilo_marco) , 
+                                (f'{Fore.YELLOW}Cambia {Fore.MAGENTA}Color{Style.RESET_ALL} MODE EXCEL', set_color_excel)                                
                                 ] )    
 
     # █████████████████████████████████████████████ PASO 3•4 ► LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
@@ -115,6 +116,63 @@ def main():
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  FUNCIONES REFERENCIADAS EN EL XINDEX  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+def info_begin():
+    global F_RANK_Y
+    print()
+    print(Sdata.big_text(texto=f'Como Empezar', color=Fore.LIGHTCYAN_EX), end='')
+    texto = f""" 
+    ■ {Fore.CYAN}AHORA MISMO {Fore.RED}YA DISPONES!!{Fore.RESET}{Fore.CYAN} DE UN {Fore.RED}TABLERO FRANKY {Fore.CYAN}PARA PODER IMPRIMIR DE DIMENSIÓN{Fore.RED} {F_RANK_Y.dimension} {Fore.RESET}
+    ...Tienes la cabecera y el Pie Creados con Datos Random para que partas de algo.
+
+     {Fore.BLUE}...Tb hay otro Tablero Franky creado que es el del XindeX, es el MARCO DE TRABAJO  pero no se puede operar(push and pull) sobre él con este menú.{Fore.RESET} 
+     {Fore.CYAN}SOLO SE PERMITEN LAS OPERACIONES QUE APARECEN EN EL PIE.{Fore.RESET}
+    
+    ■ SI QUIERES PUEDES CREAR TU PROPIO TABLERO CON LA {Fore.GREEN}OPCIÓN a.2.{Fore.RESET} E INICIALIZARLO CON EL VALOR QUE TU QUIERAS CON LA {Fore.GREEN}OPCION a.3.{Fore.RESET} (POR DEFECTO ESPACIO VACIO '')
+    
+    ■ PUEDES TRABAJAR EN 2 MODOS EN CUANTO AL {Fore.YELLOW}DISEÑO DEL TABLERO{Fore.RESET}:
+        1• MODO Excel  {Fore.GREEN}opcion a.4.{Fore.RESET} == True,  (columnas = A, B, C...) (filas = 1,2,3...) , ■■■ ES UN {Fore.CYAN}AYUDANTE{Fore.RESET}. NO ESTÁ PENSADO PARA SER EL HEAD DEFINITIVO!!! ■■■ 
+        .... En modo Excel hago swap con el Tablero Head, y muestro El Tablero Head-Excel en lugar de Tablero Head. 
+        El Tablero PIE no se ve afectado. 
+
+        2• MODO Normal{Fore.GREEN} opcion a.4.{Fore.RESET} == False, donde tu eliges si quieres tener un Tablero Head o No y un Tablero Pie o No
+    
+    ■ UNA VEZ QUE TIENES UN TABLERO PARA TRABAJAR {Fore.YELLOW} YA PUEDES IMPRIMIRLO{Style.RESET_ALL}!!!
+        ► Imprime en Modo  ■ MAX (Al tamaño Máximo de columna) {Fore.GREEN}opción b.1.{Style.RESET_ALL} 
+        ► Imprime en Modo  ■ FIX (Tamaño Fijo de Columna) {Fore.GREEN}opción b.2.{Style.RESET_ALL} 
+        ► Imprime en Modo  ■ MOSAICO (Sin Tamaño de columna, Texto Plano) {Fore.GREEN}opción b.3. {Style.RESET_ALL}
+        ► Imprime en Modo  ■ LISTA Personalizada  Primero y luego MAX, FIX o MOSAICO {Fore.GREEN}opción b.4.{Style.RESET_ALL}
+        ► Imprime con  ■ Todas las opciones  incluyendo Fila de Incio y Fila Fin {Fore.GREEN}opción b.5  {Style.RESET_ALL}
+    
+    ■ PERO TAMBIÉN PUEDES {Fore.YELLOW}METER DATOS EN EL TABLERO{Fore.RESET}({Fore.GREEN}d. PUSH{Fore.RESET}): SE PUEDEN METER MATRICES({Fore.GREEN}Opcion d.1.{Fore.RESET}) , LISTAS VERTICAL Y HORIZONTAL ({Fore.GREEN}Opcion d.2.{Fore.RESET}) , UN VALOR SOBRE UNA FILA ({Fore.GREEN}Opcion d.3.{Fore.RESET}) 
+        un valor sobre una columna({Fore.GREEN}opción d.4.{Fore.RESET}) , Poner un valor en una celda del Tablero por nombre de celda(A:1, C:2) o por Fila y Columna (0,1), (2,2)
+    
+    ■ Y PUEDES OBTENER DATOS DE UN TABLERO DIRECTAMENTE CON LA OPCION c. GET (No olvides hacer push primero para meter datos ;)
+        ► lista de una fila entera {Fore.GREEN}opción c.1{Style.RESET_ALL}
+        ► lista de una columna entera {Fore.GREEN}opción c.2{Style.RESET_ALL}
+        ► valor de una celda por fila y columna {Fore.GREEN}opción c:3{Style.RESET_ALL}
+        ► valor de una celda por nombre {Fore.GREEN}opción c.4{Style.RESET_ALL}
+        ► lista de listas de celda origen hasta celda fin {Fore.GREEN}opción c.5{Style.RESET_ALL}
+    
+    ■ PUEDES BORRAR DATOS DEL TABLERO CON LA OPCION 3. DEL:
+        ► Puedes Borrar  Filas enteras ,  {Fore.GREEN}Opción e.1 {Style.RESET_ALL}    ► Puedes Borrar  Columnas enteras , {Fore.GREEN} Opción e.2{Style.RESET_ALL}
+        ► Puedes Borrar  Celdas concretas,  {Fore.GREEN}Opción e.3 {Style.RESET_ALL } ► Puedes Borrar  Todos los datos  del tablero con {Fore.GREEN} Opcion a.3{Fore.RESET} (Inicializar Tablero)
+    
+    ■ OTRA MANERA DE MANEJAR LOS DATOS DEL TABLERO ES MEDIANTE {Fore.RED}RANGO{Fore.RESET}(CELDAS QUE HAY ENTRE UNA CELDA-INICIO Y CELDA-FIN). OPCION F.
+        
+        Cuando se crea un Tablero, se crean automaticamente:
+            ► Un rango de todo el tablero llamado {Fore.YELLOW}'main_tablero'{Fore.RESET} sin flag , ghost = False.
+            ► Un rango por cada fila con nombre {Fore.YELLOW}'rango_fila_n'{Fore.RESET}  con flag = 'ROW_SYS'.
+            ► Un rango por cada columna {Fore.YELLOW}'rango_columna_n'{Fore.RESET} con flag = 'COL_SYS'. 
+
+        {Fore.GREEN}Opcion f.1{Fore.RESET} Creas un rango poniendo un nombre y definiendo el origen(A:2) y el final (E:7) ... por ejemplo
+        {Fore.GREEN}Opcion f.6{Fore.RESET}  {Fore.YELLOW}PULL{Fore.RESET} Lleva los datos del Tablero a un Rango. 
+        Si haces {Fore.YELLOW}PULL-ALL{Fore.RESET}({Fore.BLUE}None{Fore.RESET} dentro de la {Fore.GREEN}Opcion f.6{Fore.RESET} ) llevas los datos del Tablero a todos los rangos que no esten definidos como ghost = True.
+        Para Visualizar Rangos tienes Varias Opciones:
+            ►  Valores  del Rango {Fore.GREEN}Opcion f.4 {Fore.RESET}  ► Datos  de configuración de un Rango {Fore.GREEN}Opcion f.5{Fore.RESET}  ► Todos  los Rangos {Fore.GREEN}Opcion f.5{Fore.RESET} con Nombre rango = None, {Fore.CYAN}Modo Like{Fore.RESET} , o Flags Específicas.
+
+    """
+    print(texto)
+
 def info_TABLERO():
     print(Sdata.big_text(texto=f'INFORME FRANKY', color=Fore.YELLOW))
     print(F"""
@@ -124,14 +182,14 @@ def info_TABLERO():
         Puedes: 
         ■ [Crear] Franky:   Crea un Tablero Franky con marco para imprimir datos. 
                             Es un Rango, que a su vez es un Conjunto Ordenado y con nombre de Objetos Celdas.
-        ■ [Iniciar] (Borrar) un Tablero: con un valor de inicio para todas las celdas del tablero. 
-        ■ [Imprimir] el Tablero en Multiples Formatos.
-        ■ [getting] Obtiene datos , listas o matrices de valores o celdas o listas de celdas o matrices de celdas
-        ■ [push], Pone datos en el tablero. Sobre filas, columnas, celdas y los datos pueden ser datos, listas , matrices.
-        ■ CRUD de [Rangos internos].
-        ■ [pull] lleva los valores del tablero hacia un Rango
-        ■ [pull_all] lleva los valores del tablero hacia todos los Rangos que no sean b_ghost == True
-        ■ [delete] filas, columnas, celdas.
+        ■ {Fore.GREEN}Iniciar{Fore.RESET} (Borrar) un Tablero: con un valor de inicio para todas las celdas del tablero. 
+        ■ {Fore.GREEN}Imprimir{Fore.RESET} el Tablero en Multiples Formatos.
+        ■ {Fore.GREEN}getting{Fore.RESET} Obtiene datos , listas o matrices de valores o celdas o listas de celdas o matrices de celdas
+        ■ {Fore.GREEN}push{Fore.RESET}, Pone datos en el tablero. Sobre filas, columnas, celdas y los datos pueden ser datos, listas , matrices.
+        ■ {Fore.GREEN}CRUD{Fore.RESET}(crear, leer, actualizar y borrar) Rangos del Tablero.
+        ■ {Fore.GREEN}pull{Fore.RESET}: lleva los valores del tablero hacia un Rango
+        ■ {Fore.GREEN}pull_all{Fore.RESET}: lleva los valores del tablero hacia todos los Rangos que no sean b_ghost == True
+        ■ {Fore.GREEN}delete{Fore.RESET}:  filas, columnas, celdas.
 
     """)
 
@@ -194,26 +252,22 @@ def info_IMPRIMIR():
                                     Se pueden poner el mismo tamaño de lista que columnas o mas o menos ....iguala las listas
 
         Ejemplos:
-        ■ imprimir( )                                                               ► Ajusta al maximo de cada columna sin espacios entre ellas({Fore.YELLOW}MAX{Fore.RESET})
-        ■ imprimir( sp_between = 2 )                                                ► {Fore.YELLOW}MAX{Fore.RESET} 2 espacios entre columnas.      
-        ■ imprimir( ancho_columna = 0 , sp_between = 0 )                            ► ({Fore.YELLOW}LITERAL PURO{Fore.RESET}), tal como viene, si quieres espacios los metes tu.
-        ■ imprimir( ancho_columna = 0 , sp_between = 2 )                            ► {Fore.YELLOW}MOSAICO{Fore.RESET} con 2 espacios entre celda y celda
-        ■ imprimir( ancho_columna = 15 , sp_between = 5 )                           ► {Fore.YELLOW}FIX{Fore.RESET} 15. espacio entre columnas de 5 char
-        ■ imprimir( lista = [0,1,5,4,3,2] , sp_between = 5 )                        ► cada columna a su {Fore.YELLOW}ajuste personalizado{Fore.RESET} y si falta de la lista al  {Fore.YELLOW}MAX{Fore.RESET}, 5 entre columnas
-        ■ imprimir( lista = [0,1,5,4,3,2] , ancho_columna = 15 , sp_between = 3 )   ► cada columna a su {Fore.YELLOW}ajuste personalizado{Fore.RESET} y si falta el resto al ancho_columna = 15 {Fore.YELLOW}FIX{Fore.RESET}, deja 3 entre columnas.
+        ■ imprimir( )                                                               {Fore.CYAN}►  Ajusta al maximo de cada columna sin espacios entre ellas(MAX{Fore.RESET})
+        ■ imprimir( sp_between = 2 )                                                {Fore.CYAN}►  MAX 2 espacios entre columnas.{Fore.RESET}      
+        ■ imprimir( ancho_columna = 0 , sp_between = 0 )                            {Fore.CYAN}►  (LITERAL PURO), tal como viene, si quieres espacios los metes tu.{Fore.RESET}
+        ■ imprimir( ancho_columna = 0 , sp_between = 2 )                            {Fore.CYAN}►  MOSAICO con 2 espacios entre celda y celda{Fore.RESET}
+        ■ imprimir( ancho_columna = 15 , sp_between = 5 )                           {Fore.CYAN}►  FIX 15. espacio entre columnas de 5 char{Fore.RESET}
+        ■ imprimir( lista = [0,1,5,4,3,2] , sp_between = 5 )                        {Fore.CYAN}►  cada columna a su Ajuste Personalizado y si falta de la lista al  MAX{Fore.RESET}, 5 entre columnas{Fore.RESET}
+        ■ imprimir( lista = [0,1,5,4,3,2] , ancho_columna = 15 , sp_between = 3 )   {Fore.CYAN}►  cada columna a su Ajuste Personalizado y si falta el resto al ancho_columna = 15 FIX, deja 3 entre columnas.{Fore.RESET}
     """)
 
-# B1
+# B1º
 def print_max():
     global F_RANK_Y  
-    
     msg_titulo = pyfiglet.figlet_format(f"Max Columna", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
     print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
-    
     dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='Introduce El Espacio Enntre Las Columnas... si 0 ► Impresion Literal')        
-
     # print(f'■ {Fore.YELLOW}MAXIMO-COLUMNAS{Style.RESET_ALL}  ,ESPACIO  ENTRE COLUMNAS  {Fore.YELLOW}sp_between = {dat['SP']}{Style.RESET_ALL}')    
-    
     if dat['SP'] == 0:
         F_RANK_Y.imprimir()
     else:
@@ -223,14 +277,10 @@ def print_max():
 def print_literal():
     global F_RANK_Y          
     # print(f'\n■ IMPRIMIR {Fore.YELLOW}LITERAL / MOSAICO ')    
-    
     msg_titulo = pyfiglet.figlet_format(f"Mosaico / Literal", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
     print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
-
     dat = Sdata.get_data( key_dict='SP', tipo = int , permite_nulo = True , msg_entrada='INTRODUCE EL ESPACIO ENNTRE LAS COLUMNAS') 
-    
     print(f'ANCHO COLUMNAA = 0  ■  ESPACIO ENTRE COLUMNAS = {dat['SP']}')
-    
     if dat['SP'] == 0:
         print('IMPRIMIR LITERAL')
         F_RANK_Y.imprimir( ancho_columna = 0 )
@@ -241,34 +291,26 @@ def print_literal():
 # B3
 def print_fixed():
     global F_RANK_Y
-    
     msg_titulo = pyfiglet.figlet_format(f"Fixed", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
     print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}', end=' ')
-
     print(f'■ si Espacio == Null, Imprime sin Espacio s/sp')    
     dat = Sdata.get_data( key_dict='A', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE El Ancho de las Columnas (0 byDef)')
     dat = Sdata.get_data( dicc= dat, key_dict='B', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE el Espacio entre columnas(sp_between)(0 byDef) ')
-
     F_RANK_Y.imprimir( ancho_columna = dat['A'] , sp_between = dat['B'] )
 
 # B4
 def print_personal():
     global F_RANK_Y  
-    
     msg_titulo = pyfiglet.figlet_format(f"Lista Personal + ?", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
     print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
-
     # LLEVA A LIST_MOSAICO O A LIST_FIXED(CON Y SI ESPACIO BETWEEN)        
     print()
     dat = Sdata.get_data( key_dict='L', tipo=list , msg_entrada='Introduce Lista Separando Por Comas (1,2,3,...)', permite_nulo=False)
-    
     Sdata.set_valor_bydef(int,None)
     dat = Sdata.get_data( dicc= dat, key_dict='A', tipo=int, permite_nulo = True , msg_entrada=f'Introduce El {Fore.CYAN}Ancho{Style.RESET_ALL} Fijo De Las Columnas Del Resto(0 byDef)')
     Sdata.reset_valores_bydef()    
     dat = Sdata.get_data( dicc= dat, key_dict='S', tipo=int, permite_nulo = True , msg_entrada=f'Introduce El {Fore.CYAN}Espacio {Style.RESET_ALL}Enntre Las Columnas(0 byDef)')
-
     print(f'■ {Fore.BLUE}lista{Style.RESET_ALL} = {dat['L']}  ■  {Fore.BLUE}sp_between{Style.RESET_ALL} = {dat['S']}  ■  {Fore.BLUE}ancho_columna{Style.RESET_ALL} = {dat['A']} ')
-
     F_RANK_Y.imprimir( lista = dat['L'] , sp_between = dat['S'], ancho_columna = dat['A'] )
 
 # B5
@@ -278,7 +320,6 @@ def print_rango():
     print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
 
     dat = Sdata.get_data( key_dict='R', tipo=str, permite_nulo = False , msg_entrada='Introduce el Nombre del Rango a IMPRIMIR')    
-
     print(f'{Fore.YELLOW}IMPRIMIR RANGO{Style.RESET_ALL} {dat['R']} ■ {Fore.YELLOW}MAX-COLUMNA{Style.RESET_ALL} ■ {Fore.YELLOW}ESPACIO ENTRE-COLUMNAS{Style.RESET_ALL} = 2 ■ {Fore.YELLOW}LISTA{Style.RESET_ALL} = None')
 
     rango = F_RANK_Y.buscar_rango(nombre_rango = dat['R'])
@@ -293,7 +334,6 @@ def print_from_to():
     global F_RANK_Y  
     msg_titulo = pyfiglet.figlet_format(f"FROM FILA TO FILA", font="small") # script, big, block, brodway, digital, mini, slant, small, standard, starwars, bubble, doom   
     print(f'{Fore.YELLOW}{msg_titulo}{Style.RESET_ALL}')
-    # print('\nIMPRIME FROM FILA TO FILA')    
 
     dat = Sdata.get_data( key_dict='F', tipo=int, permite_nulo = True , msg_entrada='INTRODUCE FILA FROM ')
     Sdata.set_valor_bydef(int,None)
@@ -321,20 +361,21 @@ def print_from_to():
 def info_GETTING():
     print(Sdata.big_text(texto=f'INFORME  GETTING', color=Fore.YELLOW))
     print(f"""
-        ■ valor_celda = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=True )  ► Devuelve el valor de la celda. el Valor va Tipado.
-        ■ celda = F_RANK_Y.getting( celda = cel_v['celda'] , b_valor=False ) ► Devuelve el Objeto Celda.
+        ■ celda  = F_RANK_Y.getting( celda = 'B:2' , b_valor = False )         {Fore.CYAN} ► Devuelve el Objeto Celda.{Fore.RESET}
+        ■ vcelda = F_RANK_Y.getting( celda = 'B:2' , b_valor = True )          {Fore.CYAN} ► Devuelve el valor de la celda. el Valor va Tipado.{Fore.RESET}
         
-        ■ celda = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=False )     ► Devuelve el Objeto Celda.
-        ■ valor_celda = F_RANK_Y.getting( fila=fc['f'], columna=fc['c'], b_valor=True )      ► Devuleve el valor de la celda definida por fila y columna.
+        ■ celda  = F_RANK_Y.getting( fila = 1, columna = 2 , b_valor = False )     {Fore.CYAN}► Devuelve el Objeto Celda.{Fore.RESET}
+        ■ vcelda = F_RANK_Y.getting( fila = 1, columna = 2, b_valor = True )       {Fore.CYAN}► Devuleve el valor de la celda definida por fila y columna.{Fore.RESET}
 
-        ■ matriz_filas = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=True )    ► Devuelve una matriz de filas de valores desde 'fila' hasta 'fila_to'
-        ■ matriz_filas = F_RANK_Y.getting( fila=dh['fd'], fila_to=dh['fh'], b_valor=False )   ► Devuelve una matriz de filas de celdas desde 'fila' hasta 'fila_to' 
+        ■ matriz_filas = F_RANK_Y.getting( fila = 1 , fila_to = 5, b_valor = True )    {Fore.CYAN}► Devuelve una matriz de filas de valores desde 'fila' hasta 'fila_to'{Fore.RESET}
+        ■ matriz_filas = F_RANK_Y.getting( fila = 1 , fila_to = 5, b_valor = False )   {Fore.CYAN}► Devuelve una matriz de filas de celdas desde 'fila' hasta 'fila_to' {Fore.RESET}
 
-        ■ matriz_columnas = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=True ) ► Devuelve una matriz de columnas de valores desde 'columna' hasta 'columna_to'
-        ■ matriz_columnass = F_RANK_Y.getting( columna=col['f'], columna_to=col['t'], b_valor=False ) ► Devuelve una matriz de columnas de celdas desde 'columna' hasta 'columna_to'
+        ■ matriz_columnas = F_RANK_Y.getting( columna = 1, columna_to = 5, b_valor = True  ) {Fore.CYAN}► Devuelve una matriz de columnas de valores desde 'columna' hasta 'columna_to'{Fore.RESET}
+        ■ matriz_columnas = F_RANK_Y.getting( columna = 1, columna_to = 5, b_valor = False ) {Fore.CYAN}► Devuelve una matriz de columnas de celdas desde 'columna' hasta 'columna_to'{Fore.RESET}
 
-        ■ get_values() ► Devuelve la matriz de valores de tablero.(list de list)
-        ■ get_lst_rangos()  ► Devuelve la lista de los rangos usados en tablero (todos los de fila y columna como minimo.)
+        ■ matriz_valores = F_RANK_Y.get_values()      {Fore.CYAN}► Devuelve la matriz de valores de tablero.(list de list){Fore.RESET}
+        ■ lista_rangos   = F_RANK_Y.get_lst_rangos()  {Fore.CYAN}► Devuelve la lista de los Objetos Rango usados en tablero{Fore.RESET}
+
     """)
 # RETORNA UN VALOR DEL F_RANK_Y CUANDO INTRODUCES UNA Cimprime_a_caponELDA (A:0, C:3)
 def get_celda():
@@ -400,18 +441,18 @@ def info_DEL():
 
         AL FINAL HAY QUE HACER UN PULL_ALL PARA QUE SE ACTUALIZEN TODOS LOS RANGOS DEL TABLERO(Se lo dejo al usuario ;)
         
-        ■■■■ DICCIONARIO DE ENTRADA:
-        fila = kwargs.get('fila', None)           ■■ BORRA una FILA, ... En combinación con COLUMNA, BORRA una CELDA.
-        columna = kwargs.get('columna', None)     ■■ BORRA  EL VALOR de una COLUMNA, En combinación con FILA, BORRA una CELDA.
-        celda = kwargs.get('celda', None)         ■■ BORRA  EL VALOR de UNA CELDA.
-        rango = kwargs.get('rango', None)         ■■ BORRA LOS DATOS DE UN RANGO
-        del_rango = kwargs.get('b_rango', False)  ■■ Sólo para rango y es una opicion que si se pone a True elimina el rango de self.lst_rangos
+        ■■■■ DICCIONARIO DE ENTRADA **kwargs Y SUS VALORES POR DEFECTO :
+        fila    = kwargs.get('fila', None)          {Fore.BLUE}► BORRA una FILA, ... En combinación con COLUMNA, BORRA una CELDA.{Fore.RESET}
+        columna = kwargs.get('columna', None)       {Fore.BLUE}► BORRA  EL VALOR de una COLUMNA, En combinación con FILA, BORRA una CELDA.{Fore.RESET}
+        celda   = kwargs.get('celda', None)         {Fore.BLUE}► BORRA  EL VALOR de UNA CELDA.{Fore.RESET}
+        rango   = kwargs.get('rango', None)         {Fore.BLUE}► BORRA LOS DATOS DE UN RANGO{Fore.RESET}
+        del_rango = kwargs.get('b_rango', False)    {Fore.BLUE}► Sólo para rango y es una opicion que si se pone a True elimina el rango de self.lst_rangos{Fore.RESET}
         
         ■■■■ EJEMPLOS:
-        >>> F_RANK_Y.delete(fila=dat['F'], columna=dat['C'])    ■■ BORRA EL VALOR UNA CELDA X FILA/COLUMNA. (x valor_inicial) 
-        >>> F_RANK_Y.delete(fila=dat['F'])              ■■ BORRA EL VALOR de TODA UNA FILA. (x valor_inicial) 
-        >>> F_RANK_Y.delete(columna = celda.columna)    ■■ BORRA EL VALOR de TODA LA COLUMNA. (x valor_inicial) 
-        >>> F_RANK_Y.iniciar(valor = val['val'])        ■■ BORRA  EL VALOR de TODOS LOS DATOS DEL TABLERO FRANKY. (x valor_inicial) 
+        F_RANK_Y.delete( fila = 1, columna = 2 )    {Fore.CYAN}► BORRA EL VALOR UNA CELDA X FILA/COLUMNA. (x valor_inicial) {Fore.RESET}
+        F_RANK_Y.delete( fila = 1 )                 {Fore.CYAN}► BORRA EL VALOR de TODA UNA FILA. (x valor_inicial) {Fore.RESET}
+        F_RANK_Y.delete( columna = celda.columna )  {Fore.CYAN}► BORRA EL VALOR de TODA LA COLUMNA. (x valor_inicial) {Fore.RESET}
+        F_RANK_Y.iniciar( valor = '-' )             {Fore.CYAN}► BORRA  EL VALOR de TODOS LOS DATOS DEL TABLERO FRANKY. (x valor_inicial) {Fore.RESET}
         
     """)
 # PONE EL VALOR DE F_RANK_Y.valor_inicial EN TODO EL F_RANK_Y.
@@ -472,23 +513,28 @@ def del_columna():
 # ██████████████████████████████████  RANGO  ██████████████████████████████████
 # █████████████████████████████████████████████████████████████████████████████
 def info_RANGO():
-    print(Sdata.big_text(texto=f'I N F O R M E  R A N G O', color=Fore.YELLOW))
-    print(f"""GESTIONA LA LISTA lst_rangos del Objeto F_RANK_Y.
+    print(Sdata.big_text(texto=f'I N F O R M E   R A N G O', color=Fore.YELLOW))
+    print(f"""{Fore.LIGHTCYAN_EX}GESTIONA LA LISTA lst_rangos del Objeto F_RANK_Y.{Fore.RESET}
 
-    • [crear_rango] Dentro del Objeto F_RANK_Y se pueden creaar Objetos Rango() .... self.lst_rangos(list)
+    • {Fore.BLUE}crear_rango{Fore.RESET} Dentro del Objeto F_RANK_Y se pueden creaar Objetos Rango() .... self.lst_rangos(list)
                   Se necesita un nombre(str) y una dimension(str) que puede ser: celda_fin  ó  filasXcolumnas
                   [valor_entrada] Se va a introducir siempre 'plano' si es un iterable y su valor si no es iterable. puede ser una matriz.
+        {Fore.CYAN}F_RANK_Y.crear_rango(nombre='rango_fila_1', celda_inicio='C:2', dimension='8x7')
     
-    • [buscar_rango] = Da informacion sobre el objeto rango. Si No se introduce el Nombre del rango, Da información sobre el Tablero.
+    • {Fore.BLUE}buscar_rango{Fore.RESET} = Da informacion sobre el objeto rango. Si No se introduce el Nombre del rango, Da información sobre el Tablero.
+        {Fore.CYAN}F_RANK_Y.buscar_rango(nombre_rango='rango_fila_1)
     
-    • [delet e_rango] = Elimina un Objeto Rango de self.lst_rangos. Devuelve el objeto Rango.
+    • {Fore.BLUE}delet e_rango{Fore.RESET} = Elimina un Objeto Rango de self.lst_rangos. Devuelve el objeto Rango.
+        {Fore.CYAN}F_RANK_Y.delete(rango='rango_fila_1', b_rango=True)
     
-    • [ver_info_rangos] = Da información de los rangos de F_RANK_Y. puedes filtrar X  like_name y X  flag   para el listado.
+    • {Fore.BLUE}ver_info_rangos{Fore.RESET} = Da información de los rangos de F_RANK_Y. puedes filtrar X  like_name y X  flag   para el listado.
+        {Fore.CYAN}F_RANK_Y.ver_rangos(nombre_rango = dat['N'] , like_name = dat['L'] , flag = dat['F'])
     
-    • [pull] = Lleva los datos desde F_RANK_Y hasta el rango pasado como argumento.
+    • {Fore.BLUE}pull{Fore.RESET} = Lleva los datos desde F_RANK_Y hasta el rango pasado como argumento.
+       {Fore.CYAN}F_RANK_Y.pull( rango = 'rango_fila_1' )
     
-    • [pull_All] = Lleva los datos desde F_RANK_Y hasta todos los rangos. Admite FILTRO LIKE para nombre.
-
+    • {Fore.BLUE}pull_All{Fore.RESET} = Lleva los datos desde F_RANK_Y hasta todos los rangos. Admite FILTRO LIKE para nombre.
+       {Fore.CYAN}F_RANK_Y.pull_all()
     """)
 
 #  CREACION DE UN RANGO DENTRO DE F_RANK_Y
@@ -533,7 +579,7 @@ def pull():
     global F_RANK_Y
     dat = Sdata.get_data( key_dict='R', tipo=str, msg_entrada='Nombre Del Rango A Buscar( NULL = ALL )', permite_nulo=True)    
 
-    if dat['R'] == '':       # BUSCA TODOS LOS RANGOS
+    if dat['R'] == '':       
         F_RANK_Y.pull_all()
     else:
         F_RANK_Y.pull(rango = dat['R'])
@@ -549,80 +595,71 @@ def info_push():
 
         CREA UN RANGO CON data_push EN CELDA_INICIO, LO FORMATEA SEGUN  b_lineal, eje y repetir. 
         
-        [data_push](any, matriz): LOS DATOS PUEDEN SER TIPOS PYTHON, ITERADORES(LIST, TUPLE, SET), MATRICES.
-        [celda_inicio](Objeto Celda) Celda de inicio del Rango donde se va a introducir data_push. 
-                                     Entra como objeto para tener acceso a filas y columnas para formar las dimensiones para el Rango.
-        ■■  'eje' = 'X' o 'Y'  ■ solo en caso de que data_push sea list.
-        ■■  'b_repetir': True, False ■ solo en caso de que data_push sea str 
-        ■■  b_lineal: True, si se hace el cruce lineal (como vengan las celdas en linea)(self.__push_plana)
-                    False, Si el cruce Celda a Celda coincidente(self.cross())
-                                        
-                    En caso de que data_push sea un str, se puede introducir:
-                    'H' para b_repetir data_push horizontalmente celda_inicio hasta fin linea
-                    'V', para b_repetir data_push verticalmente  desde celda_inicio hasta fin columna.
+        ► {Fore.CYAN}data_push{Fore.RESET}(any, matriz): LOS DATOS PUEDEN SER TIPOS PYTHON, ITERADORES(LIST, TUPLE, SET), MATRICES.
+        ► {Fore.CYAN}celda_inicio{Fore.RESET}(Objeto Celda) Celda de inicio del Rango donde se va a introducir data_push. Entra como objeto para tener acceso a filas y columnas para formar las dimensiones para el Rango.
+        ► {Fore.CYAN}eje{Fore.RESET} = 'X' o 'Y'  ■ solo en caso de que data_push sea list.
+        ► {Fore.CYAN}b_repetir{Fore.RESET}: True, False ■ solo en caso de que data_push sea str 
+        ► {Fore.CYAN}b_lineal{Fore.RESET} ► True, si se hace el cruce lineal (como vengan las celdas en linea)(self.__push_plana). ► False, El cruce es coincidente Celda a Celda ( self.cross() )
+                En caso de que data_push sea un str, se puede introducir :
+                ► {Fore.BLUE}eje 'X'{Fore.RESET}para b_repetir data_push Horizontalmente celda_inicio hasta fin linea
+                ► {Fore.BLUE}eje 'Y'{Fore.RESET}, para b_repetir data_push Verticalmente  desde celda_inicio hasta fin columna.
 
-        • LOS ARGUMENTOS ( excepto data_push ) VIENEN VALIDADOS DE self.push().
-        • CREO UN OBJETO ■ Rango  CON ■ data_push CON ■ celda_inicio  COMO PRIMERA CELDA DEL RANGO.
-        • EN EL RANGO SIEMPRE SE METEN LOS DATOS DE FORMA PLANA.
-        ENTONCES LO QUE HAGO ES JUGAR CON LAS ■ DIMENSIONES  PARA CONTROLAR COMO ENTRAN LOS DATOS EN EL RANGO. 
-        • PARA MATRICES, A VECES, HAY QUE HACER RELLENOS, QUE SE HACEN CON self.valor_inicial
-        • HAY 10 TIPOS DE OBJETOS RANGOS DISTINTOS QUE SE PUEDEN FORMAR:
-        ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
-        █ 1- MATRIZ_LINEAL  █ 2- MATRIZ_CUADRADA     █ 3- RANGO-RANGO             █ 4- LISTA_VERTICAL      █ 5-  LISTA_HORIZONTAL                  █
-        █ 6- STR_CELDA      █ 7- STR_REPETIDO_FILA   █ 8- STR_REPETIDO_COLUMNA    █ 9- STR_TO_LISTAWORDS   █ 10- X_TO_CELDA (int, float, bool,...) █
-        ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
-         
-        ■■■ F_RANK_Y.push( data_push = '◙◙◙' )  ▓  celda_inicio = 'A:0' ▓ b_lineal = False ▓ repetir = False ▓ eje = 'X'
-            SI MATRIZ ◙◙◙   Mete la matriz en 'A:0' de forma matricial. ni ■ eje ni ■ repetir tienen efecto.
-            SI LIST   ◙◙◙   Mete la lista de forma Horizontal. 
-            SI STR    ◙◙◙   Intro 'Loren Ipsum' desde A:0  ocupando una celda.
-            SI OTRO   ◙◙◙   Intro X desde A:0 ocupando una celda.
+        • HAY 10 TIPOS DE OBJETOS RANGOS DISTINTOS QUE SE PUEDEN FORMAR:        
+         1- MATRIZ_LINEAL  ■ 2- MATRIZ_CUADRADA     ■ 3- RANGO-RANGO             ■ 4- LISTA_VERTICAL      ■ 5-  LISTA_HORIZONTAL                  ■
+         6- STR_CELDA      ■ 7- STR_REPETIDO_FILA   ■ 8- STR_REPETIDO_COLUMNA    ■ 9- STR_TO_LISTAWORDS   ■ 10- X_TO_CELDA (int, float, bool,...) ■
+       
+        ■  
+        ► F_RANK_Y.push({Fore.BLUE} data_push = XXX {Fore.RESET})  ▓  celda_inicio = 'A:0' ▓ b_lineal = False ▓ repetir = False ▓ eje = 'X'
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET}   Mete la matriz en 'A:0' de forma matricial. ni ■ eje ni ■ repetir tienen efecto.
+            {Fore.CYAN}IF XXX == list{Fore.RESET}   Mete la lista de forma Horizontal. 
+            {Fore.CYAN}IF XXX == str{Fore.RESET}   Intro 'Loren Ipsum' desde A:0  ocupando una celda.
+            {Fore.CYAN}IF XXX == any{Fore.RESET}   Intro X desde A:0 ocupando una celda.
         
-        ■■■ F_RANK_Y.push( data_push = '◙◙◙' , celda_inicio = 'C:3')   ▓ b_lineal = False  ▓ repetir = False ▓ eje = 'X'
-            SI MATRIZ ◙◙◙   Mete la matriz en 'C:3' de forma matricial. ni ■ eje ni ■ repetir tienen efecto.
-            SI LIST   ◙◙◙   Mete la lista de forma Horizontal.
-            SI STR    ◙◙◙   Intro 'Loren Ipsum' desde A:0  ocupando una celda.
-            SI OTRO   ◙◙◙   Intro X desde A:0 ocupando una celda.
+        ► F_RANK_Y.push({Fore.BLUE} data_push = XXX , celda_inicio = 'C:3'{Fore.RESET})   ▓ b_lineal = False  ▓ repetir = False ▓ eje = 'X'
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET}   Mete la matriz en 'C:3' de forma matricial. ni ■ eje ni ■ repetir tienen efecto.
+            {Fore.CYAN}IF XXX == list{Fore.RESET}   Mete la lista de forma Horizontal.
+            {Fore.CYAN}IF XXX == str{Fore.RESET}   Intro 'Loren Ipsum' desde A:0  ocupando una celda.
+            {Fore.CYAN}IF XXX == any{Fore.RESET}   Intro X desde A:0 ocupando una celda.
         
-        ■■■ F_RANK_Y.push( data_push = '◙◙◙', celda_inicio = 'C:3' , b_lineal = False )    ▓ repetir = False ▓ eje = 'X'
-            SI MATRIZ ◙◙◙   Mete la matriz en C:3 de Forma MATRICIAL (b_lineal = False ). ni ■ eje ni ■ repetir tienen efecto.
-            SI LIST   ◙◙◙   Mete la list(items separados por comas) en C:3 , b_lineal no le afecta(una lista siempre es plana), si eje = None, en list pasa a 'X' (horizontal) byDef 
-            SI STR    ◙◙◙   Mete el str en C:3. 
+        ► F_RANK_Y.push({Fore.BLUE} data_push = XXX, celda_inicio = 'C:3' , b_lineal = False{Fore.RESET} )    ▓ repetir = False ▓ eje = 'X'
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET}   Mete la matriz en C:3 de Forma MATRICIAL (b_lineal = False ). ni ■ eje ni ■ repetir tienen efecto.
+            {Fore.CYAN}IF XXX == list{Fore.RESET}   Mete la list(items separados por comas) en C:3 , b_lineal no le afecta(una lista siempre es plana), si eje = None, en list pasa a 'X' (horizontal) byDef 
+            {Fore.CYAN}IF XXX == str{Fore.RESET}   Mete el str en C:3. 
                             Si b_lineal = False (byDef) introduce la cadena en la celda. 
-            SI OTRO   ◙◙◙   Mete X en C:3.
+            {Fore.CYAN}IF XXX == any{Fore.RESET}   Mete X en C:3.
         
-        ■■■ F_RANK_Y.push( data_push = '◙◙◙', celda_inicio = 'C:3' , b_lineal = True)      ▓ repetir = False ▓ eje = 'X'
-            SI MATRIZ ◙◙◙   Mete la matriz en C:3 de Forma LINEAL (b_lineal = True ). ni ■ eje ni ■ repetir tienen efecto.
-            SI LIST   ◙◙◙   Mete la list(items separados por comas) en C:3 , b_lineal no le afecta(una lista siempre es plana), 
+        ► F_RANK_Y.push({Fore.BLUE} data_push = XXX, celda_inicio = 'C:3' , b_lineal = True{Fore.RESET})      ▓ repetir = False ▓ eje = 'X'
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET}   Mete la matriz en C:3 de Forma LINEAL (b_lineal = True ). ni ■ eje ni ■ repetir tienen efecto.
+            {Fore.CYAN}IF XXX == list{Fore.RESET}   Mete la list(items separados por comas) en C:3 , b_lineal no le afecta(una lista siempre es plana), 
                             Si eje = None es 'X' (horizontal) byDef 
-            SI STR    ◙◙◙   Si b_lineal = True introduce la cadena separando las palabras como una lista a partir de la celda en el eje X. DIMESION 1 X n
-            SI OTRO   ◙◙◙   Mete X en C:3. [eje] no le afecta. [repetir] no le afecta. [b_lineal] no le afecta. DIMESION 1 X 1
+            {Fore.CYAN}IF XXX == str{Fore.RESET}   Si b_lineal = True introduce la cadena separando las palabras como una lista a partir de la celda en el eje X. DIMESION 1 X n
+            {Fore.CYAN}IF XXX == any{Fore.RESET}   Mete X en C:3. [eje] no le afecta. [repetir] no le afecta. [b_lineal] no le afecta. DIMESION 1 X 1
         
-        ■■■ F_RANK_Y.push( data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = True ,  eje = 'Y' , repetir = True  ) 
-            SI MATRIZ ◙◙◙   Mete la matriz en C:3 de forma LINEAL pero manteniendo la Matriz. ni ■ eje ni ■ repetir tienen efecto.
+        ► F_RANK_Y.push( {Fore.BLUE}data_push = XXX, celda_inicio = 'C:3', b_lineal = True ,  eje = 'Y' , repetir = True {Fore.RESET} ) 
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET}   Mete la matriz en C:3 de forma LINEAL pero manteniendo la Matriz. ni ■ eje ni ■ repetir tienen efecto.
                             Coge los items de entrada en plano y los mete en la matriz con la dimension según las filas y columnas de data_push.(no ideal)
                             ni [eje] ni [repetir] le afectan. DIMESION n X m
-            SI LIST   ◙◙◙   Mete la List en C:3. [eje] = 'Y' mete la lista VERTICAL. [repetir] no le afecta. DIMESION n x 1
-            SI STR    ◙◙◙   Mete el str en C:3. [eje] = 'Y' no le afecta. [repetir] hace que repita el string  desde C:3 hasta el final de la fila.
-            SI OTRO   ◙◙◙   Mete X en C:3. [eje] 'Y' no le afecta. [repetir] no le afecta. [b_lineal] no le afecta. DIMESION 1X1
+            {Fore.CYAN}IF XXX == list{Fore.RESET}   Mete la List en C:3. [eje] = 'Y' mete la lista VERTICAL. [repetir] no le afecta. DIMESION n x 1
+            {Fore.CYAN}IF XXX == str{Fore.RESET}   Mete el str en C:3. [eje] = 'Y' no le afecta. [repetir] hace que repita el string  desde C:3 hasta el final de la fila.
+            {Fore.CYAN}IF XXX == any{Fore.RESET}   Mete X en C:3. [eje] 'Y' no le afecta. [repetir] no le afecta. [b_lineal] no le afecta. DIMESION 1X1
         
-        ■■■ F_RANK_Y.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'X' , repetir = True )  
-            SI MATRIZ ◙◙◙ Mete la matriz de forma MATRICIAL. ni ■ eje ni ■ repetir tienen efecto.   DIMESION n X m
-            SI LIST   ◙◙◙ Mete la lista de forma lineal sobre el eje X (HORIZONTL). ■ b_lineal no tiene efecto pq una LISTA siempre es LINEAL. DIMESION 1 X n
-            SI STR    ◙◙◙ Mete el string en la celda de inicio. DIMESION 1X1 
-            SI OTRO   ◙◙◙ Mete el datoX(int, float, bool) en la celda de inicio. DIMESION 1X1
+        ► F_RANK_Y.push( {Fore.BLUE}data_push = XXX, celda_inicio = 'C:3', b_lineal = False, eje = 'X' , repetir = True {Fore.RESET} )  
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET} Mete la matriz de forma MATRICIAL. ni ■ eje ni ■ repetir tienen efecto.   DIMESION n X m
+            {Fore.CYAN}IF XXX == list{Fore.RESET} Mete la lista de forma lineal sobre el eje X (HORIZONTL). ■ b_lineal no tiene efecto pq una LISTA siempre es LINEAL. DIMESION 1 X n
+            {Fore.CYAN}IF XXX == str{Fore.RESET} Mete el string en la celda de inicio. DIMESION 1X1 
+            {Fore.CYAN}IF XXX == any{Fore.RESET} Mete el datoX(int, float, bool) en la celda de inicio. DIMESION 1X1
         
-        ■■■ F_RANK_Y.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'X'   )  ▓ repetir = False
-            SI MATRIZ ◙◙◙ Mete la matriz de forma MATRICIAL. ni ■ eje ni ■ repetir tienen efecto. DIMESION n X m
-            SI LIST   ◙◙◙ Mete la lista de forma lineal sobre el eje X (HORIZONTL)  DIMESION 1Xn
-            SI STR    ◙◙◙ Mete el string en la celda de inicio.                  DIMESION 1X1
-            SI OTRO   ◙◙◙ Mete el datoX(int, float, bool) en la celda de inicio. DIMESION 1X1
+        ► F_RANK_Y.push( {Fore.BLUE}data_push = XXX, celda_inicio = 'C:3', b_lineal = False, eje = 'X'   {Fore.RESET})  ▓ repetir = False
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET} Mete la matriz de forma MATRICIAL. ni ■ eje ni ■ repetir tienen efecto. DIMESION n X m
+            {Fore.CYAN}IF XXX == list{Fore.RESET} Mete la lista de forma lineal sobre el eje X (HORIZONTL)  DIMESION 1Xn
+            {Fore.CYAN}IF XXX == str{Fore.RESET} Mete el string en la celda de inicio.                  DIMESION 1X1
+            {Fore.CYAN}IF XXX == any{Fore.RESET} Mete el datoX(int, float, bool) en la celda de inicio. DIMESION 1X1
         
-        ■■■ F_RANK_Y.push(data_push = '◙◙◙', celda_inicio = 'C:3', b_lineal = False, eje = 'Y'   )  ▓ repetir = False
-            SI MATRIZ ◙◙◙ Mete la matriz de forma LINEAL (le da igual la estructura de datos, los va a aplanar y meter uno x uno en la matriz.)
-            SI LIST   ◙◙◙ Mete la lista de forma lineal sobre el eje Y (VERTICAL)
-            SI STR    ◙◙◙ Mete el string en la celda de inicio. ni ■ eje ni ■ repetir tienen efecto.
-            SI OTRO   ◙◙◙ Mete el datoX(int, float, bool) en la celda de inicio. ni ■ eje ni ■ repetir tienen efecto.
+        ► F_RANK_Y.push( {Fore.BLUE}data_push = XXX, celda_inicio = 'C:3', b_lineal = False, eje = 'Y'  {Fore.RESET} )  ▓ repetir = False
+            {Fore.CYAN}IF XXX == matriz{Fore.RESET} Mete la matriz de forma LINEAL (le da igual la estructura de datos, los va a aplanar y meter uno x uno en la matriz.)
+            {Fore.CYAN}IF XXX == list{Fore.RESET} Mete la lista de forma lineal sobre el eje Y (VERTICAL)
+            {Fore.CYAN}IF XXX == str{Fore.RESET} Mete el string en la celda de inicio. ni ■ eje ni ■ repetir tienen efecto.
+            {Fore.CYAN}IF XXX == any{Fore.RESET} Mete el datoX(int, float, bool) en la celda de inicio. ni ■ eje ni ■ repetir tienen efecto.
     
     """)
 
@@ -759,7 +796,7 @@ def impresion_masiva():
     print(f'IMPRESION MASIVA SOBRE UN RANGO Y AL FINAL SOBRE UN TABLERO FRANKY. USO UNA MATRIZ PARA VISUALIZAR LOS DATOS\n{matriz_pruebas}')
     print(f'■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■')
     
-    rango = Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = "-")
+    rango = Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_default = "-")
     
     print('\nRANGO CREADO: Rango(nombre_rango= "r2d2", celda_inicio="B:0", dimension="5X5" , valor_inicial = "-")')
     print(rango)
@@ -855,8 +892,8 @@ def set_estilo_marco():
 
 def set_color_marco():
     global F_RANK_Y
-    sdata = Sdata.get_data( key_dict='S', tipo=str, msg_entrada='Introduce color(red, green, blue, yellow, magenta, cyan, white)', permite_nulo=False)
-    F_RANK_Y.color_marco(color=F_RANK_Y.from_nombre_to_color(color=sdata['S']))
+    sdata = Sdata.get_data( key_dict='S', tipo=str, msg_entrada='Introduce color(■black ■red ■green ■yellow ■blue ■magenta ■cyan ■white ■lblack ■lred ■lgreen ■lyellow ■lblue ■lmagenta ■lcyan ■lwhite ■grey ■gray ■lgrey ■dgrey ■orange ■purple ■default ■reset ■none ■pink ■lime ■aqua)', permite_nulo=False)
+    F_RANK_Y.color_marco(color=sdata['S'])
     
     F_RANK_Y.imprimir()
     # ■ (Alternativa) Cambiar color usando constante de Colorama
@@ -871,7 +908,7 @@ def set_color_marco():
     # )
 def set_color_excel():
     global F_RANK_Y
-    sdata = Sdata.get_data( key_dict='S', tipo=str, msg_entrada='Introduce color(red, green, blue, yellow, magenta, cyan, white)', permite_nulo=False)
+    sdata = Sdata.get_data( key_dict='S', tipo=str, msg_entrada='Introduce color(■black ■red ■green ■yellow ■blue ■magenta ■cyan ■white ■lblack ■lred ■lgreen ■lyellow ■lblue ■lmagenta ■lcyan ■lwhite ■grey ■gray ■lgrey ■dgrey ■orange ■purple ■default ■reset ■none ■pink ■lime ■aqua)', permite_nulo=False)
     color = F_RANK_Y.from_nombre_to_color(color=sdata['S'])
     if F_RANK_Y.set_color_excel(color=color) == True:
         print(f'{color}color{Fore.RESET} cambiado correctamente')

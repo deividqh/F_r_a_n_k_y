@@ -64,7 +64,7 @@ class SttS():
 
     @staticmethod
     def inicializa_diccs_letra_numero():
-        """ >>> Inicializa los diccionarios estáticos si aún no están inicializados. """
+        """ ■ Inicializa los diccionarios estáticos si aún no están inicializados. """
         if SttS._min_ln is None or SttS._min_nl is None: 
             SttS.set_dicc_columnas_min()
 
@@ -743,7 +743,7 @@ class Rango(Celda):
     Contiene como variables fundamentales la variable data, dicc, matriz, 
     b_ghost==True cambia el funcionamiento del rango y pasa de tener reflejo inmediato a ser un objeto virtual.    
     """
-    def __init__(self, nombre_rango, celda_inicio:str = 'A:0', dimension:str = "1x1" ,  b_oculto = False, valor_default='', b_ghost=False):
+    def __init__(self, nombre_rango, celda_inicio:str = 'A:0', dimension:str = "1x1", valor_default='' ,  b_oculto = False, b_ghost=False):
         """
         Inicializa un rango con información sobre celdas de inicio y fin, dimensiones y más.
             nombre_rango (str): Nombre del rango.
@@ -2860,27 +2860,43 @@ class F_r_a_n_k_y(Tablero):
         }
     }
     COLOR_MAP = {
-                'red': Fore.RED,
-                'green': Fore.GREEN,
-                'blue': Fore.BLUE,
-                'yellow': Fore.YELLOW,
-                'magenta': Fore.MAGENTA,
-                'cyan': Fore.CYAN,
-                'white': Fore.WHITE,
-                'black': Fore.BLACK,
-                'default': Fore.RESET,
-                'reset': Fore.RESET,
-                'grey': Fore.LIGHTBLACK_EX,
-                'lightblack': Fore.LIGHTBLACK_EX,
-                'lightblue': Fore.LIGHTBLUE_EX,
-                'lightcyan': Fore.LIGHTCYAN_EX,
-                'lightgreen': Fore.LIGHTGREEN_EX,
-                'lightmagenta': Fore.LIGHTMAGENTA_EX,
-                'lightred': Fore.LIGHTRED_EX,
-                'lightyellow': Fore.LIGHTYELLOW_EX,
-                'lightwhite': Fore.LIGHTWHITE_EX,
-                'lightgrey': Fore.LIGHTBLACK_EX
-            }
+        # Colores básicos
+        'black': Fore.BLACK,
+        'red': Fore.RED,
+        'green': Fore.GREEN,
+        'yellow': Fore.YELLOW,
+        'blue': Fore.BLUE,
+        'magenta': Fore.MAGENTA,
+        'purple': Fore.MAGENTA,        # púrpura ≈ magenta en terminales
+        'cyan': Fore.CYAN,
+        'white': Fore.WHITE,
+        
+        # Colores claros (light)
+        'lblack': Fore.LIGHTBLACK_EX,   # gris
+        'lred': Fore.LIGHTRED_EX,
+        'lgreen': Fore.LIGHTGREEN_EX,
+        'lyellow': Fore.LIGHTYELLOW_EX,
+        'lblue': Fore.LIGHTBLUE_EX,
+        'lmagenta': Fore.LIGHTMAGENTA_EX,
+        'lcyan': Fore.LIGHTCYAN_EX,
+        'lwhite': Fore.LIGHTWHITE_EX,  # blanco brillante
+        
+        # Alias y variantes
+        'grey': Fore.LIGHTBLACK_EX,    # alias para lblack
+        'gray': Fore.LIGHTBLACK_EX,    # ortografía alternativa
+        'lgrey': Fore.LIGHTWHITE_EX,
+        'dgrey': Fore.LIGHTBLACK_EX,
+        
+        # Especiales
+        'default': Fore.RESET,
+        'reset': Fore.RESET,
+        'none': Fore.RESET,
+        
+        # Puedes añadir más combinaciones si lo deseas
+        'pink': Fore.LIGHTMAGENTA_EX,  # alias para lmagenta
+        'lime': Fore.LIGHTGREEN_EX,    # alias para lgreen
+        'aqua': Fore.LIGHTCYAN_EX,     # alias para lcyan
+    }
 
     def __init__( self, dimension:str= "20x30" , 
                         head_datapush = None , 
@@ -3510,8 +3526,8 @@ class F_r_a_n_k_y(Tablero):
     def from_nombre_to_color(self, color:str):
         """ ■ Convierte un string de color a su código Colorama correspondiente.        
         [color]  (str o código Colorama): Color a procesar     
-        CALLED: self.color_marco()       
-        Returns: Código Colorama o None si no es válido
+        ► CALLED: self.color_marco()       
+        RETURN: 1• Código Colorama  2• None si no es válido
         """
         if isinstance(color, str):
             if color in self.COLOR_MAP.items():
@@ -3521,7 +3537,6 @@ class F_r_a_n_k_y(Tablero):
             else:                
                 return None
         
-
     # ◘◘◘◘ FORMA SEGURA DE RETORNAR UN TEXTO SIN EL COLOR DE COLORAMA
     @staticmethod
     def __texto_limpio( texto:str, b_get_txt:bool = True):
@@ -5278,6 +5293,8 @@ class F_r_a_n_k_y(Tablero):
         
         # ► RETORNO
         return matriz_lst_formato_impresion, matriz_valores_impresion
+
+
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     # •••••••••  By David Quesada Heredia davidquesadaheredia@gmail.com ••••••••••
