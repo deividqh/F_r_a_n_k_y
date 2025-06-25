@@ -251,6 +251,7 @@ class XindeX(MenuDvd):
         # PREPARA IMPRESION ██████████████████        
         self.F_RANK_Y = None        
         self.F_RANK_Y_DEF = None
+        self.color_marco = Fore.WHITE
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
         # ■■ LONGITUD MAXIMA DEL MENU (INCLUYE XINDEX E ITEMS)
         self.longitud_max_xindex=0
@@ -1414,7 +1415,7 @@ class XindeX(MenuDvd):
             ► ['F_RANK_Y', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', '\x1b[92mMODE \x1b[31m(EXCEL)', 'IMPRIMIR', 'IMPRIMIR Modo  \x1b[33mMax', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 'IMPRIMIR Modo  \x1b[33mFixed', 'IMPRIMIR Modo  \x1b[33mLista', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 'GET', 'GETTING \x1b[36mFila', 'GETTING \x1b[36mColumna', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 'GETTING \x1b[36mMatriz Values', 'PUSH', 'PUSH \x1b[32mMATRIZ', 'PUSH \x1b[32mLISTA', 'PUSH OVER \x1b[32mFila', 'PUSH OVER \x1b[32mColumn', 'PUSH Valor \x1b[32mBy Celda (C:3)', 'PUSH valor \x1b[32mBy fila / columna', 'DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 'Del \x1b[36mColumn\x1b[0m', 'Del \x1b[36mCelda\x1b[0m', 'RANGOS', '\x1b[32mCREAR\x1b[0m Rango', '\x1b[32mBUSCAR\x1b[0m Rango', '\x1b[32mELIMINAR\x1b[0m Rango', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 'MISCELANEA', '\x1b[33mPUSH \x1b[31mMASIVO', 'Prueba \x1b[35mIMPRESION MASIVA', 'Get \x1b[32m General Data \x1b[0m', 'Cambia \x1b[35mHEAD', 'Cambia \x1b[35mPIE', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 'Set  \x1b[35mTipo de Marco', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL']
         [lst_opts_ok](list): lista de las opciones validas que aparecen en el menu genetico.
             ► ['a', 'a.1', 'a.2', 'a.3', 'a.4', 'b', 'b.1', 'b.2', 'b.3', 'b.4', 'b.5', 'c', 'c.1', 'c.2', 'c.3', 'c.4', 'c.5', 'd', 'd.1', 'd.2', 'd.3', 'd.4', 'd.5', 'd.6', 'e', 'e.1', 'e.2', 'e.3', 'f', 'f.1', 'f.2', 'f.3', 'f.4', 'f.5', 'f.6', 'g', 'g.1', 'g.2', 'g.3', 'g.4', 'g.5', 'g.6', 'g.7', 'g.8']            
-        ► CALLED: ► begin_asterisco() ► mystyca
+        ► CALLED: ► begin_asterisco() ► mystyca()
         ■ EJEMPLO: 
             self.load_modulo_impresion_x(menu_dvd = ► <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>, 
                                     lista_m_i_l_a_n_p_i_f = ► [('MenuPpal', 'F_RANK_Y', 0, '0.', 0, '-', '-', <function info_TABLERO at 0x0000020F388C9440>), ('SUB_CREAR', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', 1, '0.1.', 0, 'MenuPpal', 0, <function info_begin at 0x0000020F388C93A0>), ('SUB_CREAR', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', 1, '0.1.', 1, 'MenuPpal', 0, <function crear_tablero at 0x0000020F388C94E0>), ('SUB_CREAR', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', 1, '0.1.', 2, 'MenuPpal', 0, <function iniciar_tablero at 0x0000020F388C9580>), ('SUB_CREAR', '\x1b[92mMODE \x1b[31m(EXCEL)', 1, '0.1.', 3, 'MenuPpal', 0, <function mode_excel at 0x0000020F388C9620>), ('MenuPpal', 'IMPRIMIR', 0, '0.', 1, '-', '-', <function info_IMPRIMIR at 0x0000020F388C96C0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mMax', 1, '0.1.', 0, 'MenuPpal', 1, <function print_max at 0x0000020F388C9760>), ('SUB_IMPR', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 1, <function print_literal at 0x0000020F388C9800>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mFixed', 1, '0.1.', 2, 'MenuPpal', 1, <function print_fixed at 0x0000020F388C98A0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mLista', 1, '0.1.', 3, 'MenuPpal', 1, <function print_personal at 0x0000020F388C9940>), ('SUB_IMPR', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 1, '0.1.', 4, 'MenuPpal', 1, <function print_from_to at 0x0000020F388C9A80>), ('MenuPpal', 'GET', 0, '0.', 2, '-', '-', <function info_GETTING at 0x0000020F388C9B20>), ('SUB_GET', 'GETTING \x1b[36mFila', 1, '0.1.', 0, 'MenuPpal', 2, <function get_fila at 0x0000020F388C9D00>), ('SUB_GET', 'GETTING \x1b[36mColumna', 1, '0.1.', 1, 'MenuPpal', 2, <function get_columna at 0x0000020F388C9DA0>), ('SUB_GET', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 2, <function get_fila_columna at 0x0000020F388C9C60>), ('SUB_GET', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 1, '0.1.', 3, 'MenuPpal', 2, <function get_celda at 0x0000020F388C9BC0>), ('SUB_GET', 'GETTING \x1b[36mMatriz Values', 1, '0.1.', 4, 'MenuPpal', 2, <function get_matriz_values at 0x0000020F388C9E40>), ('MenuPpal', 'PUSH', 0, '0.', 3, '-', '-', <function info_push at 0x0000020F388CA520>), ('SUB_PUSH', 'PUSH \x1b[32mMATRIZ', 1, '0.1.', 0, 'MenuPpal', 3, <function matriz_to_tablero at 0x0000020F388CA5C0>), ('SUB_PUSH', 'PUSH \x1b[32mLISTA', 1, '0.1.', 1, 'MenuPpal', 3, <function push_lista at 0x0000020F388CA8E0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mFila', 1, '0.1.', 2, 'MenuPpal', 3, <function push_valor_over_fila at 0x0000020F388CA7A0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mColumn', 1, '0.1.', 3, 'MenuPpal', 3, <function push_valor_over_columna at 0x0000020F388CA840>), ('SUB_PUSH', 'PUSH Valor \x1b[32mBy Celda (C:3)', 1, '0.1.', 4, 'MenuPpal', 3, <function push_celda at 0x0000020F388CA700>), ('SUB_PUSH', 'PUSH valor \x1b[32mBy fila / columna', 1, '0.1.', 5, 'MenuPpal', 3, <function push_fila_columna at 0x0000020F388CA660>), ('MenuPpal', 'DEL', 0, '0.', 4, '-', '-', <function info_DEL at 0x0000020F388C9EE0>), ('SUB_DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 1, '0.1.', 0, 'MenuPpal', 4, <function del_fila at 0x0000020F388CA020>), ('SUB_DEL', 'Del \x1b[36mColumn\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 4, <function del_columna at 0x0000020F388CA0C0>), ('SUB_DEL', 'Del \x1b[36mCelda\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 4, <function del_celda at 0x0000020F388C9F80>), ('MenuPpal', 'RANGOS', 0, '0.', 5, '-', '-', <function info_RANGO at 0x0000020F388CA160>), ('SUB_RANGOS', '\x1b[32mCREAR\x1b[0m Rango', 1, '0.1.', 0, 'MenuPpal', 5, <function crear_rango at 0x0000020F388CA200>), ('SUB_RANGOS', '\x1b[32mBUSCAR\x1b[0m Rango', 1, '0.1.', 1, 'MenuPpal', 5, <function buscar_rango at 0x0000020F388CA2A0>), ('SUB_RANGOS', '\x1b[32mELIMINAR\x1b[0m Rango', 1, '0.1.', 2, 'MenuPpal', 5, <function delete_rango at 0x0000020F388CA340>), ('SUB_RANGOS', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', 1, '0.1.', 3, 'MenuPpal', 5, <function print_rango at 0x0000020F388C99E0>), ('SUB_RANGOS', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', 1, '0.1.', 4, 'MenuPpal', 5, <function ver_info_rangos at 0x0000020F388CA3E0>), ('SUB_RANGOS', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 1, '0.1.', 5, 'MenuPpal', 5, <function pull at 0x0000020F388CA480>), ('MenuPpal', 'MISCELANEA', 0, '0.', 6, '-', '-', None), ('SUB_MISC', '\x1b[33mPUSH \x1b[31mMASIVO', 1, '0.1.', 0, 'MenuPpal', 6, <function push_masivo at 0x0000020F388CA980>), ('SUB_MISC', 'Prueba \x1b[35mIMPRESION MASIVA', 1, '0.1.', 1, 'MenuPpal', 6, <function impresion_masiva at 0x0000020F388CAAC0>), ('SUB_MISC', 'Get \x1b[32m General Data \x1b[0m', 1, '0.1.', 2, 'MenuPpal', 6, <function get_datos_generales at 0x0000020F388CAA20>), ('SUB_MISC', 'Cambia \x1b[35mHEAD', 1, '0.1.', 3, 'MenuPpal', 6, <function cambia_cabecera at 0x0000020F388CAB60>), ('SUB_MISC', 'Cambia \x1b[35mPIE', 1, '0.1.', 4, 'MenuPpal', 6, <function cambia_pie at 0x0000020F388CAC00>), ('SUB_MISC', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 1, '0.1.', 5, 'MenuPpal', 6, <function set_color_marco at 0x0000020F388CAD40>), ('SUB_MISC', 'Set  \x1b[35mTipo de Marco', 1, '0.1.', 6, 'MenuPpal', 6, <function set_estilo_marco at 0x0000020F388CACA0>), ('SUB_MISC', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', 1, '0.1.', 7, 'MenuPpal', 6, <function set_color_excel at 0x0000020F388CADE0>)], 
@@ -1543,7 +1544,7 @@ class Over_Main(XindeX):
         self.lst_resp_PACK_1 = ['[',']']        
         # ■ PROCESOS... Se evalua la lista como: (p>)(respuesta) o (p>>) : 
         # self.lst_resp_PROCESOS = ['P>>', 'p>>', 'P■', 'p■' ]
-        self.lst_resp_PROCESOS = ['►', '■' ]
+        self.lst_resp_PROCESOS = ['►', '■' , '►►', '■ ']
 
     # ███████████████████████████████████████████████████████████████████
     # █████████████████████ SOBRE-ESCRIBE XAVIER   ██████████████████████
@@ -1776,10 +1777,6 @@ class Over_Main(XindeX):
             elif respuesta == '<':                                          # ■ REPETIR MENU
                 os.system('cls')              
                 self.F_RANK_Y.imprimir(sp_between = 2, ancho_columna = None )
-            
-            # elif respuesta == 'p>>':                                          # ■ Listado de Procesos (Alt 16)
-            #     os.system('cls')              
-            #     print(self.listar_procesos())
 
             else:                                                           # NOT FOUND
                 return False
@@ -1904,15 +1901,12 @@ class Over_Main(XindeX):
               mono_from in self.lst_resp_PROCESOS):         
             
             # ■■■ SUB-MENU RECURSIVO ■■■
-            if str(mono_from).upper() == '►':
-                # os.system('cls')              
-                print(self.listar_procesos())
+            if str(mono_from).upper() == '►' or str(mono_from).upper() == '►►':
+                self.listar_procesos()
                 
-            elif str(mono_from).upper() == '■':
-                print(f'STOP PROCESS {respuesta}')                
-                self.detener_proceso(proceso = respuesta)
-            else:
-                pass
+            elif str(mono_from).upper() == '■' or str(mono_from).upper() == '■ ':
+                print(f'... Intentando Parar el Proceso {respuesta}')                
+                self.detener_proceso(proceso = str(respuesta).strip())
 
         else:                                               # ■■■ NOT FOUND ■■■           
             print('NOT FOUND :(')
@@ -1956,79 +1950,92 @@ class Over_Main(XindeX):
 
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     def listar_procesos(self):
-        """ MUESTRA LOS PROCESOS QUE ESTAN EN EJECUCION 
-        ► CALLED: 
+        """ MUESTRA LOS PROCESOS QUE ESTAN EN EJECUCION LANZADOS CON:  =>a1  ó  [a1]
+        ► CALLED: self.terminator_executor()
         ■ EJEMPLO: 
-            
+            print(self.listar_procesos())
         ■ SALIDA: 
+            None. Muestra por pantalla la lista de procesos lanzados.
         """
         # return {nombre: p.is_alive() for nombre, p in self.dicc_procesos.items()}
         # aux = input(f'\nPulsa Cualquier tecla para continuar.... ')
-        print("\n📋 Lista de procesos:")
-        for nombre, p in self.dicc_procesos.items():
+        print(f"\n{Fore.CYAN}■■■■■■{Fore.RESET} Listado de procesos {Fore.CYAN}■■■■■■■{Fore.RESET}")
+        for nombre_proceso, p in self.dicc_procesos.items():
             estado = "🟢 Vivo" if p.is_alive() else "🔴 Terminado"
-            print(f"- {nombre}: PID = {Fore.CYAN}{p.pid}{Style.RESET_ALL} - {estado}")
+            print(f"• Nombre Proceso = {Fore.CYAN}{nombre_proceso}{Fore.RESET}: PID = {Fore.CYAN}{p.pid}{Fore.RESET} - Demonio = {f'{Fore.GREEN}Si{Fore.RESET}' if p.daemon else F'{Fore.RED}No{Fore.RESET}'} ESTADO = {estado}")
         print()
     
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     def detener_proceso(self, proceso:str):
         """ DETIENE UN PROCESO Y LO ELIMINA DEL DICCIONARIO
         [proceso](str)(int), el nombre o el pid del proceso que se quiere detener.
-        ► CALLED: 
+        ► CALLED: self.terminator_executor()
         ■ EJEMPLO: 
-            
+            self.detener_proceso(proceso = 8860)
         ■ SALIDA: 
+            print de confirmación de la acción.
         """
         # EN CASO DE QUE EL NOMBRE SEA UN PID, LO BUSCA EN EL DICCIONARIO 
-        if proceso.isdigit():
+        if str(proceso).isdigit():
             if any(int(proceso) == p.pid for p in self.dicc_procesos.values()):
                 proceso = next(name for name, p in self.dicc_procesos.items() if p.pid == int(proceso))
             else:
-                print(f"PID {proceso} no encontrado en los procesos.")
+                print(f"PID {proceso} NOT FOUND en la Lista de Procesos Lanzados.")
                 return
+        elif proceso == '':
+            self.detener_all_procesos()
+            return
 
         if proceso in self.dicc_procesos and self.dicc_procesos[proceso].is_alive():
-            self.dicc_procesos[proceso].terminate()
-            self.dicc_procesos[proceso].join()
-            # del self.dicc_procesos[proceso]
-            print(f"Proceso {proceso} - {self.dicc_procesos[proceso].pid} 🔴 Detenido.")
+            self.dicc_procesos[proceso].terminate()         # TERMINA EL PROCESO.
+            self.dicc_procesos[proceso].join()              # Espera que termine la Terminación OK del proceso
+            print(f"• Proceso {Fore.CYAN}{proceso}{Fore.RESET} ► PID {Fore.CYAN}{self.dicc_procesos[proceso].pid}{Fore.RESET} 🔴 Detenido.")
         else:
-            print(f"No se encontró el proceso '{proceso}' o ya estaba detenido.")
-    
+            if not proceso in self.dicc_procesos:
+                print(f"• No se encontró el proceso {Fore.RED}{proceso}")
+            elif not self.dicc_procesos[proceso].is_alive():
+                print(f"• El Proceso '{proceso}' ya estaba {Fore.RED}Detenido.")
+
     def detener_all_procesos(self):
         """  
-        ► CALLED: 
+        ► CALLED: self.detener_proceso()
         ■ EJEMPLO: 
-            
+            self.detener_all_procesos()
         ■ SALIDA: 
         """
         print("\n🛑 Terminando todos los procesos...")
-        for nombre in list(self.dicc_procesos.keys()):
-            self.terminar(nombre)
+        for nombre_proceso, proceso in list(self.dicc_procesos.items()):
+            self.detener_proceso(proceso = proceso.pid)
+            # print(f"Proceso  {Fore.BLUE}{nombre_proceso}{Fore.RESET} - {Fore.CYAN}{proceso.pid}{Fore.RESET} 🔴 Detenido.")
 
     # ██████████████████████████████████████████████████████████████████████
     # ███████████████████████ SUB-MENUS - BEGINNERS ████████████████████████ 
     # ██████████████████████████████████████████████████████████████████████
 
     def begin_asterisco(self, titulo_menu:str):
-        """ FUNCION QUE SE EJECUTA CUANDO SE HACE '**b' por ejemplo. ESTO HACE QUE SE EJECUTE EL DIRECTORIO b DEL XINDEX ACTUAL 
-        SOLO PUEDE FUNCIONAR EN MODO b_mode_all == False. Y SE PUEDE EJECUTAR SOBRE LOS DIRECTORIOS(Padres con Hijos) SOLAMENTE.
+        """ 
+        ■ FUNCION QUE SE EJECUTA CUANDO SE HACE '**b' . 
+            ■ ■ Crea un SUB-MENU del directorio.
+            ■ ■ Se sale de este sub-Menu con <<< y vuelves al principal.
+        
         [titulo_menu](str): titulo del menu Sobre el que se va a establecer el nuevo menu genetico.
         ► CALLED: self.terminator_executor() de Over_Main
         ■ EJEMPLO: 
-            
+            self.begin_asterisco(titulo_menu = titulo_menu)
         ■ SALIDA: 
+            Crea un nuevo menu llamando a mystyca y cuando sale, sale hacia atrás en la pila y recompone los valores iniciales.
         """
-        if not self.menu_dvd: return None
-        # ■ ME GUARDO EL MENU PPAL
+        
+        if not self.menu_dvd: return None   # Valida.
+        
+        # ■■■■■■■■ ME GUARDO EL MENU PPAL
         menu_dvd_aux = self.menu_dvd
         head_datapush_aux = self.head_datapush 
-        # franky_head = self.F_RANK_Y.head
-        # ■ BUSCO EL TITULO DEL MENU QUE EL USUARIO HA SELECCIONADO
+        color_marco_aux = self.color_marco
         
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # ■■ LLAMO A LA GENERACION DEL NUEVO MENU ■ ES RECURSIVA.
-        self.mystyca(titulo=titulo_menu, head_datapush=self.set_color(texto=titulo_menu), pad_x=self.pad_x)
+        # 
+        # ■■■■■■■■ LLAMO A LA GENERACION DEL NUEVO MENU ■ ES RECURSIVA.
+        self.mystyca(titulo=titulo_menu, head_datapush=self.set_color(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
         
         # ■ HA SALIDO POR <<< Y DEJO LAS COSAS COMO ESTABAN ANTES DEL **
         self.menu_dvd = menu_dvd_aux
@@ -2045,6 +2052,8 @@ class Over_Main(XindeX):
                                     lst_keys = self.lst_keys ,
                                     lst_opts_ok = self.lst_opts_ok)
         
+        # self.F_RANK_Y.color_marco(color=Fore.CYAN)
+        # self.F_RANK_Y_DEF.color_marco(color=Fore.CYAN)
         # NOTA: NO CARGO EL MODULO RESPUESTAA PQ CUANDO SALGA DE ESTA FUNCION TERMINATOR ME ENVIARÁ AL MODULO RESPUESTA.
         pass
 
@@ -2053,11 +2062,10 @@ class Over_Main(XindeX):
     # ██████████████████████████████████████████████████████████████████████
 
     def set_color(self, texto, color=None):
-        """  
-        ► CALLED: 
+        """  Pone un color a un texto.
         ■ EJEMPLO: 
-            
-        ■ SALIDA: 
+            self.mystyca(titulo=titulo_menu, head_datapush=self.set_color(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
+        ■ SALIDA: el texto con el color asignado.
         """
         if color is None:
             # Devuelve el texto coloreado en azul.
@@ -2122,7 +2130,7 @@ class Over_Main(XindeX):
           
           {Fore.GREEN}►{Fore.RESET}             (Alt+16) {Fore.CYAN}IMPRIME LA LISTA DE PROCESOS CON EL NÚMERO DE PROCESO EN CASO DE QUE SE QUIERA PARAR.
 
-          {Fore.GREEN}■{Fore.LIGHTBLACK_EX}8860{Fore.RESET}         (Alt+254) {Fore.CYAN}STOP DE LA EJECUCIÓN DEL PROCESO 8860 por-ejemplo
+          {Fore.GREEN}■ {Fore.YELLOW}8860{Fore.RESET}         (Alt+254) {Fore.CYAN}STOP DE LA EJECUCIÓN DEL PROCESO 8860 por-ejemplo
         """
         # ■■ IMPRIMO LOS TEXTOS CON COLOR
         print(texto)

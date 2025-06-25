@@ -32,7 +32,7 @@ F_RANK_Y = F_r_a_n_k_y( dimension =  "8x10" ,
 # ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 def main():
     # █████████████████████████████████████████████  PASO 1•4 ► INSTANCIO EL OBJETO XINDEX 
-    The_X_Men = Over_Main(tipo_index='a', b_mode_all=True, b_loop=True )
+    The_X_Men = Over_Main(tipo_index='a', b_mode_all=False, b_loop=True )
 
     # █████████████████████████████████████████████  PASO 2•4 ► CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS
     The_X_Men.addX( titulo='MenuPpal',  
@@ -50,8 +50,8 @@ def main():
                     padre='MenuPpal' , 
                     ipadre="F_RANK_Y"  , 
                     lst_items = [   (f"{Fore.LIGHTGREEN_EX}COMO{Fore.RESET} {Fore.RED}EMPEZAR{Fore.RESET} / {Fore.LIGHTGREEN_EX}HOW{Fore.RESET} {Fore.RED}BEGIN",info_begin), 
-                                    (f"{Fore.YELLOW}CREAR FRANKY{Style.RESET_ALL}... Crea un Tablero ",crear_tablero), 
-                                    (f"{Fore.YELLOW}INICIALIZA{Style.RESET_ALL} Tablero (default)", iniciar_tablero),
+                                    (f"CREAR Tablero FRANKY ... y Borra el Actual ",crear_tablero), 
+                                    (f"INICIALIZA Tablero (valor default)", iniciar_tablero),
                                     (f"{Fore.LIGHTGREEN_EX}MODE {Fore.RED}(EXCEL)", mode_excel)] 
                                     )  
     The_X_Men.addX( titulo='SUB_IMPR' , 
@@ -82,28 +82,29 @@ def main():
     The_X_Men.addX( titulo='SUB_DEL'  , 
                     padre='MenuPpal' , 
                     ipadre="DEL"      , 
-                    lst_items = [(f"DEL {Fore.CYAN}Fila{Style.RESET_ALL} Over F_RANK_Y",del_fila), 
-                                (f"Del {Fore.CYAN}Column{Style.RESET_ALL}",del_columna), 
-                                (f"Del {Fore.CYAN}Celda{Style.RESET_ALL}", del_celda)] )    
+                    lst_items = [(f"DEL {Fore.CYAN}Fila{Fore.RESET} Over F_RANK_Y",del_fila), 
+                                (f"Del {Fore.CYAN}Column{Fore.RESET}",del_columna), 
+                                (f"Del {Fore.CYAN}Celda{Fore.RESET}", del_celda)] )    
     The_X_Men.addX( titulo='SUB_RANGOS', 
                     padre='MenuPpal', 
                     ipadre="RANGOS"   , 
-                    lst_items = [(f"{Fore.GREEN}CREAR{Style.RESET_ALL} Rango",crear_rango), 
-                                (f"{Fore.GREEN}BUSCAR{Style.RESET_ALL} Rango",buscar_rango), 
-                                (f"{Fore.GREEN}ELIMINAR{Style.RESET_ALL} Rango",delete_rango) , 
-                                 (f'{Fore.GREEN}IMPRIMIR x {Fore.YELLOW}Nombre Rango', print_rango), 
-                                (f'{Fore.GREEN}VER{Style.RESET_ALL} INFO Rangos Tablero', ver_info_rangos), 
-                                (f'{Fore.GREEN}PULL TO{Style.RESET_ALL} {Fore.YELLOW}RANGO', pull)] )  
+                    lst_items = [(f"{Fore.GREEN}CREAR{Fore.RESET} Rango",crear_rango), 
+                                (f"{Fore.GREEN}BUSCAR{Fore.RESET} Rango",buscar_rango), 
+                                (f"{Fore.GREEN}ELIMINAR{Fore.RESET} Rango",delete_rango) , 
+                                 (f'{Fore.GREEN}IMPRIMIR x {Fore.RESET}Nombre Rango', print_rango), 
+                                (f'{Fore.GREEN}VER{Fore.RESET} INFO Rangos Tablero', ver_info_rangos), 
+                                (f'{Fore.GREEN}PULL TO{Fore.RESET} RANGO', pull)] )  
     The_X_Men.addX( titulo='SUB_MISC' , 
                     padre='MenuPpal', ipadre="MISCELANEA" , 
                     lst_items=[ (f"{Fore.YELLOW}PUSH {Fore.RED}MASIVO",push_masivo) ,
                                 (F"Prueba {Fore.MAGENTA}IMPRESION MASIVA" , impresion_masiva), 
-                                (f'Get {Fore.GREEN} General Data {Style.RESET_ALL}', get_datos_generales), 
+                                (f'Get {Fore.GREEN} General Data {Fore.RESET}', get_datos_generales), 
                                 (f'Cambia {Fore.MAGENTA}HEAD', cambia_cabecera) , 
                                 (f'Cambia {Fore.MAGENTA}PIE', cambia_pie) ,
-                                (f'{Fore.YELLOW}Set {Fore.MAGENTA}Color{Style.RESET_ALL} Marco', set_color_marco) ,
-                                (f'Set  {Fore.MAGENTA}Tipo de Marco', set_estilo_marco) , 
-                                (f'{Fore.YELLOW}Cambia {Fore.MAGENTA}Color{Style.RESET_ALL} MODE EXCEL', set_color_excel)                                
+                                (f'{Fore.YELLOW}Set {Fore.MAGENTA}Color{Fore.RESET} Marco', set_color_marco) ,
+                                (f'Set {Fore.MAGENTA}Tipo de Marco', set_estilo_marco) , 
+                                (f'{Fore.YELLOW}Cambia {Fore.MAGENTA}Color{Fore.RESET} MODE EXCEL', set_color_excel) , 
+                                ('PROCESO EJECUCION LENTA DE PRUEBAS', ejecucion_lenta)
                                 ] )    
 
     # █████████████████████████████████████████████ PASO 3•4 ► LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
@@ -143,14 +144,11 @@ def info_begin():
         ► Imprime en Modo  ■ LISTA Personalizada  Primero y luego MAX, FIX o MOSAICO {Fore.GREEN}opción b.4.{Style.RESET_ALL}
         ► Imprime con  ■ Todas las opciones  incluyendo Fila de Incio y Fila Fin {Fore.GREEN}opción b.5  {Style.RESET_ALL}
     
-    ■ PERO TAMBIÉN PUEDES {Fore.YELLOW}METER DATOS EN EL TABLERO{Fore.RESET}({Fore.GREEN}d. PUSH{Fore.RESET}): SE PUEDEN METER MATRICES({Fore.GREEN}Opcion d.1.{Fore.RESET}) , LISTAS VERTICAL Y HORIZONTAL ({Fore.GREEN}Opcion d.2.{Fore.RESET}) , UN VALOR SOBRE UNA FILA ({Fore.GREEN}Opcion d.3.{Fore.RESET}) 
-        un valor sobre una columna({Fore.GREEN}opción d.4.{Fore.RESET}) , Poner un valor en una celda del Tablero por nombre de celda(A:1, C:2) o por Fila y Columna (0,1), (2,2)
+    ■ PERO TAMBIÉN PUEDES/Debes {Fore.YELLOW}METER DATOS EN EL TABLERO{Fore.RESET}({Fore.GREEN}d. PUSH{Fore.RESET}): SE PUEDEN METER MATRICES({Fore.GREEN}Opcion d.1.{Fore.RESET}) , LISTAS VERTICAL Y HORIZONTAL ({Fore.GREEN}Opcion d.2.{Fore.RESET}) , UN VALOR SOBRE UNA FILA ({Fore.GREEN}Opcion d.3.{Fore.RESET}) 
+        un valor sobre una columna({Fore.GREEN}opción d.4.{Fore.RESET}) , Poner un valor en una celda del Tablero por nombre de celda(A:1, C:2) con la {Fore.GREEN}Opcion d.5.{Fore.RESET}  o por Fila y Columna (0,1), (2,2) {Fore.GREEN}Opcion d.6.{Fore.RESET}
     
     ■ Y PUEDES OBTENER DATOS DE UN TABLERO DIRECTAMENTE CON LA OPCION c. GET (No olvides hacer push primero para meter datos ;)
-        ► lista de una fila entera {Fore.GREEN}opción c.1{Style.RESET_ALL}
-        ► lista de una columna entera {Fore.GREEN}opción c.2{Style.RESET_ALL}
-        ► valor de una celda por fila y columna {Fore.GREEN}opción c:3{Style.RESET_ALL}
-        ► valor de una celda por nombre {Fore.GREEN}opción c.4{Style.RESET_ALL}
+        ► lista de una fila entera {Fore.GREEN}opción c.1{Style.RESET_ALL},  ► lista de una columna entera {Fore.GREEN}opción c.2{Style.RESET_ALL} ► valor de una celda por fila y columna {Fore.GREEN}opción c:3{Style.RESET_ALL} ► valor de una celda por nombre {Fore.GREEN}opción c.4{Style.RESET_ALL}
         ► lista de listas de celda origen hasta celda fin {Fore.GREEN}opción c.5{Style.RESET_ALL}
     
     ■ PUEDES BORRAR DATOS DEL TABLERO CON LA OPCION 3. DEL:
@@ -915,6 +913,29 @@ def set_color_excel():
     else:
         print(f'Error Al cambiar el color :(')
 
+
+# ■■■■■■■■■ FUNCION PARA PROBAR LOS PROCESOS LANZADOS
+def ejecucion_lenta():
+    import time
+    # dat = Sdata.get_data( key_dict='M', tipo=int, permite_nulo=False, msg_entrada='INTRODUCE COLUMNA TO PUSH')    
+    # minutos = dat['M']
+    # segundos_totales = minutos * 60
+    segundos_totales = 5 * 60
+    inicio = time.time()
+    
+    for segundo_actual in range(1, segundos_totales + 1):
+        tiempo_transcurrido = time.time() - inicio
+        segundos_restantes = segundos_totales - segundo_actual
+        
+        # Usamos \r para volver al inicio de la línea y end='' para evitar saltos de línea
+        # print(f"Segundos transcurridos: {segundo_actual} | Segundos restantes: {segundos_restantes}", end='\r')
+        
+        # Esperamos hasta que haya pasado exactamente 1 segundo desde la última iteración
+
+        time.sleep(1 - (tiempo_transcurrido % 1))
+    
+    # Al finalizar, imprimimos un mensaje completo con salto de línea
+    print("\nEjecución completada!")
 # ██████████████████████████████████████████████████████████████████████████████████████████████████
 # █████████████████████████████████████████  M A I N  ██████████████████████████████████████████████
 # ██████████████████████████████████████████████████████████████████████████████████████████████████
