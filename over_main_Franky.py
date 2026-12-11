@@ -23,7 +23,7 @@ from Sdata import Sdata     # Clase de complemento de Over_Main para cachar dato
 F_RANK_Y = F_r_a_n_k_y( dimension =  "8x10" , 
                         head_datapush = f"{Fore.YELLOW}Mensaje Head{Style.RESET_ALL}: Opcional: str, list, matriz" , 
                         pie_datapush  = f'{Fore.YELLOW}Mensaje Pie{Style.RESET_ALL}: Salir {Fore.GREEN}<<<{Style.RESET_ALL}  ■ Help-Exec {Fore.CYAN}?{Style.RESET_ALL}  ■ Repeat {Fore.CYAN}<{Style.RESET_ALL} ■ (Info)  {Fore.CYAN}??{Style.RESET_ALL}' , 
-                        pad_x=5 )
+                        pad_x = 5 )
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , pie_datapush = "Mensaje Salida" , pad_x=5 )
 # F_RANK_Y = F_r_a_n_k_y(dimension =  "10x10" , head_datapush = "Mensaje Entrada Algo Mas Largo"  , pad_x=5 )
 
@@ -46,64 +46,74 @@ def main():
                                 ("RANGOS" , info_RANGO) , 
                                 ('MISCELANEA', None)
                                 ])
+    
+        
     The_X_Men.addX( titulo='SUB_CREAR', 
                     padre='MenuPpal' , 
                     ipadre="F_RANK_Y"  , 
                     lst_items = [   (f"{Fore.LIGHTGREEN_EX}COMO{Fore.RESET} {Fore.RED}EMPEZAR{Fore.RESET} / {Fore.LIGHTGREEN_EX}HOW{Fore.RESET} {Fore.RED}BEGIN",info_begin), 
                                     (f"CREAR Tablero FRANKY ... y Borra el Actual ",crear_tablero), 
                                     (f"INICIALIZA Tablero (valor default)", iniciar_tablero),
-                                    (f"{Fore.LIGHTGREEN_EX}MODE {Fore.RED}(EXCEL)", mode_excel)] 
+                                    (f"MODE(EXCEL)", mode_excel)] 
                                     )  
+    The_X_Men.addX(
+                    titulo='Martin', 
+                    padre='SUB_CREAR' , 
+                    ipadre="MODE(EXCEL)"  , 
+                    lst_items = [   ("Prueba Dvd", prueba1), 
+                                    ("Prueba2", None) ] 
+                                    )
+
     The_X_Men.addX( titulo='SUB_IMPR' , 
                     padre='MenuPpal' , 
                     ipadre="IMPRIMIR" , 
-                    lst_items = [(f"IMPRIMIR Modo  {Fore.YELLOW}Max",print_max),
-                                 (f"IMPRIMIR Modo Literal /  {Fore.YELLOW}Mosaico{Style.RESET_ALL}",print_literal) , 
-                                 (f"IMPRIMIR Modo  {Fore.YELLOW}Fixed",print_fixed), 
-                                 (f'IMPRIMIR Modo  {Fore.YELLOW}Lista', print_personal),                #
-                                 (f'IMPRIMIR {Fore.YELLOW}ALL IN ONE{Style.RESET_ALL} (FROM-TO)', print_from_to)] )        # 
+                    lst_items = [(f"IMPRIMIR Modo Max",print_max),
+                                 (f"IMPRIMIR Modo Literal / Mosaico",print_literal) , 
+                                 (f"IMPRIMIR Modo Fixed",print_fixed), 
+                                 (f'IMPRIMIR Modo Lista', print_personal),                #
+                                 (f'IMPRIMIR ALL IN ONE (FROM-TO)', print_from_to)] )        # 
     The_X_Men.addX( titulo='SUB_GET'  , 
                     padre='MenuPpal' , 
                     ipadre="GET"      , 
-                    lst_items = [(f"GETTING {Fore.CYAN}Fila",get_fila), 
-                                 (f"GETTING {Fore.CYAN}Columna",get_columna), 
-                                 (f"GETTING Valor By {Fore.CYAN}Fila-Columna{Style.RESET_ALL}", get_fila_columna), 
-                                 (f"GETTING Valor By {Fore.CYAN}Celda{Style.RESET_ALL}(A:0)", get_celda), 
-                                 (f"GETTING {Fore.CYAN}Matriz Values", get_matriz_values)])
+                    lst_items = [(f"GETTING Fila",get_fila), 
+                                 (f"GETTING Columna",get_columna), 
+                                 (f"GETTING Valor By Fila-Columna", get_fila_columna), 
+                                 (f"GETTING Valor By Celda(A:0)", get_celda), 
+                                 (f"GETTING Matriz Values", get_matriz_values)])
     The_X_Men.addX( titulo='SUB_PUSH' , 
                     padre='MenuPpal' , 
                     ipadre="PUSH"     , 
-                    lst_items = [(f"PUSH {Fore.GREEN}MATRIZ",matriz_to_tablero), 
-                                 (f"PUSH {Fore.GREEN}LISTA", push_lista) ,
-                                 (f"PUSH OVER {Fore.GREEN}Fila",push_valor_over_fila), 
-                                 (f"PUSH OVER {Fore.GREEN}Column",push_valor_over_columna), 
-                                 (f'PUSH Valor {Fore.GREEN}By Celda (C:3)', push_celda), 
-                                 (f'PUSH valor {Fore.GREEN}By fila / columna', push_fila_columna)] )
+                    lst_items = [(f"PUSH MATRIZ",matriz_to_tablero), 
+                                 (f"PUSH LISTA", push_lista) ,
+                                 (f"PUSH OVER Fila",push_valor_over_fila), 
+                                 (f"PUSH OVER Column",push_valor_over_columna), 
+                                 (f'PUSH Valor By Celda (C:3)', push_celda), 
+                                 (f'PUSH Valor By fila / columna', push_fila_columna)] )
     The_X_Men.addX( titulo='SUB_DEL'  , 
                     padre='MenuPpal' , 
                     ipadre="DEL"      , 
-                    lst_items = [(f"DEL {Fore.CYAN}Fila{Fore.RESET} Over F_RANK_Y",del_fila), 
-                                (f"Del {Fore.CYAN}Column{Fore.RESET}",del_columna), 
-                                (f"Del {Fore.CYAN}Celda{Fore.RESET}", del_celda)] )    
+                    lst_items = [(f"DEL Fila Over F_RANK_Y",del_fila), 
+                                (f"Del Column",del_columna), 
+                                (f"Del Celda", del_celda)] )    
     The_X_Men.addX( titulo='SUB_RANGOS', 
                     padre='MenuPpal', 
                     ipadre="RANGOS"   , 
-                    lst_items = [(f"{Fore.GREEN}CREAR{Fore.RESET} Rango",crear_rango), 
-                                (f"{Fore.GREEN}BUSCAR{Fore.RESET} Rango",buscar_rango), 
-                                (f"{Fore.GREEN}ELIMINAR{Fore.RESET} Rango",delete_rango) , 
-                                 (f'{Fore.GREEN}IMPRIMIR x {Fore.RESET}Nombre Rango', print_rango), 
-                                (f'{Fore.GREEN}VER{Fore.RESET} INFO Rangos Tablero', ver_info_rangos), 
-                                (f'{Fore.GREEN}PULL TO{Fore.RESET} RANGO', pull)] )  
+                    lst_items = [(f"CREAR Rango",crear_rango), 
+                                (f"BUSCAR Rango",buscar_rango), 
+                                (f"ELIMINAR Rango",delete_rango) , 
+                                 (f'IMPRIMIR x Nombre Rango', print_rango), 
+                                (f'VER INFO Rangos Tablero', ver_info_rangos), 
+                                (f'PULL TO RANGO', pull)] )  
     The_X_Men.addX( titulo='SUB_MISC' , 
                     padre='MenuPpal', ipadre="MISCELANEA" , 
-                    lst_items=[ (f"{Fore.YELLOW}PUSH {Fore.RED}MASIVO",push_masivo) ,
-                                (F"Prueba {Fore.MAGENTA}IMPRESION MASIVA" , impresion_masiva), 
-                                (f'Get {Fore.GREEN} General Data {Fore.RESET}', get_datos_generales), 
-                                (f'Cambia {Fore.MAGENTA}HEAD', cambia_cabecera) , 
-                                (f'Cambia {Fore.MAGENTA}PIE', cambia_pie) ,
-                                (f'{Fore.YELLOW}Set {Fore.MAGENTA}Color{Fore.RESET} Marco', set_color_marco) ,
-                                (f'Set {Fore.MAGENTA}Tipo de Marco', set_estilo_marco) , 
-                                (f'{Fore.YELLOW}Cambia {Fore.MAGENTA}Color{Fore.RESET} MODE EXCEL', set_color_excel) , 
+                    lst_items=[ (f"PUSH MASIVO",push_masivo) ,
+                                (F"Prueba IMPRESION MASIVA" , impresion_masiva), 
+                                (f'Get General Data', get_datos_generales), 
+                                (f'Cambia HEAD', cambia_cabecera) , 
+                                (f'Cambia PIE', cambia_pie) ,
+                                (f'Set Color Marco', set_color_marco) ,
+                                (f'Set Tipo de Marco', set_estilo_marco) , 
+                                (f'Cambia Color MODE EXCEL', set_color_excel) , 
                                 ('PROCESO EJECUCION LENTA DE PRUEBAS', ejecucion_lenta)
                                 ] )    
 
@@ -122,13 +132,23 @@ def info_begin():
     print()
     print(Sdata.big_text(texto=f'Como Empezar', color=Fore.LIGHTCYAN_EX), end='')
     texto = f""" 
-    ■ {Fore.CYAN}AHORA MISMO {Fore.RED}YA DISPONES!!{Fore.RESET}{Fore.CYAN} DE UN {Fore.RED}TABLERO FRANKY {Fore.CYAN}PARA PODER IMPRIMIR DE DIMENSIÓN{Fore.RED} {F_RANK_Y.dimension} {Fore.RESET}
+    ■ El Objeto de este Indice es probar la clase F_r_a_n_k_y que representa un Tablero para Imprimir Datos en Pantalla.
+        • Estas pruebas sobre Tablero definen un marco de trabajo para el desarrollo de otras clases.
+        • Sobre un Tablero F_r_a_n_k_y se pueden hacer operaciones de Push, Get, Delete y CRUD de Rangos.
+    
+    ■ Para El Indice uso la clase Over_Main del fichero classXindeX.py para crear un Menu de Pruebas.
+        • Over_Main usa Franky para Representarse.
+        • Over_Main me permite crear un Menu con Sub-Menus y asociar cada Item del Menu a una función concreta.
+    
+    ■ La clase Sdata me permite cachar datos por teclado de forma segura, con validacion de tipos, valores por defecto, permite nulos o no... y ademas tiene una función de big_text para mostrar textos grandes en pantalla con colores.
+
+    {Fore.CYAN}Ahora mismo{Fore.RED}, YA DISPONES!!{Fore.RESET}{Fore.CYAN} DE UN {Fore.RED}TABLERO FRANKY {Fore.CYAN}PARA PODER IMPRIMIR SOBRE EL DE DIMENSIÓN{Fore.RED} {F_RANK_Y.dimension} {Fore.RESET}
     ...Tienes la cabecera y el Pie Creados con Datos Random para que partas de algo.
 
-     {Fore.BLUE}...Tb hay otro Tablero Franky creado que es el del XindeX, es el MARCO DE TRABAJO  pero no se puede operar(push and pull) sobre él con este menú.{Fore.RESET} 
-     {Fore.CYAN}SOLO SE PERMITEN LAS OPERACIONES QUE APARECEN EN EL PIE.{Fore.RESET}
+    {Fore.BLUE}el MARCO DE TRABAJO  es otro Tablero, pero no se puede operar(push and pull) sobre él con este menú.{Fore.RESET} 
+    {Fore.CYAN}SOLO SE PERMITEN LAS OPERACIONES QUE APARECEN EN EL PIE.{Fore.RESET}
     
-    ■ SI QUIERES PUEDES CREAR TU PROPIO TABLERO CON LA {Fore.GREEN}OPCIÓN a.2.{Fore.RESET} E INICIALIZARLO CON EL VALOR QUE TU QUIERAS CON LA {Fore.GREEN}OPCION a.3.{Fore.RESET} (POR DEFECTO ESPACIO VACIO '')
+    ■ PUEDES CREAR TU PROPIO TABLERO(Borrando el existente) CON LA {Fore.GREEN}OPCIÓN a.2. CREAR Tablero FRANKY{Fore.RESET}  E INICIALIZARLO CON EL VALOR QUE TU QUIERAS CON LA {Fore.GREEN}OPCION a.3.{Fore.RESET} (POR DEFECTO ESPACIO VACIO '')
     
     ■ PUEDES TRABAJAR EN 2 MODOS EN CUANTO AL {Fore.YELLOW}DISEÑO DEL TABLERO{Fore.RESET}:
         1• MODO Excel  {Fore.GREEN}opcion a.4.{Fore.RESET} == True,  (columnas = A, B, C...) (filas = 1,2,3...) , ■■■ ES UN {Fore.CYAN}AYUDANTE{Fore.RESET}. NO ESTÁ PENSADO PARA SER EL HEAD DEFINITIVO!!! ■■■ 
@@ -144,7 +164,7 @@ def info_begin():
         ► Imprime en Modo  ■ LISTA Personalizada  Primero y luego MAX, FIX o MOSAICO {Fore.GREEN}opción b.4.{Style.RESET_ALL}
         ► Imprime con  ■ Todas las opciones  incluyendo Fila de Incio y Fila Fin {Fore.GREEN}opción b.5  {Style.RESET_ALL}
     
-    ■ PERO TAMBIÉN PUEDES/Debes {Fore.YELLOW}METER DATOS EN EL TABLERO{Fore.RESET}({Fore.GREEN}d. PUSH{Fore.RESET}): SE PUEDEN METER MATRICES({Fore.GREEN}Opcion d.1.{Fore.RESET}) , LISTAS VERTICAL Y HORIZONTAL ({Fore.GREEN}Opcion d.2.{Fore.RESET}) , UN VALOR SOBRE UNA FILA ({Fore.GREEN}Opcion d.3.{Fore.RESET}) 
+    ■ TAMBIÉN PUEDES {Fore.YELLOW}METER DATOS EN EL TABLERO{Fore.RESET}({Fore.GREEN}d. PUSH{Fore.RESET}): SE PUEDEN METER MATRICES({Fore.GREEN}Opcion d.1.{Fore.RESET}) , LISTAS VERTICAL Y HORIZONTAL ({Fore.GREEN}Opcion d.2.{Fore.RESET}) , UN VALOR SOBRE UNA FILA ({Fore.GREEN}Opcion d.3.{Fore.RESET}) 
         un valor sobre una columna({Fore.GREEN}opción d.4.{Fore.RESET}) , Poner un valor en una celda del Tablero por nombre de celda(A:1, C:2) con la {Fore.GREEN}Opcion d.5.{Fore.RESET}  o por Fila y Columna (0,1), (2,2) {Fore.GREEN}Opcion d.6.{Fore.RESET}
     
     ■ Y PUEDES OBTENER DATOS DE UN TABLERO DIRECTAMENTE CON LA OPCION c. GET (No olvides hacer push primero para meter datos ;)
@@ -171,11 +191,14 @@ def info_begin():
     """
     print(texto)
 
+def prueba1():
+    print('Martin impresion')
+
 def info_TABLERO():
     print(Sdata.big_text(texto=f'INFORME FRANKY', color=Fore.YELLOW))
     print(F"""
         F_RANK_Y CREA 3 TABLEROS(HEAD, BODY Y PIE) Y LES PONE UN MARCO DE CELDAS VIRTUALES DONDE SE PUEDE: 
-            ■ IMPRIMIR, OBTENER Y DEVOLVER DATOS EN MÚLTIPLES FORMATOS EN EL SCREEN.
+            ■ INTRODUCIR DATOS((Listas, matrices) IMPRIMIR, OBTENER Y DEVOLVER DATOS EN MÚLTIPLES FORMATOS EN EL SCREEN.
 
         Puedes: 
         ■ [Crear] Franky:   Crea un Tablero Franky con marco para imprimir datos. 
@@ -660,6 +683,57 @@ def info_push():
             {Fore.CYAN}IF XXX == any{Fore.RESET} Mete el datoX(int, float, bool) en la celda de inicio. ni ■ eje ni ■ repetir tienen efecto.
     
     """)
+
+def info_push2():
+    """
+    Muestra un panel de información (Dashboard) elegante antes del menú.
+    Sigue el principio KISS: Limpia pantalla -> Prepara datos -> Muestra Marco.
+    """
+    # 1. Limpieza de pantalla para asegurar frescura visual
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+    # 2. Obtención de datos dinámicos (Fecha, Hora, Usuario)
+    ahora = datetime.datetime.now()
+    fecha_str = ahora.strftime("%d/%m/%Y")
+    hora_str = ahora.strftime("%H:%M:%S")
+    usuario = os.getlogin() # O tu variable de usuario de la app
+
+    # 3. Construcción del contenido del Dashboard
+    # Usamos colores de Colorama para resaltar valores
+    titulo_app = f"{Fore.CYAN}★ XINDEX SYSTEM v2.0 ★{Fore.RESET}"
+    info_izq   = f"{Fore.YELLOW}User:{Fore.RESET} {usuario}"
+    info_der   = f"{Fore.GREEN}Date:{Fore.RESET} {fecha_str} | {Fore.MAGENTA}Time:{Fore.RESET} {hora_str}"
+
+    # 4. Renderizado con Franky (El toque profesional)
+    # Creamos un marco simple pero efectivo. 
+    # Franky se encarga de alinear y crear los bordes.
+    
+    dashboard = [
+        [titulo_app],           # Fila 1: Título centrado (Franky lo centrará si se configura)
+        ["-" * 40],             # Fila 2: Separador
+        [f"{info_izq:<20} {info_der:>20}"] # Fila 3: Info alineada (Simulada con f-string aquí)
+    ]
+
+    # Instancia de Franky para dibujar este bloque específico
+    # Ajusta 'pad_x' y 'char_marco' según tu gusto en Franky.py
+    f = F_r_a_n_k_y() 
+    
+    # Imprimimos usando el motor de Franky (asumiendo método standard de print o llamada directa)
+    # Si Franky.py tiene un método 'show' o 'render', úsalo. 
+    # Aquí simulo el uso genérico basado en tu código:
+    print(f"\n{Style.BRIGHT}")
+    # Nota: Aquí deberías llamar a la función de Franky que imprime matrices.
+    # Si no tienes una "one-liner", aquí tienes una simulación visual directa 
+    # compatible con lo que Franky suele hacer:
+    
+    print(f"╔{'═'*60}╗")
+    print(f"║ {titulo_app:^69} ║") # 69 por los caracteres invisibles de color
+    print(f"╠{'═'*60}╣")
+    print(f"║ {info_izq:<30} {info_der:>48} ║") 
+    print(f"╚{'═'*60}╝{Style.RESET_ALL}\n")
+
+    # Si tu clase F_r_a_n_k_y tiene un método estático para imprimir, úsalo así:
+    # F_r_a_n_k_y.print_box([titulo_app, info_izq + " " + info_der])
 
 # PUSH MATRIZ
 def matriz_to_tablero():

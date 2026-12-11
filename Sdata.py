@@ -371,7 +371,9 @@ class Sdata():
         except Exception as e:
             return ''
         finally:
-            return big_color
+            pass
+        
+        return big_color
 
     @staticmethod
     def obtener_tamaño_terminal():

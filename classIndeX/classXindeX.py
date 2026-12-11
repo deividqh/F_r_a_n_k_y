@@ -272,7 +272,7 @@ class XindeX(MenuDvd):
         """ Getter Retorna el modo de loop """
         return self.b_loop
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■
     def set_style(self, tipo_index:str=None, 
                         b_mode_all:bool=True, 
                         b_loop:bool=None, 
@@ -310,7 +310,7 @@ class XindeX(MenuDvd):
         if franky_def is not None:
             setattr(self, "F_RANK_Y_DEF", franky_def) if isinstance(franky_def, F_r_a_n_k_y) else setattr(self, "F_RANK_Y_DEF", None)
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■
     # 1-AÑADE UN MENU AL GESTOR Genético... en forma lst_items=[it1, it2, ...]  lst_funciones=[f1, f2, ....] (no usar) (Crea un MenuDvd)
     def add(self, titulo:str, lst_items:list, lst_funciones:list=None):     
         """  Crea un Objeto MenuDvd 
@@ -336,7 +336,7 @@ class XindeX(MenuDvd):
         self.lst_menuXX.append(new_menu)
         return new_menu
     
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■
     # 2-CONFIGURA LA RELACION PADRE HIJO(INDICE) DEL MENU (dicc_xgenx)
     def config(self, titulo:str, nombre_padre:str=None, i_padre=None): 
         """ ■■ Añade una relacion Genética de los menus. ■■        
@@ -393,7 +393,7 @@ class XindeX(MenuDvd):
             """ ■■ Error No posible, pero lo dejo por legible.....o no ;) """        
             pass
 
-    # ███████████████████████████████████████████████████████████████████████████████
+    # ■■■■
     # -AÑADE UN MENU AL GESTOR Y LO CONFIGURA.... ES ADD Y CONFIG EN LA MISMA FUNCION.
     # en forma (item_menu, funcion) (Crea un MenuDvd) (y si metes padre e ipadre se configura la genetica)
     def addX(self, titulo:str, lst_items:list=None, padre:str=False, ipadre:str=None):             
@@ -508,8 +508,7 @@ class XindeX(MenuDvd):
         else:
             return 1    #Todos los menus empiezan las opciones en 1 y el 0 es Salir.
     
-    # ████████████████████████████████████████████████████████████████████████████████████████████████
-    # █████ MUESTRA UN XINDEX.  (Imprime el menu con subMenus - Toma Control - Ejecuta Funciones) ████
+    # ██ MUESTRA UN XINDEX.  (Imprime el menu con subMenus - Toma Control - Ejecuta Funciones)
     def mystyca(self, titulo:str, head_datapush:list=None, pad_x:int=15):
         """ ■ MUESTRA UN XINDEX.  (Imprime el menu con subMenus - Toma Control - Ejecuta Funciones) ■
 
@@ -589,8 +588,7 @@ class XindeX(MenuDvd):
             self.terminator_executor(dicc_respuesta = dicc_xavier, titulo_menu = self.menu_dvd.titulo)
             continue
 
-    # █████████████████████████████████████████████████████████████
-    # RCRSV: LISTA con Todos los items en orden de impresion.██████
+    # ■■■■ RCRSV: LISTA con Todos los items en orden de impresion.
     def mystyca_keys(self, menu_dvd, level=None, retorno=None):
         """ ■ FUNCION RECURSIVA QUE JUNTA EN UNA LISTA TODOS LOS ITEMS DE LA GENETICA DE MENU PASADO COMO ARGUMENTO.
 
@@ -623,8 +621,7 @@ class XindeX(MenuDvd):
         # ___________________________________
         return retorno
 
-    # █████████████████████████████████████████████████████████████
-    # RCRSV: IDENTIFICA PADRES DE HIJOS 
+    # ■■■■ RCRSV: IDENTIFICA PADRES DE HIJOS 
     def get_list_padres_mystyca(self, menu_dvd, level=None, retorno=None ):
         """ ■ Funcion Recursiva que Devuelve una lista de los padres del menú pasado como argumento.
         [menu_dvd](MenuDvd): Instancia de un objeto MenuDvd. <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
@@ -655,8 +652,7 @@ class XindeX(MenuDvd):
                 pass 
         return retorno
 
-    # █████████████████████████████████████████████████████████████
-    # ████████████ RCRSV:  DATOS POR FILA DE IMPRESION  ███████████
+    # ■■■■ RCRSV:  DATOS POR FILA DE IMPRESION  
     def mystyca_scaner_genetico(self, menu_dvd, level=None,  retorno=None, apellido=None):
         """ ■ Funcion Recursiva que devuelve una lista radiografíca de la genética de un Menú pasado como argumento.
         Devuelve una lista donde cada item tiene: 1•titulo menu, 2•item del menu , 3•level, 4•apellidos,  5•name_padr , 6•indice en el padre , 7•funcion
@@ -741,7 +737,7 @@ class XindeX(MenuDvd):
                 apellido = aux
         return retorno    
     
-    # OBTIENE EL NOMBRE DE LA FUNCION DE UN ITEM DE UN MENU
+    # ■■■■ OBTIENE EL NOMBRE DE LA FUNCION DE UN ITEM DE UN MENU
     def get_funcion_name(self, menu_dvd, item:str):
         """  ■ Devuelve el nombre de la funcion asociada al item de un menuDvd
         [menu_dvd](MenuDvd): Instancia de un objeto MenuDvd. <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
@@ -897,7 +893,7 @@ class XindeX(MenuDvd):
                     else:
                         return None
 
-    # ENTRA UN ITEM Y DEVULEVO EL MENU EN EL QUE ESTÁ ?????????????????????????????????????????????????????????????
+    # ■■■■ ENTRA UN ITEM Y DEVULEVO EL MENU EN EL QUE ESTÁ 
     def get_menudvd_from_item(self,menu:str, item:str, xindicex:int, lista_m_i_l_a_n_p_i_f:list ):
         """ ■■ Devuelve un MenuDvd.titulo hijo.
         [menu](str): titulo del objeto MenuDvd.                     ►'MenuPpal'
@@ -924,8 +920,7 @@ class XindeX(MenuDvd):
         indice_en_menu_hijos = int(lista_m_i_l_a_n_p_i_f[xindicex][4])
         return lst_hijos[indice_en_menu_hijos].titulo
                 
-    # ███████████████████████████████████████████████████████████████████████████████████
-    # ████████████ XAVIER  pide datos al Usuario y le saca un Dato por Teclado ██████████
+    # ■■■■ XAVIER  pide datos al Usuario y le saca un Dato por Teclado 
     def xavier_get_dicc_respuesta(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list=None):
         """ ■■ Def: Pide Un dato al Usuario y valida (self.get_xindex ) que da una respuesta valida('b2' pejemp) con respecto a la geneticaX
         [menu_dvd] : el objeto MenuDvd (principal) sobre el que se trabaja. <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
@@ -1034,8 +1029,7 @@ class XindeX(MenuDvd):
             # continue
         pass
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # CREAR INDICEXXXX ████████████████████████
+    # ■■■■ CREAR INDICEXXXX 
     def crear_xindicex(self, lista_m_i_l_a_n_p_i_f ): 
         """ 
         ■ ALGORITMO INFERNAL PARA SACAR LOS INDICES CORRECTOS EN LA FORMA [1, 0, 1, 2] (camino de levels)
@@ -1200,8 +1194,7 @@ class XindeX(MenuDvd):
             else:               # EN CASO DE QUE NINGUNO VALGA...(byDef)
                 return self.lst_idx_NUMERIC
 
-    # ███████████████████████████████████████
-    # ████████████ EJECUTADOR  ██████████████
+    # ■■■■ EJECUTADOR  
     def terminator_executor(self, dicc_respuesta:dict, titulo_menu:str):
         """ ■ EJECUTA LA RESPUESTA INTRODUCIDA POR EL USUARIO.
         [dicc_respuesta]:(dict): diccionario respuesta que se evalua en self.xavier_get_dicc_respuesta()
@@ -1266,7 +1259,7 @@ class XindeX(MenuDvd):
         
         return True
 
-    # DEVUELVE UN LIST DE HIJOS COMPROBANDO dicc_xgenx
+    # ■■■■ DEVUELVE UN LIST DE HIJOS COMPROBANDO dicc_xgenx
     def get_lst_dict_hijosX(self, titulo:str):
         """ ■■ LISTA CON MIS HIJOS DE PRIMERA GENERACION. Recorre el dicc_xgenx y recoge 
         [titulo](str) ► Título del Menú del que se quieren cachar los hijos. ►'MenuPpal'
@@ -1303,7 +1296,7 @@ class XindeX(MenuDvd):
         else: 
             return None        
         
-    # DEVUELVE UNA MATRIZ DEL BODY DEL MENU. RECONFIGURACION PARA IMPRIMIR
+    # ■■■■ DEVUELVE UNA MATRIZ DEL BODY DEL MENU. RECONFIGURACION PARA IMPRIMIR
     def get_matriz_impresion_literal(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list, lst_keys:list, lst_opts_ok:list ):
         """ DEVUELVE LA MATRIZ DE IMPRESION GENETICA RELLENA.
         
@@ -1365,8 +1358,7 @@ class XindeX(MenuDvd):
         # ■ RETORNO:
         return matriz_impresion_xindex if matriz_impresion_xindex else None
 
-    # █████████████████████████████████████████████████████████
-    # ███ REALIZA TODAS LAS ACCIONES DE GENERACION GENETICA ███
+    # ███ REALIZA TODAS LAS ACCIONES DE GENERACION GENETICA 
     def load_modulo_gentico_x(self, titulo:str):
         """  Carga las variables genéticas necesareas para la impresión y respuesta: 
         [titulo](str): titulo del menu sobre el que se quiere hacer el MODULO GENETICO(Relación de Menu-Items entre padres e hijos)
@@ -1401,8 +1393,7 @@ class XindeX(MenuDvd):
         self.lst_opts_ok = [('.').join(fila) for fila in self.matriz_opt_ok]
         pass
     
-    # ████████████████████████████████████████████████████████
-    # ███ REALIZA TODAS LAS ACCIONES DE IMPRESION GENETICA ███
+    # ███ REALIZA TODAS LAS ACCIONES DE IMPRESION GENETICA 
     def load_modulo_impresion_x(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list, lst_keys:list,lst_opts_ok:list):
         """ ■■ Crea 2 Tableros, el normal(F_RANK_Y) con las opciones y los items y el de INFORMACION(F_RANK_Y_DEF) e lo imprime F_RANK_Y.
         ES LA FUNCION QUE INTERACTUA CON LA CLASE FRANKY PARA HACER LA IMPRESION DEL XINDEX Y XINDEX-FUNCIONES.
@@ -1476,8 +1467,7 @@ class XindeX(MenuDvd):
         # ■■■ RETORNO 
         return True
     
-    # ████████████████████████████████████████████████████████
-    # ██████████████ DEVUELVE LAS LISTAS XA WEB ██████████████
+    # ███ DEVUELVE LAS LISTAS XA WEB 
     def get_web_lsts_lens_linea(self, titulo,  tipo_index=0, b_mode_all=True, b_loop=True, pad_x=15):
         """ Devuelve lo que necesita la web para representarse 
         [titulo](str): El titulo del menu. (obligatorio                   )
@@ -1546,7 +1536,6 @@ class Over_Main(XindeX):
         # self.lst_resp_PROCESOS = ['P>>', 'p>>', 'P■', 'p■' ]
         self.lst_resp_PROCESOS = ['►', '■' , '►►', '■ ']
 
-    # ███████████████████████████████████████████████████████████████████
     # █████████████████████ SOBRE-ESCRIBE XAVIER   ██████████████████████
     def xavier_get_dicc_respuesta(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list=None):
         """ ► SOBRE-ESCRIBE el método en MenuDvd.
@@ -1711,7 +1700,6 @@ class Over_Main(XindeX):
             print(f'Error: {e}')
             return None
 
-    # ███████████████████████████████████████████████████████████████████
     # ████████████ SOBRE-ESCRIBE  TERMINATOR - (EJECUTADOR) █████████████
     def terminator_executor(self, dicc_respuesta:dict, titulo_menu:str):
         """ 
@@ -1912,9 +1900,7 @@ class Over_Main(XindeX):
             print('NOT FOUND :(')
             return False
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ PROCESOS ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ PROCESOS 
 
     # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
     def lanzar_proceso(self, proceso, demonio:bool=False, terminal=False, *args, **kwargs):
@@ -2008,10 +1994,7 @@ class Over_Main(XindeX):
             self.detener_proceso(proceso = proceso.pid)
             # print(f"Proceso  {Fore.BLUE}{nombre_proceso}{Fore.RESET} - {Fore.CYAN}{proceso.pid}{Fore.RESET} 🔴 Detenido.")
 
-    # ██████████████████████████████████████████████████████████████████████
     # ███████████████████████ SUB-MENUS - BEGINNERS ████████████████████████ 
-    # ██████████████████████████████████████████████████████████████████████
-
     def begin_asterisco(self, titulo_menu:str):
         """ 
         ■ FUNCION QUE SE EJECUTA CUANDO SE HACE '**b' . 
@@ -2057,10 +2040,7 @@ class Over_Main(XindeX):
         # NOTA: NO CARGO EL MODULO RESPUESTAA PQ CUANDO SALGA DE ESTA FUNCION TERMINATOR ME ENVIARÁ AL MODULO RESPUESTA.
         pass
 
-    # ██████████████████████████████████████████████████████████████████████
     # ██████████████████████████████ COLOR █████████████████████████████████ 
-    # ██████████████████████████████████████████████████████████████████████
-
     def set_color(self, texto, color=None):
         """  Pone un color a un texto.
         ■ EJEMPLO: 
@@ -2073,10 +2053,7 @@ class Over_Main(XindeX):
         else:
             return f"{color}{texto}{Style.RESET_ALL}"
 
-    # ██████████████████████████████████████████████████████████████████████
     # ██████████████████████████████ AYUDA █████████████████████████████████ 
-    # ██████████████████████████████████████████████████████████████████████
-    
     @staticmethod
     def ayuda_xindex():
         """  
